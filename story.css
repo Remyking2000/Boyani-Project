@@ -189,9 +189,6 @@ main {
   .hero-content {
     padding-top: 32px;
   }
-  .hero h1 {
-    font-size: 12svh;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .rotation {

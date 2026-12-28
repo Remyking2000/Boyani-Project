@@ -394,9 +394,7 @@ export function Hero() {
         </p>
         <h1>
           <span>Escape to</span>{" "}
-          <span>
-            tranquil <em>luxury</em>
-          </span>
+          <span>tranquil luxury</span>
         </h1>
         <a className="button button-coral" href="contact.html">
           Enquire about your stay <ArrowUpRight size={19} />
