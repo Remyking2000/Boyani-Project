@@ -14,7 +14,7 @@ import {
 const slides = [
   { name: "ridge-at-dusk", alt: "Boyani Ridge above flowering hedges at dusk" },
   { name: "terrace", alt: "A shaded veranda overlooking the hillside" },
-  { name: "house", alt: "Courtyard and upper balcony of Boyani Ridge" },
+  { name: "pool-courtyard", alt: "Swimming pool beside palms and a shaded pavilion at Boyani Ridge" },
 ];
 
 const gallery = [
