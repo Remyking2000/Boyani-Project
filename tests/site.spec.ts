@@ -139,6 +139,34 @@ test("photos change independently of the inline garden film", async ({
   await page.getByRole("button", { name: "Next photo" }).first().click();
   await expect(page.locator(".hero picture").nth(1)).toHaveCSS("opacity", "1");
   await expect(page.locator(".hero picture").first()).toHaveCSS("opacity", "0");
+  await expect(page.locator(".photo-pages")).toHaveCount(0);
+});
+
+test("hero pages peel in sequence and finish on the requested photo", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const next = page
+    .locator(".hero-switch")
+    .getByRole("button", { name: "Next photo" });
+  const pages = page.locator(".photo-pages");
+  await next.click();
+  await expect(pages.locator("div")).toHaveCount(15);
+  await expect(pages.locator("div").last()).toHaveCSS(
+    "animation-delay",
+    "0.64s",
+  );
+  await next.click();
+  await expect(page.locator(".hero picture").nth(2)).toHaveAttribute(
+    "aria-hidden",
+    "false",
+  );
+  await expect(pages).toHaveCount(0);
+  await page.getByRole("button", { name: "Previous photo" }).first().click();
+  await expect(pages).toHaveAttribute("data-reverse", "true");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(pages).toHaveCount(0);
 });
 
 test("motion responds to the visitor's preference", async ({ page }) => {

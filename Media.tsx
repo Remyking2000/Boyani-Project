@@ -201,20 +201,83 @@ export function Gallery() {
   );
 }
 
-// Only mount photos people ask for. Keep the last one visible as the next loads.
+// The outgoing photo is cropped to the same five columns and three rows
+// as the hero grid. Each cell shares the browser's decoded image.
+function PhotoPages({
+  src,
+  reverse,
+  zoom,
+}: {
+  src: string;
+  reverse: boolean;
+  zoom: string;
+}) {
+  return (
+    <div className="photo-pages" aria-hidden="true" data-reverse={reverse}>
+      {Array.from({ length: 15 }, (_, index) => {
+        const column = index % 5;
+        const row = Math.floor(index / 5);
+        const delay = (reverse ? 4 - column : column) * 115 + row * 90;
+        return (
+          <div key={index} style={{ animationDelay: delay + "ms" }}>
+            <img
+              src={src}
+              alt=""
+              style={{
+                left: -column * 100 + "%",
+                top: -row * 100 + "%",
+                transform: zoom,
+              }}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function HeroPhotos({ slide }: { slide: number }) {
   const [loaded, setLoaded] = useState([0]);
   const [visible, setVisible] = useState(0);
-  const ready = loaded.includes(slide) ? slide : visible;
+  const [pages, setPages] = useState<React.ComponentProps<
+    typeof PhotoPages
+  > | null>(null);
+  const photos = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setVisible(ready);
-  }, [ready]);
+    // Finish the current turn before showing the latest requested photo.
+    if (pages || slide === visible || !loaded.includes(slide)) return;
+    const image = photos.current?.querySelector<HTMLImageElement>(
+      'picture[aria-hidden="false"] img',
+    );
+    if (
+      image?.naturalWidth &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setPages({
+        src: image.currentSrc,
+        reverse: slide === (visible + slides.length - 1) % slides.length,
+        zoom: getComputedStyle(image).transform,
+      });
+    }
+    setVisible(slide);
+  }, [slide, loaded, visible, pages]);
+  useEffect(() => {
+    if (!pages) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const finish = () => setPages(null);
+    const turns = photos
+      .current!.querySelector(".photo-pages")!
+      .getAnimations({ subtree: true });
+    Promise.all(turns.map((turn) => turn.finished)).then(finish, finish);
+    motion.addEventListener("change", finish);
+    return () => motion.removeEventListener("change", finish);
+  }, [pages]);
   return (
-    <div className="hero-photos">
+    <div className="hero-photos" ref={photos}>
       {slides.map(({ name, alt }, i) => {
         if (!loaded.includes(i) && slide !== i) return null;
         return (
-          <picture key={name} aria-hidden={ready !== i}>
+          <picture key={name} aria-hidden={visible !== i}>
             {i === 0 && (
               <source
                 type="image/avif"
@@ -237,21 +300,15 @@ function HeroPhotos({ slide }: { slide: number }) {
               fetchPriority="high"
               onLoad={({ currentTarget }) => {
                 if (loaded.includes(i)) return;
-                // Give even cached photos a transparent frame before the crossfade.
                 const show = () =>
-                  requestAnimationFrame(() =>
-                    requestAnimationFrame(() =>
-                      setLoaded((prev) =>
-                        prev.includes(i) ? prev : [...prev, i],
-                      ),
-                    ),
-                  );
+                  setLoaded((prev) => (prev.includes(i) ? prev : [...prev, i]));
                 currentTarget.decode().then(show, show);
               }}
             />
           </picture>
         );
       })}
+      {pages && <PhotoPages {...pages} />}
     </div>
   );
 }
