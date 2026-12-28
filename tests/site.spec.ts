@@ -110,6 +110,42 @@ for (const path of ["/", "/contact.html"]) {
   );
 }
 
+test("contact preview validates, shows the draft and keeps it local", async ({
+  page,
+}) => {
+  await page.goto("/contact.html");
+  const form = page.getByRole("form");
+  const preview = form.getByRole("button", { name: "Preview enquiry" });
+  const submissions: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET" || request.isNavigationRequest())
+      submissions.push(request.url());
+  });
+  await preview.click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await form.getByLabel("Full name").fill("Test Guest");
+  await form.getByLabel("Email address").fill("guest@example.com");
+  await form.getByLabel("Message").fill("Can we visit in June?");
+  await preview.click();
+  const draft = page.getByRole("dialog");
+  await expect(draft).toContainText("Can we visit in June?");
+  await expect(draft).toContainText("Nothing has been sent");
+  await draft.getByRole("button").click();
+  await expect(form.getByLabel("Message")).toHaveValue("Can we visit in June?");
+  expect(submissions).toEqual([]);
+});
+
+test("navigation unwinds and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const header = page.locator(".site-header");
+  await expect(header).toHaveCSS("animation-name", "nav-unwind");
+  await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
+  await expect(header).toHaveAttribute("data-compact", "true");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(header).toHaveCSS("animation-name", "none");
+});
+
 test("the gallery supports keyboard navigation and returns focus", async ({
   page,
 }) => {

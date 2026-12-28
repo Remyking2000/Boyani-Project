@@ -1,0 +1,134 @@
+.enquiry,
+dialog.draft {
+  --from: 28px;
+  background: var(--paper);
+  color: var(--green);
+  padding: clamp(26px, 3.25vw, 56px);
+  border-radius: 26px;
+  box-shadow: 0 20px 72px #06160f36;
+  min-width: 0;
+}
+.enquiry-heading,
+.enquiry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.enquiry h2 {
+  font-size: clamp(44px, 4.6vw, 74px);
+  margin: 0;
+}
+.enquiry p {
+  margin: 12px 0 28px;
+  font-size: 14px;
+  color: #455c52;
+}
+.enquiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.enquiry label,
+.draft dt {
+  font-weight: 700;
+  font-size: 14px;
+}
+.enquiry label span {
+  font-weight: 500;
+  font-size: 12px;
+  color: #52685d;
+}
+.enquiry label:last-child {
+  grid-column: 1/-1;
+}
+.enquiry input,
+.enquiry textarea {
+  display: block;
+  width: 100%;
+  padding: 9px 0;
+  font-weight: 500;
+  font-size: 16px;
+  border-bottom: 1px solid #74887c;
+  resize: vertical;
+}
+.enquiry :is(input, textarea)::placeholder {
+  color: #607066;
+}
+.enquiry :is(input, textarea):focus {
+  outline: none;
+  box-shadow: 0 2px var(--green);
+  border-color: var(--green);
+}
+.enquiry-actions {
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.enquiry a {
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.enquiry button:hover {
+  background: #305844;
+}
+dialog.draft[open] {
+  display: block;
+  width: min(92vw, 540px);
+  max-height: 88dvh;
+  height: auto;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.draft::backdrop {
+  background: #071d17bb;
+  backdrop-filter: blur(6px);
+}
+.draft dl {
+  margin-bottom: 28px;
+}
+.draft dl div {
+  border-top: 1px solid #15392e33;
+  padding: 10px 0;
+}
+.draft dd {
+  white-space: pre-wrap;
+}
+@media (max-width: 767px) {
+  .contact-photo {
+    bottom: auto;
+    height: 680px;
+  }
+  .contact-photo::after {
+    background: linear-gradient(#0d281e73, #0a221ac9 55%, var(--green));
+  }
+  .enquiry {
+    --from: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .enquiry,
+  dialog.draft {
+    padding: 26px 20px;
+    border-radius: 20px;
+  }
+  .enquiry-heading img {
+    width: 34px;
+  }
+  .enquiry h2 {
+    font-size: clamp(36px, 10vw, 46px);
+  }
+  .enquiry-fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .enquiry-actions,
+  .enquiry-actions button {
+    justify-content: center;
+  }
+  .enquiry-actions button {
+    width: 100%;
+    padding-inline: 12px;
+  }
+}

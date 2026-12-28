@@ -30,7 +30,7 @@ export default function App({ page }: { page: string }) {
     );
     const groups = [
       ".editorial-head > *, .property-facts > div, .estate-copy, .explore-copy",
-      ".gallery-section h2, .location-intro, .location-details, .contact-copy,.contact-photo",
+      ".gallery-section h2, .location-intro, .location-details, .contact-copy",
       ".privacy-head,.privacy-body section,.footer-invite > *, .footer-main > *",
     ];
     document

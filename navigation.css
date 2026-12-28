@@ -9,7 +9,8 @@
   display: flex;
   align-items: center;
   padding: 9px 10px 9px 18px;
-  background: var(--surface);
+  background: #fcf9f0e6;
+  backdrop-filter: blur(18px) saturate(125%);
   border: 1px solid #fffcf4cc;
   border-radius: 60px;
   white-space: nowrap;
@@ -21,8 +22,7 @@
 .site-header[data-compact="true"] {
   transform: translateY(-10px);
   padding-block: 5px;
-  background: #fcf9f0f5;
-  backdrop-filter: blur(16px);
+  background: #fcf9f0db;
   box-shadow:
     0 3px 8px #18372b0b,
     0 12px 30px #152e241c;
@@ -306,21 +306,67 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-header {
-    animation: nav-arrive 0.88s var(--drift) backwards;
+    animation: nav-unwind 1.05s var(--drift) backwards;
     transition:
       transform 0.55s var(--drift),
       padding 0.55s var(--drift),
       background 0.4s,
       box-shadow 0.5s;
   }
-  @keyframes nav-arrive {
+  .site-header:focus-within,
+  .site-header[data-open="true"] {
+    animation: none;
+  }
+  @keyframes nav-unwind {
     from {
-      translate: -50% -14px;
+      clip-path: inset(0 calc(100% - 66px) 0 0 round 60px);
+      translate: -50% -6px;
       opacity: 0;
     }
-    to {
-      translate: -50% 0;
+    20% {
       opacity: 1;
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 60px);
+    }
+  }
+  .site-header .brand img {
+    animation: roll-mark 1s var(--drift) backwards;
+  }
+  @keyframes roll-mark {
+    from {
+      rotate: -120deg;
+      scale: 0.78;
+    }
+  }
+  .site-header[data-compact="true"] .brand img {
+    rotate: 360deg;
+  }
+  @keyframes unroll-link {
+    0%,
+    100% {
+      transform: perspective(300px) rotateX(0deg);
+    }
+    32% {
+      transform: perspective(300px) translateY(-3px) rotateX(24deg);
+    }
+  }
+  @media (min-width: 768px) {
+    .site-header[data-compact="true"] .nav-rail a,
+    .site-header[data-compact="true"] .nav-contact {
+      animation: unroll-link 0.63s ease-in-out;
+    }
+    .site-header[data-compact="true"] .nav-rail a:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+    .site-header[data-compact="true"] .nav-rail a:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+    .site-header[data-compact="true"] .nav-rail a:nth-child(4) {
+      animation-delay: 0.18s;
+    }
+    .site-header[data-compact="true"] .nav-contact {
+      animation-delay: 0.24s;
     }
   }
   .nav-rail::after {
@@ -338,7 +384,9 @@
   .nav-contact svg,
   .menu-icon::before,
   .menu-icon::after {
-    transition: transform 0.42s var(--drift);
+    transition:
+      transform 0.42s var(--drift),
+      rotate 0.95s var(--drift);
   }
   @media (hover: hover) {
     .site-header .brand:hover img {

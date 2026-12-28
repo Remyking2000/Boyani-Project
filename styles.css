@@ -573,7 +573,13 @@ figcaption {
   margin-left: auto;
 }
 .contact-hero {
-  padding: 130px 6vw 6vw;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  grid-template-columns: 1fr minmax(420px, 1.16fr);
+  padding: clamp(128px, 16svh, 190px) max(6vw, (100vw - 1380px)/2)
+    clamp(56px, 7vw, 108px);
   border-radius: 0 0 55px 55px;
 }
 .contact-copy {
@@ -587,7 +593,18 @@ figcaption {
   margin-top: 30px;
 }
 .contact-photo {
-  height: clamp(420px, 60vh, 780px);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+}
+.contact-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #09271fba, #10271f52),
+    linear-gradient(transparent, #0d291ea6);
 }
 .contact-copy .text-link {
   display: flex;
@@ -881,19 +898,11 @@ body:has(dialog[open]) {
   .contact-hero {
     padding: 110px 6vw 30px;
   }
-  .contact-photo {
-    height: 36vh;
-  }
 }
 @media (max-width: 480px) {
   .contact-copy h1,
   .privacy-head h1 {
     font-size: 16vw;
-  }
-
-  .contact-photo {
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {

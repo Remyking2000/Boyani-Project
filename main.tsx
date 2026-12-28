@@ -7,6 +7,7 @@ import "./styles.css";
 import "./navigation.css";
 import "./location.css";
 import "./story.css";
+import "./contact.css";
 
 const root = document.getElementById("root")!;
 const app = <App page={location.pathname.split("/").pop() || "index.html"} />;

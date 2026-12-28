@@ -30,6 +30,14 @@ export default function Privacy() {
           </p>
         </section>
         <section>
+          <h2>Enquiry preview</h2>
+          <p>
+            The form on the contact page shows a draft in your browser. The
+            website does not send or store your entries. Please call Boyani
+            Ridge to make an enquiry.
+          </p>
+        </section>
+        <section>
           <h2>Maps and other links</h2>
           <p>
             The maps load from this website and do not request your location.
