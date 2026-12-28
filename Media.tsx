@@ -6,6 +6,26 @@ const slides = [
   ["terrace", "A shaded veranda overlooking the hillside"],
   ["house", "Courtyard and upper balcony of Boyani Ridge"],
 ];
+function usePhotoSwipe(step?: (delta: number) => void) {
+  const start = useRef<React.Touch | null>(null);
+  return {
+    onTouchStart(event: React.TouchEvent) {
+      start.current = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    onTouchEnd(event: React.TouchEvent) {
+      const origin = start.current;
+      start.current = null;
+      if (!origin || !step) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - origin.clientX;
+      const dy = end.clientY - origin.clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) {
+        step(dx < 0 ? 1 : -1);
+      }
+    },
+  };
+}
+
 function Viewer({
   children,
   close,
@@ -16,6 +36,7 @@ function Viewer({
   step?: (delta: number) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const swipe = usePhotoSwipe(step);
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -23,6 +44,7 @@ function Viewer({
   }, []);
   return (
     <dialog
+      {...swipe}
       ref={ref}
       aria-label="Boyani Ridge media viewer"
       onCancel={close}
@@ -108,7 +130,11 @@ export function Gallery({ children }: { children: ReactNode }) {
 }
 export function Hero() {
   const [slide, setSlide] = useState(0);
+  function changeSlide(delta: number) {
+    setSlide((current) => (current + delta + slides.length) % slides.length);
+  }
   const [film, setFilm] = useState(false);
+  const swipe = usePhotoSwipe(film ? undefined : changeSlide);
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = hero.current!;
@@ -123,12 +149,12 @@ export function Hero() {
   }, []);
   const [name, alt] = slides[slide];
   return (
-    <section ref={hero} className="hero">
+    <section ref={hero} className="hero" {...swipe}>
       <picture key={name}>
         {slide === 0 && (
           <source
             media="(max-width:650px)"
-            srcSet="assets/ridge-at-dusk-small.webp"
+            srcSet="assets/ridge-at-dusk-small.webp 1x, assets/ridge-at-dusk.webp 2x"
           />
         )}
         <img src={"assets/" + name + ".webp"} alt={alt} fetchPriority="high" />
@@ -160,11 +186,7 @@ export function Hero() {
           <span className="counter mr-3" aria-live="polite">
             0{slide + 1} <i /> 03
           </span>
-          <Controls
-            step={(delta) =>
-              setSlide((slide + delta + slides.length) % slides.length)
-            }
-          />
+          <Controls step={changeSlide} />
         </div>
       </div>
       {film && (

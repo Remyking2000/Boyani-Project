@@ -16,6 +16,14 @@ const Page =
 function App() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!(event.target as Element).closest(".site-header")) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+  useEffect(() => {
     const observer = new IntersectionObserver((entries) =>
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
