@@ -8,7 +8,12 @@ dialog.draft {
   box-shadow: 0 20px 72px #06160f36;
   min-width: 0;
 }
-.enquiry-heading,
+.enquiry-heading {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 16px;
+}
 .enquiry-actions {
   display: flex;
   align-items: center;
@@ -16,10 +21,13 @@ dialog.draft {
   gap: 16px;
 }
 .enquiry h2 {
-  font-size: clamp(44px, 4.6vw, 74px);
+  font-size: clamp(34px, 3.55vw, 56px);
+  text-align: center;
   margin: 0;
 }
 .enquiry p {
+  text-align: center;
+  text-wrap: balance;
   margin: 12px 0 28px;
   font-size: 14px;
   color: #455c52;
@@ -31,8 +39,16 @@ dialog.draft {
 }
 .enquiry label,
 .draft dt {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.enquiry label span,
+.enquiry input,
+.enquiry textarea {
+  text-transform: none;
+  letter-spacing: normal;
 }
 .enquiry label span {
   font-weight: 500;
@@ -117,7 +133,7 @@ dialog.draft[open] {
     width: 34px;
   }
   .enquiry h2 {
-    font-size: clamp(36px, 10vw, 46px);
+    font-size: clamp(26px, 7.7vw, 40px);
   }
   .enquiry-fields {
     grid-template-columns: 1fr;

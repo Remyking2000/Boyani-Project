@@ -224,9 +224,7 @@ export default function Location() {
     >
       <div className="location-intro">
         <p className="eyebrow section-label">Getting here</p>
-        <h2 id="location-title">
-          Find us <em>in Rabai.</em>
-        </h2>
+        <h2 id="location-title">Find us in Rabai</h2>
         <p>
           Boyani Ridge sits in the hills of Kilifi County, inland from Mombasa.
         </p>

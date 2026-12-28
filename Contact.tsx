@@ -20,9 +20,7 @@ function EnquiryForm() {
       }}
     >
       <div className="enquiry-heading">
-        <h2 id="enquiry-title">
-          Stay <em>enquiry</em>
-        </h2>
+        <h2 id="enquiry-title">Stay enquiry</h2>
         <img width="46" height="46" src="assets/boyani-mark.svg" alt="" />
       </div>
       <p>Preview only. Nothing is sent or saved by this site.</p>
@@ -77,9 +75,7 @@ function EnquiryForm() {
         <a href="privacy.html">Privacy policy</a>
       </div>
       <dialog ref={dialog} className="draft" aria-labelledby="draft-title">
-        <h2 id="draft-title">
-          Your <em>enquiry</em>
-        </h2>
+        <h2 id="draft-title">Your enquiry</h2>
         <p>
           Nothing has been sent. To enquire, call{" "}
           <a href="tel:+254722832123">0722 832123</a>.
@@ -119,9 +115,7 @@ export default function Contact() {
       <section className="contact-hero" aria-labelledby="contact-title">
         <div className="contact-copy">
           <p className="eyebrow section-label">Contact Us</p>
-          <h1 id="contact-title">
-            Plan your <em>stay.</em>
-          </h1>
+          <h1 id="contact-title">Plan your stay</h1>
           <p>
             Call us at Boyani Ridge to ask about dates, talk through your stay
             or find your way to the house.

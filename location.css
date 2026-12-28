@@ -10,18 +10,19 @@
   align-self: end;
 }
 .location-intro h2 {
-  font-size: clamp(52px, 5.1vw, 86px);
+  font-size: clamp(35px, 4.2vw, 70px);
   margin-bottom: 20px;
 }
 .location-intro p:last-child {
   font-size: clamp(16px, 1.2vw, 20px);
   max-width: 37ch;
+  margin-inline: auto;
 }
 .location-details {
   align-self: start;
 }
 .travel {
-  margin: 20px 0 32px;
+  margin: 20px auto 32px;
   max-width: 420px;
   font-size: 15px;
 }
@@ -55,7 +56,7 @@
   font-size: 14px;
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
-  margin-top: 10px;
+  margin: 10px auto 0;
 }
 .coordinates span:first-child {
   user-select: all;
@@ -169,7 +170,8 @@
   translate: -50% -50%;
   rotate: -55deg;
   color: #264e55;
-  font: italic clamp(17px, 3.9cqw, 32px)/1 var(--font-serif);
+  font: 400 clamp(12px, 2.8cqw, 23px)/1 var(--font-serif);
+  text-transform: uppercase;
   letter-spacing: 0.085em;
   text-shadow: none;
 }
@@ -227,8 +229,9 @@
   align-items: center;
   gap: 10px;
   padding: 10px clamp(14px, 2.7cqw, 22px);
-  font: 400 clamp(20px, 4.3cqw, 32px)/1.12 var(--font-serif);
-  letter-spacing: -0.02em;
+  font: 400 clamp(14px, 3cqw, 24px)/1.12 var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
   white-space: nowrap;
   background: var(--green);
   color: var(--paper);
@@ -289,8 +292,7 @@
   min-height: 44px;
   min-width: 68px;
   padding: 0 clamp(12px, 3cqw, 23px);
-  font-size: clamp(12px, 2.25cqw, 15px);
-  font-weight: 700;
+  font-size: clamp(11px, 2cqw, 13px);
 }
 .map-switch button[aria-pressed="true"] {
   background: var(--green);
@@ -364,7 +366,7 @@
     max-width: 640px;
   }
   .location-intro h2 {
-    font-size: clamp(47px, 10.8vw, 74px);
+    font-size: clamp(34px, 9vw, 60px);
   }
   .location-intro p:last-child {
     max-width: 46ch;
@@ -391,7 +393,7 @@
   }
   .directions {
     width: 100%;
-    font-size: 14px;
+    font-size: 12px;
     gap: 12px;
     padding-inline: 16px;
   }

@@ -20,6 +20,18 @@ for (const path of ["/", "/contact.html", "/privacy.html"]) {
           }),
         );
       });
+      const headings = await page
+        .locator("h1, h2, .brand")
+        .evaluateAll((elements) =>
+          elements.every((el) => {
+            const style = getComputedStyle(el);
+            return (
+              style.fontFamily.includes("Italiana") &&
+              style.textTransform === "uppercase"
+            );
+          }),
+        );
+      expect(headings).toBe(true);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

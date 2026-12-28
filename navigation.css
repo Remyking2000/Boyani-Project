@@ -27,11 +27,13 @@
     0 12px 30px #152e241c;
 }
 .site-header .brand {
-  font-size: 32px;
+  font-size: 22px;
   gap: 11px;
   min-height: 44px;
   padding-right: var(--inset);
-  letter-spacing: -0.028em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-wrap: nowrap;
 }
 .site-header .brand img {
   width: 42px;
@@ -46,9 +48,11 @@
   align-items: center;
 }
 .menu-panel {
-  font-size: 14px;
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 600;
 }
 .nav-rail {
   gap: var(--inset);
@@ -111,7 +115,7 @@
     padding-inline: 14px 8px;
   }
   .site-header .brand {
-    font-size: 28px;
+    font-size: 18px;
     gap: 8px;
   }
   .site-header .brand img {
@@ -142,7 +146,7 @@
     background: var(--surface);
   }
   .site-header .brand {
-    font-size: clamp(25px, 6.9vw, 32px);
+    font-size: clamp(15px, 4.7vw, 22px);
     padding: 0;
     gap: 9px;
     width: max-content;
@@ -153,11 +157,14 @@
   }
   #toggle {
     display: flex;
+    border-radius: 32px;
     align-items: center;
     gap: 11px;
     min-height: 44px;
-    font-size: 14px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
   .menu-icon {
     display: grid;
@@ -220,14 +227,14 @@
     border-bottom: 1px solid #15392e30;
     position: relative;
     padding: clamp(10px, 1.75svh, 18px) 0;
-    font: 400 clamp(29px, 8vw, 38px)/1.22 var(--font-serif);
-    letter-spacing: -0.015em;
+    font: 400 clamp(22px, 6vw, 31px)/1.22 var(--font-serif);
+    letter-spacing: 0.01em;
   }
   .nav-rail svg {
     display: block;
   }
   .nav-rail a[aria-current] {
-    font-style: italic;
+    color: #854031;
   }
   .nav-rail a[aria-current] svg {
     color: #b3513b;
@@ -238,7 +245,7 @@
     padding: 0 22px;
     background: var(--coral);
     color: var(--green);
-    font-size: 16px;
+    font-size: 13px;
     justify-content: space-between;
   }
   .nav-contact svg {
@@ -297,7 +304,7 @@
     gap: 0 24px;
   }
   .nav-rail a {
-    font-size: 25px;
+    font-size: clamp(15px, 3.3vw, 21px);
   }
   .menu-panel {
     max-height: calc(100dvh - 88px);

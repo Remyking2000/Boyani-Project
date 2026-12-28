@@ -70,11 +70,7 @@ export default function GardenFilm() {
             <span>Open film</span>
           </a>
         ) : (
-          <button
-            type="button"
-            className="film-control"
-            onClick={toggle}
-          >
+          <button type="button" className="film-control" onClick={toggle}>
             <span>
               <Icon size={17} fill={ended ? "none" : "currentColor"} />
               {action} film
@@ -83,7 +79,7 @@ export default function GardenFilm() {
         )}
       </div>
       <figcaption>
-        <em>A walk in the garden</em>
+        <span className="film-title">A walk in the garden</span>
         <span>00:09</span>
       </figcaption>
     </figure>

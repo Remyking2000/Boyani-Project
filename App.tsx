@@ -37,9 +37,9 @@ export default function App({ page }: { page: string }) {
       .querySelectorAll(groups.join(","))
       .forEach((el) => el.classList.add("reveal"));
     // Never hide content that was already painted before hydration.
-    const pending = Array.from(
-      document.querySelectorAll(".reveal, .section-label"),
-    ).filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
+    const pending = Array.from(document.querySelectorAll(".reveal")).filter(
+      (el) => el.getBoundingClientRect().top >= window.innerHeight,
+    );
     for (const el of pending) {
       el.classList.add("awaiting-reveal");
       observer.observe(el);

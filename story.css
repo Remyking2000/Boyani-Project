@@ -43,10 +43,11 @@ main {
     linear-gradient(transparent 30%, #0a261eab);
 }
 .estate-copy {
-  max-width: 510px;
+  max-width: 560px;
+  justify-self: center;
 }
 .estate-copy h2 {
-  font-size: clamp(58px, 6.25vw, 100px);
+  font-size: clamp(36px, 4.6vw, 76px);
   text-wrap: balance;
 }
 .film-print {
@@ -107,8 +108,6 @@ main {
   border-radius: 30px;
   color: var(--green);
   background: var(--paper);
-  font-size: 14px;
-  font-weight: 700;
   transition:
     background 0.32s,
     transform 0.32s;
@@ -124,10 +123,12 @@ main {
   gap: 8px;
   padding: 14px 2px 1px;
 }
-.film-print em {
-  font: italic clamp(21px, 1.85vw, 28px)/1.15 var(--font-serif);
+.film-print .film-title {
+  font: 400 clamp(16px, 1.3vw, 21px)/1.2 var(--font-serif);
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-.film-print figcaption span {
+.film-print figcaption span:last-child {
   font-size: 12px;
   letter-spacing: 0.1em;
 }
@@ -139,6 +140,7 @@ main {
     padding-block: 68px;
   }
   .estate-copy {
+    margin-inline: auto;
     width: 100%;
   }
   .estate-image:after {

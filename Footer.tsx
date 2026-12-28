@@ -15,9 +15,7 @@ export default function Footer({ home }: { home: boolean }) {
       <div className="footer-inner">
         {home && (
           <div className="footer-invite">
-            <h2>
-              Come stay <em>with us.</em>
-            </h2>
+            <h2>Come stay with us</h2>
             <a className="button button-coral" href="contact.html">
               Enquire about your stay <ArrowUpRight size={19} />
             </a>

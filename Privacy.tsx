@@ -3,9 +3,7 @@ export default function Privacy() {
     <main id="main" className="wrap privacy-main" tabIndex={-1}>
       <header className="privacy-head">
         <p className="eyebrow section-label">Boyani Ridge</p>
-        <h1>
-          Privacy <em>Policy.</em>
-        </h1>
+        <h1>Privacy policy</h1>
         <p>
           This notice describes the website and how to contact Boyani Ridge
           about your personal information.

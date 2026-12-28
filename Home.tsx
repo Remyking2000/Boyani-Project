@@ -13,9 +13,7 @@ function Explore() {
     >
       <div className="explore-copy">
         <p className="eyebrow section-label">Explore Rabai</p>
-        <h2 id="explore-title">
-          Beyond <em>the ridge.</em>
-        </h2>
+        <h2 id="explore-title">Beyond the ridge</h2>
         <p>
           A walk in the hills might take you past a stream or a village church.
           A little further afield, Rabai’s museum and sacred forests tell two
@@ -182,9 +180,7 @@ export default function Home() {
         <GardenFilm />
         <div className="estate-copy">
           <p className="eyebrow section-label">Gardens &amp; views</p>
-          <h2 id="estate-title">
-            As the <em>sun sets.</em>
-          </h2>
+          <h2 id="estate-title">As the sun sets</h2>
           <p>
             Clipped hedges follow the slope of the garden. A fence surrounds the
             acre and a half of private grounds, but the view carries on over the
