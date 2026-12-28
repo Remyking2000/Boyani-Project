@@ -175,34 +175,30 @@ test("photos change independently of the inline garden film", async ({
   await page.getByRole("button", { name: "Next photo" }).first().click();
   await expect(page.locator(".hero picture").nth(1)).toHaveCSS("opacity", "1");
   await expect(page.locator(".hero picture").first()).toHaveCSS("opacity", "0");
-  await expect(page.locator(".photo-pages")).toHaveCount(0);
 });
 
-test("hero pages peel in sequence and finish on the requested photo", async ({
-  page,
-}) => {
+test("hero photos crossfade as whole images", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const next = page
-    .locator(".hero-switch")
-    .getByRole("button", { name: "Next photo" });
-  const pages = page.locator(".photo-pages");
-  await next.click();
-  await expect(pages.locator("div")).toHaveCount(15);
-  await expect(pages.locator("div").last()).toHaveCSS(
-    "animation-delay",
-    "0.64s",
+  await page.getByRole("button", { name: "Next photo" }).first().click();
+  const photos = page.locator(".hero picture");
+  await expect(photos.nth(1)).toHaveCSS("transition-property", "opacity");
+  await page.waitForFunction(
+    () => {
+      const images = document.querySelectorAll(".hero picture");
+      return (
+        images.length === 2 &&
+        Array.from(images).every((image) => {
+          const opacity = Number(getComputedStyle(image).opacity);
+          return opacity > 0 && opacity < 1;
+        })
+      );
+    },
+    undefined,
+    { timeout: 5000 },
   );
-  await next.click();
-  await expect(page.locator(".hero picture").nth(2)).toHaveAttribute(
-    "aria-hidden",
-    "false",
-  );
-  await expect(pages).toHaveCount(0);
-  await page.getByRole("button", { name: "Previous photo" }).first().click();
-  await expect(pages).toHaveAttribute("data-reverse", "true");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(pages).toHaveCount(0);
+  await expect(photos.first()).toHaveCSS("opacity", "0");
+  await expect(photos.nth(1)).toHaveCSS("opacity", "1");
 });
 
 test("motion responds to the visitor's preference", async ({ page }) => {
