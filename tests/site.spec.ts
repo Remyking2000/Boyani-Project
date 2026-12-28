@@ -1,0 +1,178 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const destination = "-3.8900461,39.6316321";
+
+for (const path of ["/", "/contact.html", "/privacy.html"]) {
+  test(
+    path + " has accessible content and fits the screen",
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto(path);
+      await expect(page.locator("h1")).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(
+          Array.from(document.images, (img) => {
+            img.loading = "eager";
+            return img.decode();
+          }),
+        );
+      });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations).toEqual([]);
+      expect(errors).toEqual([]);
+    },
+  );
+}
+
+for (const path of ["/", "/contact.html"]) {
+  test(
+    path + " positions the pin on the supplied coordinates in both views",
+    async ({ page }) => {
+      await page.goto(path + "#location");
+      const map = page.locator(".ridge-map");
+      await map.scrollIntoViewIfNeeded();
+      // Expected coordinates in pixels on each 1500 x 1600 terrain print.
+      for (const [name, x, y] of [
+        ["Coast", 635.2, 369.65],
+        ["Local area", 750, 600],
+      ] as const) {
+        const toggle = map.getByRole("button", { name });
+        await toggle.click();
+        await expect(toggle).toHaveAttribute("aria-pressed", "true");
+        await map
+          .locator("img")
+          .evaluate((img: HTMLImageElement) => img.decode());
+        const position = await map
+          .locator(".map-pin")
+          .evaluate((pin: HTMLElement) => {
+            const point = pin.getBoundingClientRect();
+            const paper = pin.parentElement!.getBoundingClientRect();
+            const mark = getComputedStyle(pin, "::after");
+            const centerY =
+              point.y + parseFloat(mark.top) + parseFloat(mark.height) / 2;
+            return {
+              x: parseFloat(pin.style.left) * 15,
+              y: parseFloat(pin.style.top) * 16,
+              pixelX: point.x + point.width / 2 - paper.x,
+              pixelY: centerY - paper.y,
+              width: paper.width,
+              height: paper.height,
+            };
+          });
+        expect(position.x).toBeCloseTo(x, 1);
+        expect(position.y).toBeCloseTo(y, 1);
+        // Transforms can round to the nearest CSS pixel on mobile WebKit.
+        expect(
+          Math.abs(position.pixelX - (x * position.width) / 1500),
+        ).toBeLessThan(0.51);
+        expect(
+          Math.abs(position.pixelY - (y * position.height) / 1600),
+        ).toBeLessThan(0.51);
+        const collisions = await map.evaluate((el) => {
+          const controls = el
+            .querySelector(".map-switch")!
+            .getBoundingClientRect();
+          return Array.from(
+            el.querySelectorAll(".place span, .ocean, .map-pin"),
+          )
+            .filter((node) => {
+              const box = node.getBoundingClientRect();
+              return (
+                box.right > controls.left &&
+                box.left < controls.right &&
+                box.bottom > controls.top &&
+                box.top < controls.bottom
+              );
+            })
+            .map((node) => node.textContent);
+        });
+        expect(collisions).toEqual([]);
+        for (const link of await page
+          .locator(".map-pin,.directions,.footer-contact a[href*='google.com']")
+          .all()) {
+          const url = new URL((await link.getAttribute("href")) || "");
+          expect(url.origin + url.pathname).toBe(
+            "https://www.google.com/maps/dir/",
+          );
+          expect(url.searchParams.get("api")).toBe("1");
+          expect(url.searchParams.get("destination")).toBe(destination);
+        }
+      }
+    },
+  );
+}
+
+test("the gallery supports keyboard navigation and returns focus", async ({
+  page,
+}) => {
+  await page.goto("/#gallery");
+  const photo = page.locator("[data-gallery]").first();
+  await photo.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByRole("status")).toContainText("A bedroom");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(photo).toBeFocused();
+});
+
+test("photos change independently of the inline garden film", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("header video, .hero video")).toHaveCount(0);
+  await expect(page.locator("#garden-film video")).toHaveAttribute(
+    "preload",
+    "none",
+  );
+  await expect(page.getByRole("button", { name: "Play film" })).toBeVisible();
+  await page.getByRole("button", { name: "Next photo" }).first().click();
+  await expect(page.locator(".hero picture").nth(1)).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hero picture").first()).toHaveCSS("opacity", "0");
+});
+
+test("motion responds to the visitor's preference", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const title = page.locator("h1 span").first();
+  await expect(title).toHaveCSS("animation-name", "rise");
+  await page.evaluate(() => window.scrollTo({ top: 180, behavior: "instant" }));
+  await expect(page.locator(".hero-content")).not.toHaveCSS("opacity", "1");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(title).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-content")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hero-photos")).toHaveCSS("transform", "none");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.locator(".map-switch button").last().click();
+  await expect(page.locator(".map-pin span")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+});
+
+test("the production page has phone and directions before JavaScript", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/");
+  await expect(page.locator(".footer-phone")).toHaveAttribute(
+    "href",
+    "tel:+254722832123",
+  );
+  await expect(page.locator(".directions")).toHaveAttribute(
+    "href",
+    /destination=-3\.8900461%2C39\.6316321$/,
+  );
+  await page.close();
+});

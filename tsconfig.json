@@ -9,5 +9,10 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["*.tsx"]
+  "include": [
+    "*.tsx",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "tests/**/*.ts"
+  ]
 }

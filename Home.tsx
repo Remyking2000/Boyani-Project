@@ -1,10 +1,99 @@
+import GardenFilm from "./GardenFilm";
+import Picture from "./Picture";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Hero, Gallery } from "./Media";
-import { ArrowUpRight } from "lucide-react";
+import Location from "./Location";
+
+function Explore() {
+  return (
+    <section
+      className="wrap explore"
+      id="explore"
+      aria-labelledby="explore-title"
+    >
+      <div className="explore-copy">
+        <p className="eyebrow section-label">Explore Rabai</p>
+        <h2 id="explore-title">
+          Beyond <em>the ridge.</em>
+        </h2>
+        <p>
+          A walk in the hills might take you past a stream or a village church.
+          A little further afield, Rabai’s museum and sacred forests tell two
+          very different stories of the coast.
+        </p>
+        <div className="local-guide">
+          <details>
+            <summary>
+              Rabai Historic Museum <Plus />
+            </summary>
+            <p>
+              The museum tells the story of Rabai’s mission station, where work
+              on a church began in 1846. It traces the mission’s part in the
+              history of education and the emancipation of enslaved people in
+              East Africa.
+            </p>
+            <a className="text-link" href="https://museums.or.ke/rabai-museum/">
+              Museum information <ArrowUpRight size={16} />
+            </a>
+          </details>
+          <details>
+            <summary>
+              The historic churches <Plus />
+            </summary>
+            <p>
+              St Paul’s Anglican Church stands in Rabai. Nearby Ribe is where
+              the Methodist Church in Kenya began in 1862.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Kaya Ribe &amp; Kaya Rabai <Plus />
+            </summary>
+            <p>
+              These sacred Mijikenda forests protect the sites of earlier
+              settlements. Councils of elders care for the Kayas. Ask the local
+              custodians whether visits are welcome before making plans.
+            </p>
+            <a
+              className="text-link"
+              href="https://whc.unesco.org/en/list/1231/"
+            >
+              UNESCO’s guide to the Kayas <ArrowUpRight size={16} />
+            </a>
+          </details>
+          <details>
+            <summary>
+              Forest trails &amp; streams <Plus />
+            </summary>
+            <p>
+              For a morning on foot, ask locally about the trails near Ribe and
+              which paths are open. A local guide can help you choose a walk
+              that follows the streams or climbs back towards the ridge.
+            </p>
+          </details>
+        </div>
+      </div>
+      <figure className="explore-image reveal">
+        <Picture
+          file="garden-overlook"
+          avifSet="assets/garden-overlook-small.avif 640w, assets/garden-overlook.avif 960w"
+          sizes="(max-width: 767px) 86vw, 38vw"
+          alt="Clipped hedges descending towards the wooded hills beyond Boyani Ridge"
+          width="960"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Looking out from Boyani Ridge</figcaption>
+      </figure>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <Hero />
-
       <section
         className="wrap home-story"
         id="the-home"
@@ -20,30 +109,34 @@ export default function Home() {
             </h2>
           </div>
           <p>
-            Set into the green hills of Rabai, Boyani Ridge is a four-bedroom
-            holiday home for time away together. Each bedroom has its own
-            ensuite, and the veranda is a place to sit and watch the light
-            change over the hills.
+            Follow the garden path up to Boyani Ridge, a private holiday home in
+            the hills of Rabai. Four ensuite bedrooms give everyone a space of
+            their own. The veranda is where you come together, with a view that
+            stretches all the way to Mombasa.
           </p>
         </div>
         <div className="photo-pair">
           <figure className="photo-main reveal">
-            <img
-              src="assets/terrace.webp"
+            <Picture
+              file="terrace"
+              avifSet="assets/terrace-small.avif 720w, assets/terrace.avif 1360w"
+              sizes="(max-width: 767px) 86vw, 50vw"
               alt="Chairs and a cushioned bench on the veranda overlooking the hills"
-              width="1600"
-              height="1200"
+              width="1360"
+              height="1020"
               loading="lazy"
               decoding="async"
             />
             <figcaption>The veranda at Boyani Ridge</figcaption>
           </figure>
           <figure className="photo-offset reveal">
-            <img
-              src="assets/garden-path.webp"
-              alt="A narrow path through terraced hedges leading up to the house"
-              width="1200"
-              height="1600"
+            <Picture
+              file="garden-path"
+              avifSet="assets/garden-path-small.avif 540w, assets/garden-path.avif 900w"
+              sizes="(max-width: 767px) 67vw, 30vw"
+              alt="A path through bright green hedges leading up to the house"
+              width="900"
+              height="1200"
               loading="lazy"
               decoding="async"
             />
@@ -65,225 +158,54 @@ export default function Home() {
           </div>
         </dl>
       </section>
-
       <section
         className="estate"
         id="the-estate"
         aria-labelledby="estate-title"
       >
-        <div className="estate-image reveal">
-          <img
-            src="assets/hillside-view.webp"
-            alt="Tree-covered hills and a distant horizon at sunset, seen from Boyani Ridge"
-            width="1600"
-            height="1200"
+        <div className="estate-image">
+          <Picture
+            file="hillside-view"
+            avifSet="assets/hillside-view-small.avif 780w, assets/hillside-view.avif 1400w"
+            sizes="100vw"
+            alt="Tree-covered hills and a soft pink horizon at sunset, seen from the ridge"
+            width="1400"
+            height="1050"
             loading="lazy"
             decoding="async"
           />
         </div>
+        <GardenFilm />
         <div className="estate-copy">
-          <p className="eyebrow section-label">The Gardens &amp; Views</p>
+          <p className="eyebrow section-label">Gardens &amp; views</p>
           <h2 id="estate-title">
-            Room to <em>breathe.</em>
+            As the <em>sun sets.</em>
           </h2>
           <p>
-            The manicured gardens follow the contours of the hillside across a
-            private, fenced one-and-a-half-acre estate. From the ridge, the view
-            stretches towards Mombasa, where distant lights come into view after
-            sunset.
+            Clipped hedges follow the slope of the garden. A fence surrounds the
+            acre and a half of private grounds, but the view carries on over the
+            trees. As daylight fades, the lights of Mombasa begin to show.
           </p>
           <a className="text-link" href="#gallery">
-            See the estate in photos <ArrowUpRight size={18} />
+            See the photographs <ArrowUpRight size={18} />
           </a>
         </div>
       </section>
-
-      <section
-        className="wrap explore"
-        id="explore"
-        aria-labelledby="explore-title"
-      >
-        <div className="explore-copy">
-          <p className="eyebrow section-label">Explore Rabai</p>
-          <h2 id="explore-title">
-            Beyond <em>the ridge.</em>
-          </h2>
-          <p>
-            Follow the forest trails and streams of Rabai, or spend time with
-            the area’s history at Rabai Historic Museum and its historic
-            churches. Kaya Ribe and Kaya Rabai are sacred forest sites tied to
-            local Mijikenda heritage. Ask locally about access and visiting
-            etiquette before setting out.
-          </p>
-        </div>
-        <figure className="explore-image reveal">
-          <img
-            src="assets/garden-overlook.webp"
-            alt="Terraced planting and the green hills just beyond the grounds at Boyani Ridge"
-            width="1200"
-            height="1600"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Looking out from Boyani Ridge</figcaption>
-        </figure>
-      </section>
-
+      <Explore />
       <section
         className="gallery-section"
         id="gallery"
         aria-labelledby="gallery-title"
       >
         <div className="wrap">
-          <p className="eyebrow section-label">Photo Gallery</p>
+          <p className="eyebrow section-label">Photo gallery</p>
           <h2 id="gallery-title">
             Around <em>Boyani.</em>
           </h2>
-          <Gallery>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/house.webp"
-                data-gallery=""
-                aria-label="Enlarge photo of the courtyard"
-              >
-                <img
-                  src="assets/house.webp"
-                  alt="Boyani Ridge from the stone courtyard"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>The Courtyard</figcaption>
-            </figure>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/living-room.webp"
-                data-gallery
-                aria-label="Enlarge photo of the living room"
-              >
-                <img
-                  src="assets/living-room.webp"
-                  alt="Double-height living room with timber-framed windows and grey sofas"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>The Living Room</figcaption>
-            </figure>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/garden-overlook.webp"
-                data-gallery
-                aria-label="Enlarge photo of the gardens"
-              >
-                <img
-                  src="assets/garden-overlook.webp"
-                  alt="Clipped hedges framing a garden path below the veranda"
-                  width="1200"
-                  height="1600"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>The Gardens</figcaption>
-            </figure>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/covered-terrace.webp"
-                data-gallery
-                aria-label="Enlarge photo of the covered terrace"
-              >
-                <img
-                  src="assets/covered-terrace.webp"
-                  alt="Timber posts and woven roof above the open-sided terrace"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>The Covered Terrace</figcaption>
-            </figure>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/bedroom.webp"
-                data-gallery
-                aria-label="Enlarge photo of a bedroom"
-              >
-                <img
-                  src="assets/bedroom.webp"
-                  alt="A bedroom with a draped mosquito net and daylight at the veranda doors"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>A Bedroom</figcaption>
-            </figure>
-            <figure className="gallery-item reveal">
-              <a
-                href="assets/hillside-view.webp"
-                data-gallery
-                aria-label="Enlarge photo of the view from the ridge"
-              >
-                <img
-                  src="assets/hillside-view.webp"
-                  alt="A view over trees and low hills towards the distant horizon"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <ArrowUpRight size={18} />
-              </a>
-              <figcaption>The View from the Ridge</figcaption>
-            </figure>
-          </Gallery>
+          <Gallery />
         </div>
       </section>
-
-      <section className="wrap visit" aria-labelledby="visit-title">
-        <div className="visit-top">
-          <div>
-            <p className="eyebrow section-label">Location &amp; Enquiries</p>
-            <h2 id="visit-title">
-              Find us <em>in Rabai.</em>
-            </h2>
-            <p>
-              Boyani Ridge is in the hills of Rabai, Kilifi County. Call us for
-              directions and to talk through your stay.
-            </p>
-          </div>
-          <dl className="travel">
-            <div>
-              <dt>From the train station</dt>
-              <dd>Approx. 45 minutes</dd>
-            </div>
-            <div>
-              <dt>From the airport</dt>
-              <dd>Approx. 50 minutes</dd>
-            </div>
-          </dl>
-        </div>
-        <div className="visit-actions">
-          <a className="button button-coral" href="contact.html">
-            Enquire about your stay <ArrowUpRight size={18} />
-          </a>
-          <a className="text-link" href="tel:+254722832123">
-            0722 832123 <ArrowUpRight size={18} />
-          </a>
-        </div>
-      </section>
+      <Location />
     </main>
   );
 }

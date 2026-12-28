@@ -3,3 +3,5 @@ dist/
 Boyani Photos/
 .env*
 *.log
+test-results/
+playwright-report/

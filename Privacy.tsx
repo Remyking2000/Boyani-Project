@@ -1,6 +1,6 @@
 export default function Privacy() {
   return (
-    <main id="main" className="wrap privacy-main">
+    <main id="main" className="wrap privacy-main" tabIndex={-1}>
       <header className="privacy-head">
         <p className="eyebrow section-label">Boyani Ridge</p>
         <h1>
@@ -24,10 +24,18 @@ export default function Privacy() {
           <h2>Visiting this website</h2>
           <p>
             The website has no analytics, advertising trackers or site-set
-            cookies. The enquiry form is disabled and cannot receive or transmit
-            your information. The server used to deliver the pages may process
-            network information, such as your IP address, to serve requests and
-            maintain security.
+            cookies. Stay enquiries are handled by phone. The server used to
+            deliver the pages may process network information, such as your IP
+            address, to serve requests and maintain security.
+          </p>
+        </section>
+        <section>
+          <h2>Maps and other links</h2>
+          <p>
+            The maps load from this website and do not request your location.
+            Copying the house coordinates writes them to your clipboard. Opening
+            directions sends the destination to Google Maps. Google and other
+            linked sites have their own privacy policies.
           </p>
         </section>
         <section>

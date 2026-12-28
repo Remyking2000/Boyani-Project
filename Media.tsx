@@ -1,11 +1,55 @@
+import Picture from "./Picture";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
+import {
+  ArrowDown,
+  Pause,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+  Play,
+  X,
+} from "lucide-react";
 
 const slides = [
-  ["ridge-at-dusk", "Boyani Ridge above flowering hedges at dusk"],
-  ["terrace", "A shaded veranda overlooking the hillside"],
-  ["house", "Courtyard and upper balcony of Boyani Ridge"],
+  { name: "ridge-at-dusk", alt: "Boyani Ridge above flowering hedges at dusk" },
+  { name: "terrace", alt: "A shaded veranda overlooking the hillside" },
+  { name: "house", alt: "Courtyard and upper balcony of Boyani Ridge" },
 ];
+
+const gallery = [
+  {
+    name: "living-room",
+    title: "The living room",
+    alt: "Double-height living room with timber-framed windows and grey sofas",
+  },
+  {
+    name: "bedroom",
+    title: "A bedroom",
+    alt: "White netting around the bed and daylight through the veranda doors",
+  },
+  {
+    name: "staircase",
+    title: "The staircase",
+    alt: "The timber staircase seen from below against tall windows",
+  },
+  {
+    name: "garden-at-dusk",
+    title: "The garden at dusk",
+    alt: "A stone path between clipped hedges below the balconies at sunset",
+  },
+  {
+    name: "covered-terrace",
+    title: "The covered terrace",
+    alt: "Timber posts and a woven roof above the open-sided terrace",
+  },
+  {
+    name: "house",
+    title: "The courtyard",
+    alt: "Boyani Ridge from the stone courtyard",
+  },
+];
+
 function usePhotoSwipe(step?: (delta: number) => void) {
   const start = useRef<React.Touch | null>(null);
   return {
@@ -33,45 +77,49 @@ function Viewer({
 }: {
   children: ReactNode;
   close: () => void;
-  step?: (delta: number) => void;
+  step: (delta: number) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const swipe = usePhotoSwipe(step);
   useEffect(() => {
     const dialog = ref.current!;
+    const previousFocus = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (previousFocus instanceof HTMLElement)
+        previousFocus.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog
       {...swipe}
       ref={ref}
-      aria-label="Boyani Ridge media viewer"
+      aria-label="Photo gallery"
       onCancel={close}
       onClick={(e) => {
         if (e.target === ref.current) close();
       }}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") step?.(-1);
-        if (e.key === "ArrowRight") step?.(1);
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
       }}
     >
       <button
-        className="circle absolute top-4 right-4"
+        className="circle viewer-close"
         aria-label="Close"
         onClick={close}
       >
         <X />
       </button>
       {children}
-      {step && (
-        <div className="flex gap-4 justify-center mt-3">
-          <Controls step={step} />
-        </div>
-      )}
+      <div className="flex gap-4 justify-center mt-3">
+        <Controls step={step} />
+      </div>
     </dialog>
   );
 }
+
 function Controls({ step }: { step: (delta: number) => void }) {
   return (
     <>
@@ -92,115 +140,276 @@ function Controls({ step }: { step: (delta: number) => void }) {
     </>
   );
 }
-export function Gallery({ children }: { children: ReactNode }) {
+
+export function Gallery() {
   const [index, setIndex] = useState<number | null>(null);
-  const grid = useRef<HTMLDivElement>(null);
-  const photos = grid.current?.querySelectorAll("img");
+  const current = index === null ? null : gallery[index];
   return (
     <>
-      <div
-        ref={grid}
-        className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-10"
-        onClick={(event) => {
-          const link = (event.target as Element).closest("a");
-          if (!link) return;
-          event.preventDefault();
-          setIndex(
-            Array.from(grid.current!.querySelectorAll("a")).indexOf(link),
-          );
-        }}
-      >
-        {children}
+      <div className="gallery-grid grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-8">
+        {gallery.map((photo, i) => (
+          <figure className="gallery-item reveal" key={photo.name}>
+            <a
+              href={"assets/" + photo.name + ".webp"}
+              data-gallery=""
+              aria-label={"Enlarge photo of " + photo.title.toLowerCase()}
+              onClick={(event) => {
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return;
+                event.preventDefault();
+                event.currentTarget.focus({ preventScroll: true });
+                setIndex(i);
+              }}
+            >
+              <Picture
+                file={photo.name}
+                avifSet={"assets/" + photo.name + "-small.avif"}
+                alt={photo.alt}
+                width="640"
+                height={photo.name === "garden-at-dusk" ? 640 : 480}
+                loading="lazy"
+                decoding="async"
+              />
+              <Maximize2 size={18} />
+            </a>
+            <figcaption>{photo.title}</figcaption>
+          </figure>
+        ))}
       </div>
-      {photos && index !== null && (
+      {current && index !== null && (
         <Viewer
           close={() => setIndex(null)}
           step={(delta) =>
-            setIndex((index + delta + photos.length) % photos.length)
+            setIndex((index + delta + gallery.length) % gallery.length)
           }
         >
-          <img src={photos[index].src} alt={photos[index].alt} />
-          <p className="text-sm mt-3 text-center" aria-live="polite">
-            {photos[index].alt}
+          <Picture key={current.name} file={current.name} alt={current.alt} />
+          <p className="mt-3 text-center" role="status">
+            {current.title}{" "}
+            <span className="ml-4 text-sm">
+              {index + 1} / {gallery.length}
+            </span>
           </p>
         </Viewer>
       )}
     </>
   );
 }
-export function Hero() {
-  const [slide, setSlide] = useState(0);
-  function changeSlide(delta: number) {
-    setSlide((current) => (current + delta + slides.length) % slides.length);
-  }
-  const [film, setFilm] = useState(false);
-  const swipe = usePhotoSwipe(film ? undefined : changeSlide);
+
+// Only mount photos people ask for. Keep the last one visible as the next loads.
+function HeroPhotos({ slide }: { slide: number }) {
+  const [loaded, setLoaded] = useState([0]);
+  const [visible, setVisible] = useState(0);
+  const ready = loaded.includes(slide) ? slide : visible;
+  useEffect(() => {
+    setVisible(ready);
+  }, [ready]);
+  return (
+    <div className="hero-photos">
+      {slides.map(({ name, alt }, i) => {
+        if (!loaded.includes(i) && slide !== i) return null;
+        return (
+          <picture key={name} aria-hidden={ready !== i}>
+            {i === 0 && (
+              <source
+                type="image/avif"
+                media="(max-aspect-ratio: 4/5)"
+                srcSet="assets/ridge-portrait.avif"
+              />
+            )}
+            <source type="image/avif" srcSet={"assets/" + name + ".avif"} />
+            {i === 0 && (
+              <source
+                media="(max-aspect-ratio: 4/5)"
+                srcSet="assets/ridge-portrait.webp"
+              />
+            )}
+            <img
+              src={"assets/" + name + ".webp"}
+              alt={alt}
+              width="1600"
+              height="1200"
+              fetchPriority="high"
+              onLoad={({ currentTarget }) => {
+                if (loaded.includes(i)) return;
+                // Give even cached photos a transparent frame before the crossfade.
+                const show = () =>
+                  requestAnimationFrame(() =>
+                    requestAnimationFrame(() =>
+                      setLoaded((prev) =>
+                        prev.includes(i) ? prev : [...prev, i],
+                      ),
+                    ),
+                  );
+                currentTarget.decode().then(show, show);
+              }}
+            />
+          </picture>
+        );
+      })}
+    </div>
+  );
+}
+
+function useHeroMotion() {
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
-    const el = hero.current!;
+    const element = hero.current!;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let height = element.offsetHeight;
     function update() {
-      const progress = Math.min(1, Math.max(0, scrollY / el.offsetHeight));
-      el.style.setProperty("--fade", String(Math.max(0, 1 - progress * 1.8)));
-      el.style.setProperty("--shift", progress * 12 + "%");
+      frame = 0;
+      const progress = Math.max(0, Math.min(1, window.scrollY / height));
+      element.style.setProperty(
+        "--fade",
+        String(Math.max(0, 1 - progress * 1.85)),
+      );
+      element.style.setProperty("--shift", progress * 12 + "%");
     }
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    function requestUpdate() {
+      if (!frame && window.scrollY < height + window.innerHeight)
+        frame = requestAnimationFrame(update);
+    }
+    function sync() {
+      window.removeEventListener("scroll", requestUpdate);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (preference.matches) {
+        element.style.removeProperty("--fade");
+        element.style.removeProperty("--shift");
+        return;
+      }
+      height = element.offsetHeight;
+      update();
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+    }
+    sync();
+    preference.addEventListener("change", sync);
+    window.addEventListener("resize", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", sync);
+      preference.removeEventListener("change", sync);
+    };
   }, []);
-  const [name, alt] = slides[slide];
+  return hero;
+}
+
+export function Hero() {
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [canRotate, setCanRotate] = useState(false);
+  const hero = useHeroMotion();
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const element = hero.current!;
+    let inView = false;
+    const sync = () =>
+      setCanRotate(!motion.matches && !document.hidden && inView);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.intersectionRatio > 0.5;
+        sync();
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    observer.observe(element);
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [hero]);
+  const rotating = canRotate && !paused && !hovered;
+  useEffect(() => {
+    if (!rotating) return;
+    const timer = window.setInterval(
+      () => setSlide((index) => (index + 1) % slides.length),
+      8500,
+    );
+    return () => window.clearInterval(timer);
+  }, [rotating]);
+  function changeSlide(delta: number) {
+    setPaused(true);
+    setSlide((current) => (current + delta + slides.length) % slides.length);
+  }
+  const swipe = usePhotoSwipe(changeSlide);
   return (
-    <section ref={hero} className="hero" {...swipe}>
-      <picture key={name}>
-        {slide === 0 && (
-          <source
-            media="(max-width:650px)"
-            srcSet="assets/ridge-at-dusk-small.webp 1x, assets/ridge-at-dusk.webp 2x"
-          />
-        )}
-        <img src={"assets/" + name + ".webp"} alt={alt} fetchPriority="high" />
-      </picture>
+    <section
+      ref={hero}
+      className="hero"
+      {...swipe}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) setPaused(true);
+      }}
+      aria-label="Boyani Ridge photographs"
+      aria-roledescription="carousel"
+    >
+      <HeroPhotos slide={slide} />
       <div className="hero-content">
         <p className="eyebrow flex items-center justify-center gap-4">
           Rabai, Kilifi · Kenya
         </p>
         <h1>
-          Escape to
-          <br />
-          tranquil <em>luxury</em>
+          <span>Escape to</span>{" "}
+          <span>
+            tranquil <em>luxury</em>
+          </span>
         </h1>
         <a className="button button-coral" href="contact.html">
           Enquire about your stay <ArrowUpRight size={19} />
         </a>
       </div>
       <div className="hero-bottom flex items-center justify-between">
-        <button
-          onClick={() => setFilm(true)}
-          className="flex items-center gap-3"
+        <a
+          className="hero-down flex items-center gap-3"
+          href="#the-home"
+          aria-label="Discover the home"
         >
           <span className="circle">
-            <Play fill="currentColor" size={14} />
+            <ArrowDown size={20} />
           </span>
-          Watch film
-        </button>
-        <div className="flex items-center gap-2">
-          <span className="counter mr-3" aria-live="polite">
-            0{slide + 1} <i /> 03
+          <span>Discover the home</span>
+        </a>
+        <div
+          className="hero-switch flex items-center gap-2"
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setHovered(true);
+          }}
+          onPointerLeave={() => setHovered(false)}
+        >
+          <button
+            className="rotation circle"
+            type="button"
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
+          <span className="counter mr-3" aria-hidden="true">
+            0{slide + 1}
+            <i />0{slides.length}
+          </span>
+          <span
+            className="sr-only"
+            aria-live={rotating ? "off" : "polite"}
+            aria-atomic="true"
+          >
+            Photo {slide + 1} of {slides.length}. {slides[slide].alt}.
           </span>
           <Controls step={changeSlide} />
         </div>
       </div>
-      {film && (
-        <Viewer close={() => setFilm(false)}>
-          <video
-            controls
-            playsInline
-            autoPlay
-            muted
-            src="assets/garden.mp4"
-            aria-label="A silent walk past the garden hedges, house and flowers at dusk"
-          />
-        </Viewer>
-      )}
     </section>
   );
 }
