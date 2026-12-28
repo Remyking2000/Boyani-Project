@@ -147,15 +147,43 @@ test("contact preview validates, shows the draft and keeps it local", async ({
   expect(submissions).toEqual([]);
 });
 
-test("navigation unwinds and respects reduced motion", async ({ page }) => {
+test("navigation unfolds from the centre and follows scroll direction", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   const header = page.locator(".site-header");
-  await expect(header).toHaveCSS("animation-name", "nav-unwind");
-  await page.evaluate(() => window.scrollTo({ top: 240, behavior: "instant" }));
+  const logo = header.locator(".brand img");
+  const scroll = (top: number) =>
+    page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+  const offset = () =>
+    logo.evaluate((image) => {
+      const mark = image.getBoundingClientRect();
+      const bar = image.closest("header")!.getBoundingClientRect();
+      return Math.abs((mark.left + mark.right - bar.left - bar.right) / 2);
+    });
+  await expect(logo).toHaveCSS("transition-property", /left/);
+  await expect.poll(offset).toBeGreaterThan(90);
+  await scroll(600);
   await expect(header).toHaveAttribute("data-compact", "true");
+  await expect.poll(offset).toBeLessThan(1);
+  await scroll(596);
+  await expect(header).toHaveAttribute("data-compact", "true");
+  await scroll(490);
+  await expect(header).toHaveAttribute("data-compact", "false");
+  await expect.poll(offset).toBeGreaterThan(90);
+  await scroll(720);
+  const expand = page.getByRole("button", { name: "Show navigation" });
+  await expect(expand).toBeVisible();
+  await expand.click();
+  await expect(header).toHaveAttribute("data-compact", "false");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(header).toHaveCSS("animation-name", "none");
+  await expect(logo).toHaveCSS("transition-property", "none");
+  await scroll(920);
+  await expect(expand).toBeVisible();
+  await expand.focus();
+  await page.keyboard.press("Enter");
+  await expect(header.locator(".brand:focus, #toggle:focus")).toHaveCount(1);
 });
 
 test("the gallery supports keyboard navigation and returns focus", async ({
