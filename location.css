@@ -414,7 +414,7 @@
   }
   @keyframes map-in {
     from {
-      opacity: 0.45;
+      opacity: 0.9;
     }
   }
   @keyframes pin-in {

@@ -4,6 +4,7 @@
   --font-serif: "Instrument Serif", serif;
 }
 :root {
+  scrollbar-gutter: stable;
   --green: #15392e;
   --paper: #f9f6ed;
   --coral: #ff9b81;
@@ -107,13 +108,12 @@ footer a:not(.brand, .button):hover {
 }
 .hero-photos {
   isolation: isolate;
-  transform: translateY(var(--shift, 0));
 }
 .hero picture {
   z-index: 0;
   opacity: 1;
   mix-blend-mode: plus-lighter;
-  transition: opacity 1.45s ease-in-out;
+  transition: opacity 1.6s ease-in-out;
 }
 .hero picture[aria-hidden="true"] {
   opacity: 0;
@@ -154,6 +154,8 @@ dialog img {
 }
 .hero img {
   object-position: 50% 46%;
+  /* Avoid filtering every frame of the full-screen zoom. */
+  filter: none;
 }
 .hero:before,
 .hero:after {
@@ -256,7 +258,45 @@ button:hover > .circle {
 .privacy-main {
   padding-block: clamp(86px, 10vw, 175px);
 }
-.editorial-head,
+.editorial-head {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 52ch;
+  font-size: clamp(17px, 1.9vw, 28px);
+  font-weight: 380;
+  color: #635e54;
+  line-height: 1.64;
+  text-wrap: balance;
+}
+.editorial-head .welcome,
+.editorial-head a {
+  font-size: clamp(12px, 1.1vw, 16px);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.editorial-head h2 {
+  font:
+    400 clamp(42px, 5.2vw, 81px)/1.12 "Italiana",
+    var(--font-serif);
+  letter-spacing: 0.005em;
+  color: #29251e;
+  text-transform: uppercase;
+  margin: clamp(20px, 2.25vw, 36px) auto clamp(30px, 3.5vw, 56px);
+}
+.editorial-head p + p {
+  margin-top: 1.15em;
+}
+.editorial-head a {
+  display: inline-block;
+  color: var(--green);
+  font-weight: 650;
+  margin-top: 1.7em;
+  line-height: 44px;
+  border-bottom: 1px solid;
+}
+.editorial-head a:hover {
+  color: #914332;
+}
 .explore,
 .privacy-main {
   display: grid;
@@ -264,7 +304,6 @@ button:hover > .circle {
   gap: 8%;
   align-items: center;
 }
-.editorial-head > p,
 .estate-copy p:not(.eyebrow),
 .explore-copy p:not(.eyebrow),
 .contact-copy p:not(.eyebrow) {
@@ -598,7 +637,7 @@ body:has(dialog[open]) {
   z-index: 2;
 }
 :root {
-  --drift: cubic-bezier(0.18, 0.78, 0.24, 1);
+  --drift: cubic-bezier(0.22, 0.61, 0.32, 1);
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes settle {
@@ -622,13 +661,20 @@ body:has(dialog[open]) {
       transform: scaleX(0);
     }
   }
-  @keyframes lift-photo {
+  @keyframes hero-zoom {
     from {
-      opacity: 0;
-      transform: translateX(var(--from, -32px));
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.032);
     }
   }
-  .hero picture img,
+  .hero picture[data-zoom="true"] img {
+    animation: hero-zoom 12s cubic-bezier(0.3, 0.24, 0.7, 1) both;
+  }
+  .hero picture[data-zoom="true"] {
+    will-change: opacity;
+  }
   .contact-photo img {
     animation: settle 3.8s var(--drift) both;
   }
@@ -658,12 +704,22 @@ body:has(dialog[open]) {
   .hero-bottom {
     animation: appear 0.8s 0.42s ease backwards;
   }
-  .reveal.visible-photo {
-    animation: lift-photo 1.05s var(--drift) backwards;
+  .reveal.awaiting-reveal {
+    opacity: 0;
+    transform: translateX(calc(var(--from, -32px) * 0.6));
   }
-  .reveal.visible-photo:focus-within {
-    animation-duration: 0.01s;
-    animation-delay: 0s;
+  .reveal.visible-photo {
+    transition:
+      opacity 0.7s ease,
+      transform 0.9s var(--drift);
+  }
+  .reveal.visible-photo,
+  .reveal.awaiting-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal.awaiting-reveal:focus-within {
+    transition: none;
   }
   .gallery-item:nth-child(3n + 2),
   .photo-offset {
@@ -674,12 +730,19 @@ body:has(dialog[open]) {
   }
   .reveal.gallery-item.visible-photo,
   .reveal.photo-offset.visible-photo {
-    animation-delay: var(--wait, 0s);
+    transition-delay: var(--wait, 0s);
   }
   .local-guide details[open] p,
-  .local-guide details[open] a,
-  dialog[open] img {
+  .local-guide details[open] a {
     animation: appear 0.5s ease;
+  }
+  dialog[open] img:not([hidden]) {
+    animation: settle-photo 0.35s ease-out;
+  }
+  @keyframes settle-photo {
+    from {
+      opacity: 0.86;
+    }
   }
   .local-guide summary svg,
   a svg,
@@ -718,7 +781,7 @@ body:has(dialog[open]) {
 }
 @media (max-width: 767px) {
   .editorial-head h2 {
-    margin-bottom: 0;
+    font-size: 9vw;
   }
 
   .gallery-section h2 {
@@ -780,7 +843,6 @@ body:has(dialog[open]) {
     height: 44px;
     width: 44px;
   }
-  .editorial-head,
   .explore,
   .privacy-main,
   .contact-hero,

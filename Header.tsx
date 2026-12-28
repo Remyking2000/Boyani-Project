@@ -24,9 +24,15 @@ export default function Header({ page }: { page: string }) {
       .map((s) => document.getElementById(s.id))
       .filter((el) => el !== null);
     let frame = 0;
+    let isCompact = false;
     function sync() {
       frame = 0;
-      setCompact(window.scrollY > 80);
+      // Leave room for small reversals from touch scrolling or trackpad inertia.
+      const nextCompact = window.scrollY > (isCompact ? 48 : 96);
+      if (isCompact !== nextCompact) {
+        isCompact = nextCompact;
+        setCompact(isCompact);
+      }
       const threshold = Math.max(140, innerHeight * 0.35);
       let active = home ? "the-home" : "";
       for (const target of targets) {

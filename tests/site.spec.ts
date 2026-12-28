@@ -199,6 +199,20 @@ test("hero photos crossfade as whole images", async ({ page }) => {
   );
   await expect(photos.first()).toHaveCSS("opacity", "0");
   await expect(photos.nth(1)).toHaveCSS("opacity", "1");
+  await expect(photos.first().locator("img")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(photos.nth(1).locator("img")).toHaveCSS(
+    "animation-name",
+    "hero-zoom",
+  );
+  await page.getByRole("button", { name: "Previous photo" }).first().click();
+  await expect(photos.first().locator("img")).toHaveCSS(
+    "animation-name",
+    "hero-zoom",
+  );
+  await expect(photos.first()).toHaveCSS("opacity", "1");
 });
 
 test("motion responds to the visitor's preference", async ({ page }) => {
@@ -210,6 +224,10 @@ test("motion responds to the visitor's preference", async ({ page }) => {
   await expect(page.locator(".hero-content")).not.toHaveCSS("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(title).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero picture img").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
   await expect(page.locator(".hero-content")).toHaveCSS("opacity", "1");
   await expect(page.locator(".hero-photos")).toHaveCSS("transform", "none");
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");

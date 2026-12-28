@@ -99,21 +99,25 @@ export default function Home() {
         id="the-home"
         aria-labelledby="home-title"
       >
-        <div className="editorial-head">
-          <div>
-            <p className="eyebrow section-label">The Home</p>
-            <h2 id="home-title">
-              A home above
-              <br />
-              <em>the treetops.</em>
-            </h2>
-          </div>
+        <div className="editorial-head reveal">
+          <p className="welcome">
+            <span lang="sw">Karibu</span> Boyani Ridge
+          </p>
+          <h2 id="home-title">
+            A home above
+            <br />
+            the treetops
+          </h2>
           <p>
             Follow the garden path up to Boyani Ridge, a private holiday home in
-            the hills of Rabai. Four ensuite bedrooms give everyone a space of
-            their own. The veranda is where you come together, with a view that
-            stretches all the way to Mombasa.
+            the hills of Rabai, Kilifi. Four ensuite bedrooms give everyone a
+            space of their own.
           </p>
+          <p>
+            The veranda is where you come together. From here, the view
+            stretches over the garden and the treetops to the lights of Mombasa.
+          </p>
+          <a href="#the-estate">Gardens &amp; views</a>
         </div>
         <div className="photo-pair">
           <figure className="photo-main reveal">
@@ -198,10 +202,10 @@ export default function Home() {
         aria-labelledby="gallery-title"
       >
         <div className="wrap">
-          <p className="eyebrow section-label">Photo gallery</p>
-          <h2 id="gallery-title">
-            Around <em>Boyani.</em>
-          </h2>
+          <div className="editorial-head reveal">
+            <p className="welcome">Photo gallery</p>
+            <h2 id="gallery-title">Around Boyani</h2>
+          </div>
           <Gallery />
         </div>
       </section>

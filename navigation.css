@@ -10,7 +10,7 @@
   align-items: center;
   padding: 9px 10px 9px 18px;
   background: #fcf9f0e6;
-  backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(10px);
   border: 1px solid #fffcf4cc;
   border-radius: 60px;
   white-space: nowrap;
@@ -21,7 +21,6 @@
 }
 .site-header[data-compact="true"] {
   transform: translateY(-10px);
-  padding-block: 5px;
   background: #fcf9f0db;
   box-shadow:
     0 3px 8px #18372b0b,
@@ -101,9 +100,6 @@
 .nav-contact svg {
   color: var(--coral);
 }
-.site-header[data-compact="true"] .nav-contact {
-  min-height: 44px;
-}
 #toggle,
 .nav-rail svg,
 .menu-veil {
@@ -129,6 +125,8 @@
 }
 @media (max-width: 767px) {
   .site-header {
+    backdrop-filter: none;
+    background: #fcf9f0ed;
     top: max(14px, env(safe-area-inset-top));
     width: min(92%, 520px);
     display: grid;
@@ -138,6 +136,7 @@
   }
   .site-header[data-compact="true"] {
     transform: translateY(-5px);
+    background: #fcf9f0e8;
   }
   .site-header[data-open="true"] {
     background: var(--surface);
@@ -309,13 +308,13 @@
     animation: nav-unwind 1.05s var(--drift) backwards;
     transition:
       transform 0.55s var(--drift),
-      padding 0.55s var(--drift),
       background 0.4s,
       box-shadow 0.5s;
   }
   .site-header:focus-within,
   .site-header[data-open="true"] {
-    animation: none;
+    clip-path: none !important;
+    opacity: 1 !important;
   }
   @keyframes nav-unwind {
     from {
@@ -327,7 +326,7 @@
       opacity: 1;
     }
     to {
-      clip-path: inset(0 0 0 0 round 60px);
+      clip-path: inset(-60px round 60px);
     }
   }
   .site-header .brand img {
@@ -340,34 +339,7 @@
     }
   }
   .site-header[data-compact="true"] .brand img {
-    rotate: 360deg;
-  }
-  @keyframes unroll-link {
-    0%,
-    100% {
-      transform: perspective(300px) rotateX(0deg);
-    }
-    32% {
-      transform: perspective(300px) translateY(-3px) rotateX(24deg);
-    }
-  }
-  @media (min-width: 768px) {
-    .site-header[data-compact="true"] .nav-rail a,
-    .site-header[data-compact="true"] .nav-contact {
-      animation: unroll-link 0.63s ease-in-out;
-    }
-    .site-header[data-compact="true"] .nav-rail a:nth-child(2) {
-      animation-delay: 0.06s;
-    }
-    .site-header[data-compact="true"] .nav-rail a:nth-child(3) {
-      animation-delay: 0.12s;
-    }
-    .site-header[data-compact="true"] .nav-rail a:nth-child(4) {
-      animation-delay: 0.18s;
-    }
-    .site-header[data-compact="true"] .nav-contact {
-      animation-delay: 0.24s;
-    }
+    transform: scale(0.92);
   }
   .nav-rail::after {
     transition:
@@ -376,9 +348,7 @@
       opacity 0.22s;
   }
   .nav-contact {
-    transition:
-      min-height 0.55s var(--drift),
-      background 0.3s;
+    transition: background 0.3s;
   }
   .site-header .brand img,
   .nav-contact svg,

@@ -1,4 +1,4 @@
-import Picture from "./Picture";
+import Picture, { PreparePicture } from "./Picture";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -14,7 +14,10 @@ import {
 const slides = [
   { name: "ridge-at-dusk", alt: "Boyani Ridge above flowering hedges at dusk" },
   { name: "terrace", alt: "A shaded veranda overlooking the hillside" },
-  { name: "pool-courtyard", alt: "Swimming pool beside palms and a shaded pavilion at Boyani Ridge" },
+  {
+    name: "pool-courtyard",
+    alt: "Swimming pool beside palms and a shaded pavilion at Boyani Ridge",
+  },
 ];
 
 const gallery = [
@@ -143,6 +146,7 @@ function Controls({ step }: { step: (delta: number) => void }) {
 
 export function Gallery() {
   const [index, setIndex] = useState<number | null>(null);
+  const [requested, setRequested] = useState<number | null>(null);
   const current = index === null ? null : gallery[index];
   return (
     <>
@@ -183,11 +187,23 @@ export function Gallery() {
       </div>
       {current && index !== null && (
         <Viewer
-          close={() => setIndex(null)}
+          close={() => {
+            setRequested(null);
+            setIndex(null);
+          }}
           step={(delta) =>
-            setIndex((index + delta + gallery.length) % gallery.length)
+            setRequested(
+              (pending) =>
+                ((pending ?? index) + delta + gallery.length) % gallery.length,
+            )
           }
         >
+          {requested !== null && requested !== index && (
+            <PreparePicture
+              file={gallery[requested].name}
+              ready={() => setIndex(requested)}
+            />
+          )}
           <Picture key={current.name} file={current.name} alt={current.alt} />
           <p className="mt-3 text-center" role="status">
             {current.title}{" "}
@@ -205,16 +221,30 @@ export function Gallery() {
 function HeroPhotos({ slide }: { slide: number }) {
   const [loaded, setLoaded] = useState([0]);
   const [visible, setVisible] = useState(0);
+  const [moving, setMoving] = useState([0]);
   const ready = loaded.includes(slide) ? slide : visible;
   useEffect(() => {
     setVisible(ready);
+    setMoving((active) =>
+      active.includes(ready) ? active : [...active, ready],
+    );
   }, [ready]);
   return (
     <div className="hero-photos">
       {slides.map(({ name, alt }, i) => {
         if (!loaded.includes(i) && slide !== i) return null;
         return (
-          <picture key={name} aria-hidden={ready !== i}>
+          <picture
+            key={name}
+            aria-hidden={ready !== i}
+            data-zoom={moving.includes(i)}
+            onTransitionEnd={(event) => {
+              // Reset the scale only after the outgoing photo is transparent.
+              if (event.propertyName === "opacity" && ready !== i) {
+                setMoving((active) => active.filter((index) => index !== i));
+              }
+            }}
+          >
             {i === 0 && (
               <source
                 type="image/avif"
@@ -262,15 +292,17 @@ function useHeroMotion() {
     const element = hero.current!;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    const photos = element.querySelector<HTMLElement>(".hero-photos")!;
+    const content = element.querySelector<HTMLElement>(".hero-content")!;
     let height = element.offsetHeight;
     function update() {
       frame = 0;
       const progress = Math.max(0, Math.min(1, window.scrollY / height));
-      element.style.setProperty(
+      content.style.setProperty(
         "--fade",
         String(Math.max(0, 1 - progress * 1.85)),
       );
-      element.style.setProperty("--shift", progress * 12 + "%");
+      photos.style.transform = "translate3d(0," + progress * 7 + "%,0)";
     }
     function requestUpdate() {
       if (!frame && window.scrollY < height + window.innerHeight)
@@ -281,8 +313,8 @@ function useHeroMotion() {
       cancelAnimationFrame(frame);
       frame = 0;
       if (preference.matches) {
-        element.style.removeProperty("--fade");
-        element.style.removeProperty("--shift");
+        content.style.removeProperty("--fade");
+        photos.style.removeProperty("transform");
         return;
       }
       height = element.offsetHeight;

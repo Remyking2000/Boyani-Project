@@ -1,4 +1,4 @@
-import Picture from "./Picture";
+import Picture, { PreparePicture } from "./Picture";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Copy, Plane, TrainFront } from "lucide-react";
 
@@ -95,11 +95,18 @@ function project(point: Point, area: Area): CSSProperties {
 
 function RidgeMap() {
   const [area, setArea] = useState<Area>("coast");
+  const [requested, setRequested] = useState(area);
   const map = maps[area];
   const scaleWidth = (map.scale / (map.width * 110.94)) * 100;
   return (
     <figure className="ridge-map reveal" aria-label="Boyani Ridge location map">
       <div className="map-frame">
+        {requested !== area && (
+          <PreparePicture
+            file={"map-" + requested}
+            ready={() => setArea(requested)}
+          />
+        )}
         <div className={"map-print " + area} key={area}>
           <Picture
             file={"map-" + area}
@@ -148,7 +155,7 @@ function RidgeMap() {
               key={key}
               type="button"
               aria-pressed={area === key}
-              onClick={() => setArea(key)}
+              onClick={() => setRequested(key)}
             >
               {maps[key].title}
             </button>

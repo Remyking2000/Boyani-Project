@@ -26,19 +26,24 @@ export default function App({ page }: { page: string }) {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -4% 0px" },
+      { rootMargin: "60px 0px" },
     );
     const groups = [
-      ".editorial-head > *, .property-facts > div, .estate-copy, .explore-copy",
-      ".gallery-section h2, .location-intro, .location-details, .contact-copy",
+      ".property-facts > div, .estate-copy, .explore-copy",
+      ".location-intro, .location-details, .contact-copy",
       ".privacy-head,.privacy-body section,.footer-invite > *, .footer-main > *",
     ];
     document
       .querySelectorAll(groups.join(","))
       .forEach((el) => el.classList.add("reveal"));
-    document
-      .querySelectorAll(".reveal, .section-label")
-      .forEach((el) => observer.observe(el));
+    // Never hide content that was already painted before hydration.
+    const pending = Array.from(
+      document.querySelectorAll(".reveal, .section-label"),
+    ).filter((el) => el.getBoundingClientRect().top >= window.innerHeight);
+    for (const el of pending) {
+      el.classList.add("awaiting-reveal");
+      observer.observe(el);
+    }
     return () => observer.disconnect();
   }, []);
   return (
