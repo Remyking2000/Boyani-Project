@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const sections = [
@@ -7,6 +7,55 @@ const sections = [
   { id: "gallery", title: "Gallery" },
   { id: "location", title: "Location" },
 ];
+
+// Keep every part on one reversible timeline. A change in direction
+// preserves the current position, including partially revealed text.
+function createUnwind(bar: HTMLElement) {
+  const duration = 820;
+  const curves: Animation[] = [];
+  function track(selector: string, frames: Keyframe[]) {
+    const element = bar.querySelector(selector)!;
+    const animation = element.animate(frames, { duration, fill: "both" });
+    animation.pause();
+    animation.currentTime = 0;
+    curves.push(animation);
+  }
+  const easing = "cubic-bezier(.48,0,.2,1)";
+  track(".nav-surface", [
+    { clipPath: "inset(calc(50% - 27px) round 34px)", easing },
+    { clipPath: "inset(0px round 34px)" },
+  ]);
+  track(".mark-track", [
+    { transform: "translateX(50%)", easing },
+    { transform: "translateX(0%)" },
+  ]);
+  track(".mark-track img", [
+    { transform: "rotate(360deg)", easing },
+    { transform: "rotate(0deg)" },
+  ]);
+  for (const selector of [".wordmark", "#toggle", ".menu-panel"]) {
+    track(selector, [
+      { opacity: 0, offset: 0 },
+      { opacity: 0, offset: selector === ".wordmark" ? 0.76 : 0.64 },
+      { opacity: 1, offset: 1 },
+    ]);
+  }
+  return {
+    set(folded: boolean, instant: boolean) {
+      const end = folded ? 0 : duration;
+      for (const animation of curves) {
+        if (instant || animation.currentTime === end) {
+          animation.pause();
+          animation.currentTime = end;
+        } else {
+          animation.updatePlaybackRate(folded ? -1.12 : 1);
+          animation.play();
+        }
+      }
+    },
+    dispose: () => curves.forEach((animation) => animation.cancel()),
+  };
+}
 
 export default function Header({ page }: { page: string }) {
   const home = page === "index.html";
@@ -20,10 +69,37 @@ export default function Header({ page }: { page: string }) {
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const restoreFocus = useRef(false);
+  const motion = useRef<ReturnType<typeof createUnwind> | null>(null);
   const highlight = preview || current;
 
+  useLayoutEffect(() => {
+    const bar = header.current!;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    function configure() {
+      motion.current?.dispose();
+      motion.current = null;
+      if (!preference.matches && typeof bar.animate === "function") {
+        motion.current = createUnwind(bar);
+        motion.current.set(
+          bar.dataset.compact === "true" || bar.dataset.arriving === "true",
+          true,
+        );
+      }
+    }
+    configure();
+    preference.addEventListener("change", configure);
+    return () => {
+      preference.removeEventListener("change", configure);
+      motion.current?.dispose();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    motion.current?.set(compact || arriving, restoreFocus.current || open);
+  }, [compact, arriving, open]);
+
   useEffect(() => {
-    const timer = window.setTimeout(() => setArriving(false), 380);
+    const timer = window.setTimeout(() => setArriving(false), 250);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -42,44 +118,64 @@ export default function Header({ page }: { page: string }) {
       .filter((el) => el !== null);
     let frame = 0;
     let anchor = window.scrollY;
+    let end = 0;
+    let positions: { id: string; boundary: number }[] = [];
+    let active = home ? "the-home" : "";
+    // The section boundaries only need recalculating when layout changes.
+    function measure() {
+      end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      const threshold = Math.max(140, innerHeight * 0.35);
+      positions = targets.map((target) => ({
+        id: target.id,
+        boundary:
+          target.getBoundingClientRect().top + window.scrollY - threshold,
+      }));
+      onScroll();
+    }
     function sync() {
       frame = 0;
       // Ignore overscroll bounce and accumulate small trackpad movements.
-      const end = Math.max(
-        0,
-        document.documentElement.scrollHeight - innerHeight,
-      );
       const y = Math.min(end, Math.max(0, window.scrollY));
       const delta = y - anchor;
-      const navigating = header.current?.matches(
-        '[data-open="true"], :has(:focus-visible)',
-      );
+      const folded = header.current?.dataset.compact === "true";
+      const navigating =
+        header.current?.dataset.open === "true" ||
+        (header.current?.contains(document.activeElement) &&
+          document.activeElement?.matches(":focus-visible"));
       if (y <= 40 || navigating) {
         anchor = y;
-        setCompact(false);
-      } else if (delta > 28 || delta < -14) {
+        if (folded) setCompact(false);
+      } else if (delta > 36 || delta < -22) {
         anchor = y;
-        setArriving(false);
-        setCompact(delta > 0);
-        setPreview("");
+        if (folded !== delta > 0) {
+          setArriving(false);
+          setCompact(delta > 0);
+          setPreview("");
+        }
       }
-      const threshold = Math.max(140, innerHeight * 0.35);
-      let active = home ? "the-home" : "";
-      for (const target of targets) {
-        if (target.getBoundingClientRect().top <= threshold) active = target.id;
+      let next = home ? "the-home" : "";
+      for (const target of positions) {
+        if (y >= target.boundary) next = target.id;
       }
-      setCurrent(active);
+      if (active !== next) {
+        active = next;
+        setCurrent(active);
+      }
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(sync);
     }
-    sync();
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
+    targets.forEach((target) => resize.observe(target));
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", measure);
+      resize.disconnect();
     };
   }, [home]);
 
@@ -126,7 +222,12 @@ export default function Header({ page }: { page: string }) {
         data-open={open}
         data-arriving={arriving}
         data-compact={compact}
-        onFocus={() => setArriving(false)}
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible") && !compact) {
+            setArriving(false);
+            motion.current?.set(false, true);
+          }
+        }}
         onBlur={(event) => {
           if (
             event.relatedTarget &&
@@ -137,6 +238,9 @@ export default function Header({ page }: { page: string }) {
           }
         }}
       >
+        <span className="nav-shadow" aria-hidden="true">
+          <span className="nav-surface" />
+        </span>
         {compact && (
           <button
             className="expand-nav"
@@ -156,8 +260,10 @@ export default function Header({ page }: { page: string }) {
           className="brand"
           onClick={() => setOpen(false)}
         >
-          <img src="assets/boyani-mark.svg" width="42" height="42" alt="" />
-          <span>Boyani Ridge</span>
+          <span className="mark-track">
+            <img src="assets/boyani-mark.svg" width="42" height="42" alt="" />
+          </span>
+          <span className="wordmark">Boyani Ridge</span>
         </a>
         <button
           id="toggle"

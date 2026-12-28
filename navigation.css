@@ -1,11 +1,11 @@
 .site-header {
   --mark: 42px;
   --mark-left: 18px;
-  --fold: 0;
-  --reveal: 1;
   --edge: 0px;
+  --reveal: 1;
+  --slide: 0%;
   --inset: clamp(25px, 2.4vw, 44px);
-  --surface: #fcf9f0e6;
+  --surface: #fcf9f0ef;
   position: fixed;
   z-index: 20;
   top: clamp(18px, 3svh, 32px);
@@ -19,23 +19,23 @@
   white-space: nowrap;
   width: max-content;
 }
-.site-header::before {
-  content: "";
+.nav-shadow,
+.nav-surface {
   position: absolute;
-  inset: var(--edge);
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--surface);
-  backdrop-filter: blur(10px);
-  border: 1px solid #fffcf4cc;
+  inset: 0;
   pointer-events: none;
-  box-shadow:
-    0 2px 6px #162e2310,
-    0 10px 32px #10271917;
+}
+.nav-shadow {
+  z-index: -1;
+  filter: drop-shadow(0 5px 12px #10271921);
+}
+.nav-surface {
+  clip-path: inset(var(--edge) round 34px);
+  background: var(--surface);
 }
 .site-header[data-compact="true"] {
   pointer-events: none;
-  --fold: 1;
+  --slide: 50%;
   --reveal: 0;
   --edge: calc(50% - 27px);
 }
@@ -53,8 +53,8 @@
   outline-offset: -4px;
   box-shadow: none;
 }
-.site-header .brand span,
-.site-header nav,
+.site-header .wordmark,
+.site-header .menu-panel,
 #toggle {
   opacity: var(--reveal);
 }
@@ -67,15 +67,19 @@
   white-space: nowrap;
   text-wrap: nowrap;
 }
-.site-header .brand img {
+.mark-track {
   position: absolute;
-  width: var(--mark);
+  left: var(--mark-left);
+  right: calc(var(--mark-left) + var(--mark));
   height: var(--mark);
-  left: calc(
-    var(--mark-left) + var(--fold) * (50% - var(--mark) / 2 - var(--mark-left))
-  );
+  transform: translateX(var(--slide));
   pointer-events: none;
   z-index: 1;
+}
+.mark-track img {
+  width: var(--mark);
+  height: var(--mark);
+  max-width: none;
 }
 .site-header .brand::before {
   content: "";
@@ -179,9 +183,6 @@
     grid-template-columns: 1fr auto;
     padding: 7px 8px 7px 14px;
     border-radius: 32px;
-  }
-  .site-header::before {
-    backdrop-filter: none;
   }
   .site-header[data-open="true"] {
     --surface: #fcf9f0;
@@ -347,46 +348,12 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .site-header[data-arriving="true"] {
     pointer-events: none;
-    --fold: 1;
+    --slide: 50%;
     --reveal: 0;
     --edge: calc(50% - 27px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header {
-    --unwind: 0.94s cubic-bezier(0.65, 0, 0.18, 1);
-  }
-  .site-header::before {
-    transition:
-      inset var(--unwind),
-      background 0.4s;
-  }
-  .site-header[data-compact="true"] {
-    --unwind: 0.68s cubic-bezier(0.55, 0, 0.28, 1);
-  }
-  .site-header .brand span,
-  #toggle,
-  .site-header nav {
-    transition: opacity 0.32s 0.6s ease;
-  }
-  .site-header .brand span {
-    transition-delay: 0.74s;
-  }
-  .site-header[data-compact="true"] :is(.brand span, #toggle, nav) {
-    transition: opacity 0.12s ease;
-  }
-  .site-header .brand img {
-    rotate: calc(var(--fold) * 360deg);
-    transition:
-      left var(--unwind),
-      rotate var(--unwind),
-      transform 0.42s var(--drift);
-  }
-  .site-header:has(:focus-visible):not([data-compact="true"])::before,
-  .site-header:has(:focus-visible) :is(.brand img, .brand span, #toggle, nav) {
-    transition-duration: 0s;
-    transition-delay: 0s;
-  }
   .nav-rail::after {
     transition:
       transform 0.42s var(--drift),
@@ -404,9 +371,6 @@
       rotate 0.95s var(--drift);
   }
   @media (hover: hover) {
-    .site-header[data-compact="false"] .brand:hover img {
-      transform: translateY(-2px) rotate(-5deg);
-    }
     .nav-contact:hover svg {
       transform: translate(2px, -2px);
     }
@@ -428,26 +392,29 @@
     .site-header[data-open="true"] + .menu-veil {
       transition-delay: 0s;
     }
+    .site-header .menu-panel a {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.18s ease,
+        transform 0.28s var(--drift);
+    }
     .site-header[data-open="true"] .menu-panel a {
-      animation: link-in 0.48s var(--drift) backwards;
+      opacity: 1;
+      transform: none;
+      transition-duration: 0.3s, 0.4s;
     }
     .site-header[data-open="true"] a:nth-child(2) {
-      animation-delay: 0.04s;
+      transition-delay: 0.03s;
     }
     .site-header[data-open="true"] a:nth-child(3) {
-      animation-delay: 0.08s;
+      transition-delay: 0.06s;
     }
     .site-header[data-open="true"] a:nth-child(4) {
-      animation-delay: 0.12s;
+      transition-delay: 0.09s;
     }
     .site-header[data-open="true"] .menu-panel .nav-contact {
-      animation-delay: 0.16s;
-    }
-    @keyframes link-in {
-      from {
-        opacity: 0;
-        transform: translateY(-9px);
-      }
+      transition-delay: 0.12s;
     }
   }
 }

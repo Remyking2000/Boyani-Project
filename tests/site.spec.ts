@@ -162,7 +162,9 @@ test("navigation unfolds from the centre and follows scroll direction", async ({
       const bar = image.closest("header")!.getBoundingClientRect();
       return Math.abs((mark.left + mark.right - bar.left - bar.right) / 2);
     });
-  await expect(logo).toHaveCSS("transition-property", /left/);
+  await expect
+    .poll(() => logo.evaluate((el) => el.getAnimations().length))
+    .toBe(1);
   await expect.poll(offset).toBeGreaterThan(90);
   await scroll(600);
   await expect(header).toHaveAttribute("data-compact", "true");
@@ -178,12 +180,44 @@ test("navigation unfolds from the centre and follows scroll direction", async ({
   await expand.click();
   await expect(header).toHaveAttribute("data-compact", "false");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(logo).toHaveCSS("transition-property", "none");
+  await expect
+    .poll(() => logo.evaluate((el) => el.getAnimations().length))
+    .toBe(0);
   await scroll(920);
   await expect(expand).toBeVisible();
   await expand.focus();
   await page.keyboard.press("Enter");
   await expect(header.locator(".brand:focus, #toggle:focus")).toHaveCount(1);
+});
+
+test("quick scroll reversals leave the navigation aligned", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const bar = page.locator(".site-header");
+  await expect(bar.locator(".wordmark")).toHaveCSS("opacity", "1");
+  const heights = await bar.evaluate(async (header) => {
+    const heights = new Set<number>();
+    for (const top of [680, 410, 750, 480, 920, 500]) {
+      window.scrollTo({ top, behavior: "instant" });
+      await new Promise((resolve) => setTimeout(resolve, 120));
+      heights.add(header.getBoundingClientRect().height);
+    }
+    return heights.size;
+  });
+  expect(heights).toBe(1);
+  await expect(bar).toHaveAttribute("data-compact", "false");
+  await expect(bar.locator(".wordmark")).toHaveCSS("opacity", "1");
+  await expect
+    .poll(() =>
+      bar.evaluate((header) => {
+        const mark = header.querySelector("img")!.getBoundingClientRect();
+        const text = header.querySelector(".wordmark")!.getBoundingClientRect();
+        return text.left - mark.right;
+      }),
+    )
+    .toBeGreaterThan(6);
 });
 
 test("the gallery supports keyboard navigation and returns focus", async ({
