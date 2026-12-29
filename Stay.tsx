@@ -21,13 +21,15 @@ export default function Stay() {
         </div>
         <figure className="visit-photo">
           <Picture
-            file="pool-courtyard"
-            alt="Swimming pool beside palms and a shaded pavilion at Boyani Ridge"
+            file="pool-ridge-view"
+            avifSet="assets/pool-ridge-view-small.avif 640w, assets/pool-ridge-view.avif 1280w"
+            sizes="(max-width: 767px) 86vw, 49vw"
+            alt="Swimming pool and stone terrace looking out over the Rabai hills"
             width="1280"
             height="960"
             fetchPriority="high"
           />
-          <figcaption>By the pool</figcaption>
+          <figcaption>Poolside views over Rabai</figcaption>
         </figure>
       </section>
       <section className="visit-details" aria-labelledby="amenities-title">
@@ -64,19 +66,34 @@ export default function Stay() {
               </div>
             </dl>
           </div>
-          <figure className="visit-photo reveal">
-            <Picture
-              file="bedroom"
-              avifSet="assets/bedroom-small.avif 640w, assets/bedroom.avif 1280w"
-              sizes="(max-width: 767px) 86vw, 40vw"
-              width="1280"
-              height="960"
-              alt="A bedroom with white netting around the bed and daylight through the veranda doors"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>One of the four ensuite bedrooms</figcaption>
-          </figure>
+          <div className="visit-photo-stack">
+            <figure className="visit-photo reveal">
+              <Picture
+                file="kitchen-breakfast"
+                avifSet="assets/kitchen-breakfast-small.avif 640w, assets/kitchen-breakfast.avif 911w"
+                sizes="(max-width: 767px) 86vw, 40vw"
+                width="911"
+                height="683"
+                alt="Kitchen breakfast counter with stools, place settings and blue cabinets"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>The kitchen and breakfast counter</figcaption>
+            </figure>
+            <figure className="visit-photo reveal">
+              <Picture
+                file="bedroom"
+                avifSet="assets/bedroom-small.avif 640w, assets/bedroom.avif 1280w"
+                sizes="(max-width: 767px) 86vw, 40vw"
+                width="1280"
+                height="960"
+                alt="A bedroom with white netting around the bed and daylight through the veranda doors"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>One of the four ensuite bedrooms</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section

@@ -410,3 +410,34 @@ test("events and contact details are prerendered", async ({ browser, baseURL }) 
   await expect(page.getByRole("link", { name: "Call about your event" })).toHaveAttribute("href", "tel:+254722832123");
   await page.close();
 });
+
+
+test("new property photographs load on Stay and in the keyboard gallery", async ({ page }) => {
+  await page.goto("/stay.html");
+  const stayPool = page.locator('.visit-lead img');
+  const kitchen = page.getByRole("img", {name:"Kitchen breakfast counter with stools, place settings and blue cabinets"});
+  await expect(stayPool).toHaveAttribute("src", "assets/pool-ridge-view.webp");
+  await expect(kitchen).toHaveAttribute("src", "assets/kitchen-breakfast.webp");
+  for (const photo of [stayPool, kitchen]) {
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate((img: HTMLImageElement) => img.decode());
+    expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.getByText("One of the four ensuite bedrooms", { exact: true })).toBeVisible();
+  await page.goto("/#gallery");
+  for (const [title, filename] of [
+    ["the pool and hillside", "pool-ridge-view"],
+    ["the pool pavilion", "pool-pavilion"],
+    ["the kitchen", "kitchen-cooking"],
+  ]) {
+    const link = page.getByRole("link", {name: "Enlarge photo of " + title, exact:true});
+    await expect(link).toHaveAttribute("href", "assets/" + filename + ".webp");
+    await link.click();
+    const dialog = page.getByRole("dialog", {name:"Photo gallery"});
+    await expect(dialog).toBeVisible();
+    await dialog.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+    await expect(dialog.locator("img")).toHaveAttribute("src", "assets/" + filename + ".webp");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+});
