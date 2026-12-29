@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const sections = [
   { id: "the-home", title: "The Home" },
+  { id: "stay", title: "Stay" },
   { id: "explore", title: "Explore Rabai" },
   { id: "gallery", title: "Gallery" },
   { id: "location", title: "Location" },
@@ -60,10 +61,11 @@ function createUnwind(bar: HTMLElement) {
 export default function Header({ page }: { page: string }) {
   const home = page === "index.html";
   const contact = page === "contact.html";
+  const stay = page === "stay.html";
   const [open, setOpen] = useState(false);
   const [arriving, setArriving] = useState(true);
   const [compact, setCompact] = useState(false);
-  const [current, setCurrent] = useState(home ? "the-home" : "");
+  const [current, setCurrent] = useState(stay ? "stay" : home ? "the-home" : "");
   const [preview, setPreview] = useState("");
   const rail = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -120,7 +122,7 @@ export default function Header({ page }: { page: string }) {
     let anchor = window.scrollY;
     let end = 0;
     let positions: { id: string; boundary: number }[] = [];
-    let active = home ? "the-home" : "";
+    let active = stay ? "stay" : home ? "the-home" : "";
     // The section boundaries only need recalculating when layout changes.
     function measure() {
       end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
@@ -153,7 +155,7 @@ export default function Header({ page }: { page: string }) {
           setPreview("");
         }
       }
-      let next = home ? "the-home" : "";
+      let next = stay ? "stay" : home ? "the-home" : "";
       for (const target of positions) {
         if (y >= target.boundary) next = target.id;
       }
@@ -177,7 +179,7 @@ export default function Header({ page }: { page: string }) {
       window.removeEventListener("resize", measure);
       resize.disconnect();
     };
-  }, [home]);
+  }, [home, stay]);
 
   useEffect(() => {
     const row = rail.current!;
@@ -300,8 +302,8 @@ export default function Header({ page }: { page: string }) {
                   <a
                     key={id}
                     data-section={id}
-                    href={(local ? "" : "index.html") + "#" + id}
-                    aria-current={current === id ? "location" : undefined}
+                    href={id === "stay" ? "stay.html" : (local ? "" : "index.html") + "#" + id}
+                    aria-current={current === id ? (id === "stay" ? "page" : "location") : undefined}
                     onPointerEnter={(e) => {
                       if (e.pointerType === "mouse") setPreview(id);
                     }}

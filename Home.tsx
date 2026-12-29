@@ -88,6 +88,39 @@ function Explore() {
   );
 }
 
+function StayTeaser() {
+  return (
+    <section className="stay-teaser" id="stay-details" aria-labelledby="stay-teaser-title">
+      <div className="wrap stay-lead reveal">
+        <div className="stay-intro">
+          <p className="eyebrow section-label">Amenities &amp; staying here</p>
+          <h2 id="stay-teaser-title">Stay a little longer</h2>
+          <p>
+            Swim in the property's pool, relax with family and friends, and
+            make yourself at home. Discover the amenities and guest services
+            available during your stay.
+          </p>
+          <a className="text-link" href="stay.html">
+            Explore your stay <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <figure className="stay-photo">
+          <Picture
+            file="pool-courtyard"
+            sizes="(max-width: 767px) 86vw, 49vw"
+            alt="Swimming pool beside palms and a shaded pavilion at Boyani Ridge"
+            width="1280"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>The pool at Boyani Ridge</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <main id="main" tabIndex={-1}>
@@ -108,14 +141,38 @@ export default function Home() {
           </h2>
           <p>
             Follow the garden path up to Boyani Ridge, a private holiday home in
-            the hills of Rabai, Kilifi. Four ensuite bedrooms give everyone a
-            space of their own.
+            the hills of Rabai, Kilifi. Four ensuite bedrooms accommodate up to
+            eight guests, and families with children of all ages are welcome.
           </p>
           <p>
             The veranda is where you come together. From here, the view
             stretches over the garden and the treetops to the lights of Mombasa.
           </p>
-          <a href="#the-estate">Gardens &amp; views</a>
+          <div className="stay-story-links">
+            <a href="stay.html">Amenities &amp; staying here</a>
+            <a href="#the-estate">Gardens &amp; views</a>
+          </div>
+        </div>
+        <div className="stay-glance" aria-labelledby="glance-title">
+          <h3 id="glance-title" className="eyebrow">At a glance</h3>
+          <dl className="property-facts">
+            <div>
+              <dt>Bedrooms</dt>
+              <dd>Four, all ensuite</dd>
+            </div>
+            <div>
+              <dt>Capacity</dt>
+              <dd>Up to eight guests</dd>
+            </div>
+            <div>
+              <dt>Grounds</dt>
+              <dd>1½ fenced acres</dd>
+            </div>
+            <div>
+              <dt>Setting</dt>
+              <dd>Rabai hills, Kilifi</dd>
+            </div>
+          </dl>
         </div>
         <div className="photo-pair">
           <figure className="photo-main reveal">
@@ -145,21 +202,8 @@ export default function Home() {
             <figcaption>The path up to the house</figcaption>
           </figure>
         </div>
-        <dl className="property-facts">
-          <div>
-            <dt>Bedrooms</dt>
-            <dd>Four, all ensuite</dd>
-          </div>
-          <div>
-            <dt>Grounds</dt>
-            <dd>1½ fenced acres</dd>
-          </div>
-          <div>
-            <dt>Setting</dt>
-            <dd>Rabai hills, Kilifi</dd>
-          </div>
-        </dl>
       </section>
+      <StayTeaser />
       <section
         className="estate"
         id="the-estate"

@@ -4,7 +4,7 @@
   --edge: 0px;
   --reveal: 1;
   --slide: 0%;
-  --inset: clamp(25px, 2.4vw, 44px);
+  --inset: clamp(19px, 2.1vw, 36px);
   --surface: #fcf9f0ef;
   position: fixed;
   z-index: 20;
@@ -156,11 +156,11 @@
 .menu-veil {
   display: none;
 }
-@media (min-width: 768px) and (max-width: 955px) {
+@media (min-width: 768px) and (max-width: 1039px) {
   .site-header {
     --mark: 37px;
     --mark-left: 14px;
-    --inset: clamp(16px, 2.15vw, 23px);
+    --inset: clamp(12px, 1.6vw, 20px);
     padding-inline: 14px 8px;
   }
   .site-header .brand {

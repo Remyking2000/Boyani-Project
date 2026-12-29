@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Header from "./Header";
 import Home from "./Home";
 import Contact from "./Contact";
+import Stay from "./Stay";
 import Privacy from "./Privacy";
 import Footer from "./Footer";
 
@@ -11,7 +12,9 @@ export default function App({ page }: { page: string }) {
       ? Contact
       : page === "privacy.html"
         ? Privacy
-        : Home;
+        : page === "stay.html"
+          ? Stay
+          : Home;
   useEffect(() => {
     if (
       !("IntersectionObserver" in window) ||
