@@ -42,6 +42,21 @@ const gallery = [
     title: "The courtyard",
     alt: "Boyani Ridge from the stone courtyard",
   },
+  {
+    name: "pool-ridge-view",
+    title: "The pool and hillside",
+    alt: "Swimming pool and stone terrace overlooking the Rabai hills",
+  },
+  {
+    name: "pool-pavilion",
+    title: "The pool pavilion",
+    alt: "Swimming pool beside the roofed pavilion and palm trees",
+  },
+  {
+    name: "kitchen-cooking",
+    title: "The kitchen",
+    alt: "Kitchen with a stove, refrigerator, blue cupboards and stone worktops",
+  },
 ];
 
 function usePhotoSwipe(step?: (delta: number) => void) {
