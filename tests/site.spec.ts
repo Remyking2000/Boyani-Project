@@ -345,7 +345,7 @@ test("property information and guest amenities are easy to find", async ({ page 
   await expect(glance).toContainText("Up to eight guests");
   await expect(glance).toContainText("Four, all ensuite");
   await expect(glance).toContainText("1½ fenced acres");
-  await page.getByRole("link", { name: "Amenities & staying here" }).click();
+  await page.getByRole("link", { name: "Staying here" }).click();
   await expect(page).toHaveURL(/stay.html$/);
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   const mobileMenu = await menu.isVisible();
@@ -353,13 +353,13 @@ test("property information and guest amenities are easy to find", async ({ page 
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Stay", exact: true })).toHaveAttribute("aria-current", "page");
   if (mobileMenu) await page.getByRole("button", { name: "Close", exact: true }).click();
   const stay = page.locator(".stay-main");
-  await expect(stay.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
-  for (const title of ["Swimming pool", "Kitchen", "Fans", "Wi-Fi", "Laundry", "Car access", "Guest services", "Families welcome"]) {
-    await expect(stay.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  await expect(stay.getByRole("heading", { name: "Stay at Boyani Ridge" })).toBeVisible();
+  for (const detail of ["swimming pool", "stove", "fans", "Wi-Fi", "washing machine", "park on the property", "Chef and housekeeping"]) {
+    await expect(stay.locator(".stay-amenities")).toContainText(detail);
   }
-  await expect(stay).toContainText("Children of all ages are welcome");
-  await expect(stay).toContainText("Pets are not permitted");
-  await expect(stay).toContainText("Events and celebrations are by prior arrangement");
+  await expect(stay).toContainText("children of all ages");
+  await expect(stay).toContainText("leave pets at home");
+  await expect(stay.getByRole("link", {name:"talk to us about your event"})).toHaveAttribute("href","events.html");
   await expect(stay).not.toContainText("parties and events are not permitted");
   await stay.getByRole("link", { name: "Plan your stay" }).click();
   await expect(page).toHaveURL(/contact.html$/);
@@ -371,12 +371,12 @@ test("property information and guest amenities are easy to find", async ({ page 
 test("homepage has a concise stay teaser and dedicated page works without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Explore your stay" })).toHaveAttribute("href", "stay.html");
+  await expect(page.getByRole("link", { name: "See the amenities" })).toHaveAttribute("href", "stay.html");
   await expect(page.locator(".stay-amenities")).toHaveCount(0);
-  await page.getByRole("link", { name: "Explore your stay" }).click();
-  await expect(page.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
-  await expect(page.locator(".stay-amenities")).toContainText("Swimming pool");
-  await expect(page.getByRole("heading", { name: "House guidelines" })).toBeVisible();
+  await page.getByRole("link", { name: "See the amenities" }).click();
+  await expect(page.getByRole("heading", { name: "Stay at Boyani Ridge" })).toBeVisible();
+  await expect(page.locator(".stay-amenities")).toContainText("swimming pool");
+  await expect(page.getByRole("heading", { name: "Before you arrive" })).toBeVisible();
   await page.close();
 });
 
@@ -390,23 +390,23 @@ test("events page features confirmed gatherings and clear enquiry access", async
   if (mobileMenu) await menu.click();
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Events", exact: true })).toHaveAttribute("aria-current", "page");
   if (mobileMenu) await page.getByRole("button", { name: "Close", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Occasions worth remembering" })).toBeVisible();
-  for (const title of ["Weddings", "Birthday celebrations", "Getaways", "Conferences"]) {
-    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Gather in Rabai" })).toBeVisible();
+  for (const title of ["Weddings", "Birthdays", "Family getaways", "Meetings and conferences"]) {
+    await expect(page.getByText(title, {exact:true})).toBeVisible();
   }
   await expect(page.locator(".event-main")).toContainText("by prior arrangement");
-  await expect(page.locator(".event-main")).toContainText("For overnight accommodation");
-  await expect(page.getByRole("link", { name: "Discuss your event" })).toHaveAttribute("href", "tel:+254722832123");
+  await expect(page.locator(".event-main")).toContainText("sleep up to eight guests");
+  await expect(page.getByRole("link", { name: "Call about your event" })).toHaveAttribute("href", "tel:+254722832123");
   await expect(page.getByRole("link", { name: "Call 0722 832123" })).toHaveAttribute("href", "tel:+254722832123");
   await expect(page.getByRole("img", { name: "Tree-covered hills and a soft pink horizon at sunset, seen from Boyani Ridge" })).toBeVisible();
-  await page.getByRole("link", { name: "Explore the stay" }).click();
+  await page.getByRole("link", { name: "See what’s at the house" }).click();
   await expect(page).toHaveURL(/stay.html$/);
 });
 
 test("events and contact details are prerendered", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto("/events.html");
-  await expect(page.getByRole("heading", { name: "Weddings", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Discuss your event" })).toHaveAttribute("href", "tel:+254722832123");
+  await expect(page.getByText("Weddings", {exact:true})).toBeVisible();
+  await expect(page.getByRole("link", { name: "Call about your event" })).toHaveAttribute("href", "tel:+254722832123");
   await page.close();
 });

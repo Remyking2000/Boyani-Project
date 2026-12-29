@@ -93,15 +93,13 @@ function StayTeaser() {
     <section className="stay-teaser" id="stay-details" aria-labelledby="stay-teaser-title">
       <div className="wrap stay-lead reveal">
         <div className="stay-intro">
-          <p className="eyebrow section-label">Amenities &amp; staying here</p>
-          <h2 id="stay-teaser-title">Stay a little longer</h2>
+          <p className="eyebrow section-label">Staying here</p>
+          <h2 id="stay-teaser-title">A day at Boyani</h2>
           <p>
-            Swim in the property's pool, relax with family and friends, and
-            make yourself at home. Discover the amenities and guest services
-            available during your stay.
+            Spend the afternoon by the pool, then cook dinner together in the kitchen. If you’d prefer someone else to cook, ask us about arranging a chef.
           </p>
           <a className="text-link" href="stay.html">
-            Explore your stay <ArrowUpRight size={18} />
+            See the amenities
           </a>
         </div>
         <figure className="stay-photo">
@@ -119,12 +117,11 @@ function StayTeaser() {
       </div>
       <div className="wrap event-teaser reveal">
         <div>
-          <p className="eyebrow">Events &amp; gatherings</p>
-          <h3>Make it a special occasion</h3>
-          <p>Weddings, birthday celebrations, getaways and conferences by prior arrangement.</p>
+          <h3>Events &amp; gatherings</h3>
+          <p>Planning a wedding, a birthday or a few days away with your team? Call us to talk through your plans.</p>
         </div>
         <a className="text-link" href="events.html">
-          Explore events <ArrowUpRight size={18} />
+          Explore events
         </a>
       </div>
     </section>
@@ -151,15 +148,14 @@ export default function Home() {
           </h2>
           <p>
             Follow the garden path up to Boyani Ridge, a private holiday home in
-            the hills of Rabai, Kilifi. Four ensuite bedrooms accommodate up to
-            eight guests, and families with children of all ages are welcome.
+            the hills of Rabai, Kilifi. There’s room for eight in four ensuite bedrooms, and children of all ages are welcome.
           </p>
           <p>
             The veranda is where you come together. From here, the view
             stretches over the garden and the treetops to the lights of Mombasa.
           </p>
           <div className="stay-story-links">
-            <a href="stay.html">Amenities &amp; staying here</a>
+            <a href="stay.html">Staying here</a>
             <a href="#the-estate">Gardens &amp; views</a>
           </div>
         </div>

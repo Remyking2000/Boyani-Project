@@ -125,8 +125,7 @@ export default function Contact() {
           <p className="eyebrow section-label">Contact Us</p>
           <h1 id="contact-title">Plan your stay</h1>
           <p>
-            Call us at Boyani Ridge to ask about dates, talk through your stay
-            or find your way to the house. Families are welcome; the home accommodates up to eight guests.
+            Give us a call to check dates and rates, ask about the house or get directions to Boyani Ridge.
           </p>
           <a className="button button-coral" href="tel:+254722832123">
             <Phone size={18} /> Call 0722 832123

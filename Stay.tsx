@@ -1,90 +1,101 @@
 import Picture from "./Picture";
-import {
-  ArrowUpRight,
-  Waves,
-  CookingPot,
-  Fan,
-  Car,
-  Wifi,
-  ConciergeBell,
-  WashingMachine,
-  UsersRound,
-} from "lucide-react";
 
 export default function Stay() {
-  const amenities = [
-    { icon: Waves, title: "Swimming pool", description: "Enjoy the pool on the property during your stay." },
-    { icon: CookingPot, title: "Kitchen", description: "Stove and oven available." },
-    { icon: Fan, title: "Fans", description: "Fans for added comfort." },
-    { icon: Wifi, title: "Wi-Fi", description: "Stay connected while you unwind." },
-    { icon: WashingMachine, title: "Laundry", description: "A washing machine is available." },
-    { icon: Car, title: "Car access", description: "Ample on-site parking for guests arriving by car." },
-    { icon: ConciergeBell, title: "Guest services", description: "Housekeeping and chefs are available. Enquire about arrangements and charges." },
-    { icon: UsersRound, title: "Families welcome", description: "Children of all ages are welcome, within the eight-guest capacity." },
-  ];
   return (
-    <main className="stay-details stay-main" id="main" tabIndex={-1}>
-      <div className="wrap">
-        <div className="stay-lead">
-          <div className="stay-intro">
-            <p className="eyebrow section-label">Amenities &amp; staying here</p>
-            <h1 id="stay-title">Time to unwind</h1>
-            <p>
-              Take a swim, enjoy the hillside air and make yourself at home.
-              With four ensuite bedrooms for up to eight guests, Boyani Ridge welcomes families and friends looking for a quiet escape in Rabai.
-            </p>
-            <a className="text-link" href="contact.html">
-              Enquire about your stay <ArrowUpRight size={18} />
-            </a>
+    <main className="stay-main visit-page" id="main" tabIndex={-1}>
+      <section className="wrap visit-lead" aria-labelledby="stay-title">
+        <div className="visit-intro">
+          <p className="eyebrow section-label">Rabai, Kilifi</p>
+          <h1 id="stay-title">Stay at Boyani Ridge</h1>
+          <p>
+            Start the day with a swim or take your coffee out to the veranda.
+            From there you can see across the hills towards Mombasa.
+          </p>
+          <p>
+            Each of the four bedrooms has its own bathroom. We welcome children
+            of all ages. The house sleeps up to eight people in total.
+          </p>
+          <a className="text-link" href="contact.html">
+            Enquire about your stay
+          </a>
+        </div>
+        <figure className="visit-photo">
+          <Picture
+            file="pool-courtyard"
+            alt="Swimming pool beside palms and a shaded pavilion at Boyani Ridge"
+            width="1280"
+            height="960"
+            fetchPriority="high"
+          />
+          <figcaption>By the pool</figcaption>
+        </figure>
+      </section>
+      <section className="visit-details" aria-labelledby="amenities-title">
+        <div className="wrap visit-spread">
+          <div className="visit-copy reveal">
+            <h2 id="amenities-title">At the house</h2>
+            <dl className="visit-list stay-amenities">
+              <div>
+                <dt>Kitchen</dt>
+                <dd>There’s a stove and an oven if you’d like to cook.</dd>
+              </div>
+              <div>
+                <dt>Chef and housekeeping</dt>
+                <dd>
+                  We can arrange both. Please ask about the cost when you call.
+                </dd>
+              </div>
+              <div>
+                <dt>Pool and garden</dt>
+                <dd>
+                  The swimming pool is beside the pavilion. The fenced grounds
+                  cover an acre and a half.
+                </dd>
+              </div>
+              <div>
+                <dt>Everyday essentials</dt>
+                <dd>
+                  You’ll find Wi-Fi, fans and a washing machine in the house.
+                </dd>
+              </div>
+              <div>
+                <dt>Parking</dt>
+                <dd>You can park on the property.</dd>
+              </div>
+            </dl>
           </div>
-          <figure className="stay-photo">
+          <figure className="visit-photo reveal">
             <Picture
-              file="pool-courtyard"
-              sizes="(max-width: 767px) 86vw, 49vw"
-              alt="Swimming pool beside palms and a shaded pavilion at Boyani Ridge"
+              file="bedroom"
+              avifSet="assets/bedroom-small.avif 640w, assets/bedroom.avif 1280w"
+              sizes="(max-width: 767px) 86vw, 40vw"
               width="1280"
               height="960"
-              fetchPriority="high"
+              alt="A bedroom with white netting around the bed and daylight through the veranda doors"
+              loading="lazy"
               decoding="async"
             />
-            <figcaption>The pool at Boyani Ridge</figcaption>
+            <figcaption>One of the four ensuite bedrooms</figcaption>
           </figure>
         </div>
-        <h2 className="stay-amenity-title reveal">Make yourself at home</h2>
-        <ul className="stay-amenities" aria-label="Amenities and guest services">
-          {amenities.map(({ icon: Icon, title, description }) => (
-            <li key={title} className="reveal">
-              <Icon size={25} strokeWidth={1.4} aria-hidden="true" />
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="stay-notes reveal">
-          <div>
-            <p className="eyebrow">Before you arrive</p>
-            <h3>House guidelines</h3>
-          </div>
-          <p>
-            Up to eight paid guests may stay overnight. Pets are not permitted.
-            Smoking is prohibited indoors; designated outdoor smoking areas are
-            available. Events and celebrations are by prior arrangement; contact
-            us to discuss your plans.
-          </p>
-          <div className="stay-note-action">
-            <p>For rates, availability and arrival arrangements, please get in touch.</p>
-            <a className="button" href="contact.html">
-              Plan your stay <ArrowUpRight size={17} />
-            </a>
-            <a className="text-link stay-event-link" href="events.html">
-              Explore events <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-      </div>
+      </section>
+      <section
+        className="wrap visit-invite reveal"
+        aria-labelledby="rules-title"
+      >
+        <h2 id="rules-title">Before you arrive</h2>
+        <p>
+          Only guests you’ve booked and paid for can stay overnight. Please
+          leave pets at home. If you smoke, use the designated areas outside.
+        </p>
+        <p>
+          Planning a celebration? Please{" "}
+          <a href="events.html">talk to us about your event</a> before you book.
+        </p>
+        <a className="button" href="contact.html">
+          Plan your stay
+        </a>
+      </section>
     </main>
   );
 }
-
