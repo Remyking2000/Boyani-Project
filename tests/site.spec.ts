@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const destination = "-3.8900461,39.6316321";
 
-for (const path of ["/", "/stay.html", "/contact.html", "/privacy.html"]) {
+for (const path of ["/", "/stay.html", "/events.html", "/contact.html", "/privacy.html"]) {
   test(
     path + " has accessible content and fits the screen",
     async ({ page }) => {
@@ -358,7 +358,9 @@ test("property information and guest amenities are easy to find", async ({ page 
     await expect(stay.getByRole("heading", { name: title, exact: true })).toBeVisible();
   }
   await expect(stay).toContainText("Children of all ages are welcome");
-  await expect(stay).toContainText("Pets, parties and events are not permitted");
+  await expect(stay).toContainText("Pets are not permitted");
+  await expect(stay).toContainText("Events and celebrations are by prior arrangement");
+  await expect(stay).not.toContainText("parties and events are not permitted");
   await stay.getByRole("link", { name: "Plan your stay" }).click();
   await expect(page).toHaveURL(/contact.html$/);
   await expect(page.getByRole("form")).toContainText("Preview only");
@@ -375,5 +377,36 @@ test("homepage has a concise stay teaser and dedicated page works without JavaSc
   await expect(page.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
   await expect(page.locator(".stay-amenities")).toContainText("Swimming pool");
   await expect(page.getByRole("heading", { name: "House guidelines" })).toBeVisible();
+  await page.close();
+});
+
+
+test("events page features confirmed gatherings and clear enquiry access", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore events" }).click();
+  await expect(page).toHaveURL(/events.html$/);
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  const mobileMenu = await menu.isVisible();
+  if (mobileMenu) await menu.click();
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Events", exact: true })).toHaveAttribute("aria-current", "page");
+  if (mobileMenu) await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Occasions worth remembering" })).toBeVisible();
+  for (const title of ["Weddings", "Birthday celebrations", "Getaways", "Conferences"]) {
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+  await expect(page.locator(".event-main")).toContainText("by prior arrangement");
+  await expect(page.locator(".event-main")).toContainText("For overnight accommodation");
+  await expect(page.getByRole("link", { name: "Discuss your event" })).toHaveAttribute("href", "tel:+254722832123");
+  await expect(page.getByRole("link", { name: "Call 0722 832123" })).toHaveAttribute("href", "tel:+254722832123");
+  await expect(page.getByRole("img", { name: "Tree-covered hills and a soft pink horizon at sunset, seen from Boyani Ridge" })).toBeVisible();
+  await page.getByRole("link", { name: "Explore the stay" }).click();
+  await expect(page).toHaveURL(/stay.html$/);
+});
+
+test("events and contact details are prerendered", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/events.html");
+  await expect(page.getByRole("heading", { name: "Weddings", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Discuss your event" })).toHaveAttribute("href", "tel:+254722832123");
   await page.close();
 });

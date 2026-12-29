@@ -117,6 +117,16 @@ function StayTeaser() {
           <figcaption>The pool at Boyani Ridge</figcaption>
         </figure>
       </div>
+      <div className="wrap event-teaser reveal">
+        <div>
+          <p className="eyebrow">Events &amp; gatherings</p>
+          <h3>Make it a special occasion</h3>
+          <p>Weddings, birthday celebrations, getaways and conferences by prior arrangement.</p>
+        </div>
+        <a className="text-link" href="events.html">
+          Explore events <ArrowUpRight size={18} />
+        </a>
+      </div>
     </section>
   );
 }

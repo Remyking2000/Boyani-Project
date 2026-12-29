@@ -11,7 +11,7 @@ const server = await createServer({
 });
 try {
   const { default: App } = await server.ssrLoadModule("/App.tsx");
-  for (const page of ["index.html", "stay.html", "contact.html", "privacy.html"]) {
+  for (const page of ["index.html", "stay.html", "events.html", "contact.html", "privacy.html"]) {
     const file = new URL("./dist/" + page, import.meta.url);
     const html = await readFile(file, "utf8");
     const marker = '<div id="root"></div>';

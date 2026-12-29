@@ -68,14 +68,18 @@ export default function Stay() {
             <h3>House guidelines</h3>
           </div>
           <p>
-            Up to eight paid guests may stay overnight. Pets, parties and
-            events are not permitted. Smoking is prohibited indoors; designated
-            outdoor smoking areas are available.
+            Up to eight paid guests may stay overnight. Pets are not permitted.
+            Smoking is prohibited indoors; designated outdoor smoking areas are
+            available. Events and celebrations are by prior arrangement; contact
+            us to discuss your plans.
           </p>
           <div className="stay-note-action">
             <p>For rates, availability and arrival arrangements, please get in touch.</p>
             <a className="button" href="contact.html">
               Plan your stay <ArrowUpRight size={17} />
+            </a>
+            <a className="text-link stay-event-link" href="events.html">
+              Explore events <ArrowUpRight size={16} />
             </a>
           </div>
         </div>

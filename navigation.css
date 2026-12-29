@@ -4,7 +4,7 @@
   --edge: 0px;
   --reveal: 1;
   --slide: 0%;
-  --inset: clamp(19px, 2.1vw, 36px);
+  --inset: clamp(16px, 1.8vw, 30px);
   --surface: #fcf9f0ef;
   position: fixed;
   z-index: 20;
@@ -160,7 +160,7 @@
   .site-header {
     --mark: 37px;
     --mark-left: 14px;
-    --inset: clamp(12px, 1.6vw, 20px);
+    --inset: clamp(8px, 1.15vw, 16px);
     padding-inline: 14px 8px;
   }
   .site-header .brand {
