@@ -15,6 +15,12 @@ function EnquiryForm() {
         const fields = event.currentTarget.querySelectorAll<
           HTMLInputElement | HTMLTextAreaElement
         >("input, textarea");
+        const message = event.currentTarget.querySelector("textarea");
+        if (message && !message.value.trim()) {
+          message.setCustomValidity("Please enter a message.");
+          message.reportValidity();
+          return;
+        }
         setDraft(Array.from(fields, (field) => field.value.trim()));
         dialog.current?.showModal();
       }}
@@ -55,7 +61,8 @@ function EnquiryForm() {
             type="number"
             inputMode="numeric"
             min="1"
-            placeholder="Number of guests"
+            max="8"
+            placeholder="Up to 8 guests"
           />
         </label>
         <label>
@@ -63,6 +70,7 @@ function EnquiryForm() {
           <textarea
             placeholder="What would you like to know about your stay?"
             rows={3}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
             required
             maxLength={1500}
           />
@@ -118,7 +126,7 @@ export default function Contact() {
           <h1 id="contact-title">Plan your stay</h1>
           <p>
             Call us at Boyani Ridge to ask about dates, talk through your stay
-            or find your way to the house.
+            or find your way to the house. Families are welcome; the home accommodates up to eight guests.
           </p>
           <a className="button button-coral" href="tel:+254722832123">
             <Phone size={18} /> Call 0722 832123

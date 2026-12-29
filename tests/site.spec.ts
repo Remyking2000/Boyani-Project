@@ -137,7 +137,15 @@ test("contact preview validates, shows the draft and keeps it local", async ({
   await expect(page.getByRole("dialog")).toBeHidden();
   await form.getByLabel("Full name").fill("Test Guest");
   await form.getByLabel("Email address").fill("guest@example.com");
+  await form.getByLabel("Message").fill("   ");
+  await preview.click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect(await form.getByLabel("Message").evaluate((field: HTMLTextAreaElement) => field.validity.valid)).toBe(false);
   await form.getByLabel("Message").fill("Can we visit in June?");
+  await form.getByLabel("Guests").fill("9");
+  await preview.click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await form.getByLabel("Guests").fill("8");
   await preview.click();
   const draft = page.getByRole("dialog");
   await expect(draft).toContainText("Can we visit in June?");
@@ -327,4 +335,27 @@ test("the production page has phone and directions before JavaScript", async ({
     /destination=-3\.8900461%2C39\.6316321$/,
   );
   await page.close();
+});
+
+
+test("property information and guest amenities are easy to find", async ({ page }) => {
+  await page.goto("/");
+  const glance = page.locator(".stay-glance");
+  await expect(glance.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(glance).toContainText("Up to eight guests");
+  await expect(glance).toContainText("Four, all ensuite");
+  await expect(glance).toContainText("1½ fenced acres");
+  await page.getByRole("link", { name: "Amenities & staying here" }).click();
+  await expect(page).toHaveURL(/#stay-details$/);
+  const stay = page.locator("#stay-details");
+  await expect(stay.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
+  for (const title of ["Swimming pool", "Kitchen", "Fans", "Wi-Fi", "Laundry", "Car access", "Guest services", "Families welcome"]) {
+    await expect(stay.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+  await expect(stay).toContainText("Children of all ages are welcome");
+  await expect(stay).toContainText("Pets, parties and events are not permitted");
+  await stay.getByRole("link", { name: "Plan your stay" }).click();
+  await expect(page).toHaveURL(/contact.html$/);
+  await expect(page.getByRole("form")).toContainText("Preview only");
+  await expect(page.getByLabel("Guests")).toHaveAttribute("max", "8");
 });

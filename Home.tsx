@@ -1,6 +1,17 @@
 import GardenFilm from "./GardenFilm";
 import Picture from "./Picture";
-import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plus,
+  Waves,
+  CookingPot,
+  Fan,
+  Car,
+  Wifi,
+  ConciergeBell,
+  WashingMachine,
+  UsersRound,
+} from "lucide-react";
 import { Hero, Gallery } from "./Media";
 import Location from "./Location";
 
@@ -88,6 +99,79 @@ function Explore() {
   );
 }
 
+function StayDetails() {
+  const amenities = [
+    { icon: Waves, title: "Swimming pool", description: "Enjoy the pool on the property during your stay." },
+    { icon: CookingPot, title: "Kitchen", description: "Stove and oven available." },
+    { icon: Fan, title: "Fans", description: "Fans for added comfort." },
+    { icon: Wifi, title: "Wi-Fi", description: "Stay connected while you unwind." },
+    { icon: WashingMachine, title: "Laundry", description: "A washing machine is available." },
+    { icon: Car, title: "Car access", description: "Ample on-site parking for guests arriving by car." },
+    { icon: ConciergeBell, title: "Guest services", description: "Housekeeping and chefs are available. Enquire about arrangements and charges." },
+    { icon: UsersRound, title: "Families welcome", description: "Children of all ages are welcome, within the eight-guest capacity." },
+  ];
+  return (
+    <section className="stay-details" id="stay-details" aria-labelledby="stay-title">
+      <div className="wrap">
+        <div className="stay-lead reveal">
+          <div className="stay-intro">
+            <p className="eyebrow section-label">Amenities &amp; staying here</p>
+            <h2 id="stay-title">Time to unwind</h2>
+            <p>
+              Take a swim, enjoy the hillside air and make yourself at home.
+              Boyani Ridge welcomes families and friends looking for a quiet
+              escape in Rabai.
+            </p>
+            <a className="text-link" href="contact.html">
+              Enquire about your stay <ArrowUpRight size={18} />
+            </a>
+          </div>
+          <figure className="stay-photo">
+            <Picture
+              file="pool-courtyard"
+              sizes="(max-width: 767px) 86vw, 49vw"
+              alt="Swimming pool beside palms and a shaded pavilion at Boyani Ridge"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>The pool at Boyani Ridge</figcaption>
+          </figure>
+        </div>
+        <ul className="stay-amenities" aria-label="Amenities and guest services">
+          {amenities.map(({ icon: Icon, title, description }) => (
+            <li key={title} className="reveal">
+              <Icon size={25} strokeWidth={1.4} aria-hidden="true" />
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="stay-notes reveal">
+          <div>
+            <p className="eyebrow">Before you arrive</p>
+            <h3>House guidelines</h3>
+          </div>
+          <p>
+            Up to eight paid guests may stay overnight. Pets, parties and
+            events are not permitted. Smoking is prohibited indoors; designated
+            outdoor smoking areas are available.
+          </p>
+          <div className="stay-note-action">
+            <p>For rates, availability and arrival arrangements, please get in touch.</p>
+            <a className="button" href="contact.html">
+              Plan your stay <ArrowUpRight size={17} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <main id="main" tabIndex={-1}>
@@ -108,14 +192,38 @@ export default function Home() {
           </h2>
           <p>
             Follow the garden path up to Boyani Ridge, a private holiday home in
-            the hills of Rabai, Kilifi. Four ensuite bedrooms give everyone a
-            space of their own.
+            the hills of Rabai, Kilifi. Four ensuite bedrooms accommodate up to
+            eight guests, and families with children of all ages are welcome.
           </p>
           <p>
             The veranda is where you come together. From here, the view
             stretches over the garden and the treetops to the lights of Mombasa.
           </p>
-          <a href="#the-estate">Gardens &amp; views</a>
+          <div className="stay-story-links">
+            <a href="#stay-details">Amenities &amp; staying here</a>
+            <a href="#the-estate">Gardens &amp; views</a>
+          </div>
+        </div>
+        <div className="stay-glance" aria-labelledby="glance-title">
+          <h3 id="glance-title" className="eyebrow">At a glance</h3>
+          <dl className="property-facts">
+            <div>
+              <dt>Bedrooms</dt>
+              <dd>Four, all ensuite</dd>
+            </div>
+            <div>
+              <dt>Capacity</dt>
+              <dd>Up to eight guests</dd>
+            </div>
+            <div>
+              <dt>Grounds</dt>
+              <dd>1½ fenced acres</dd>
+            </div>
+            <div>
+              <dt>Setting</dt>
+              <dd>Rabai hills, Kilifi</dd>
+            </div>
+          </dl>
         </div>
         <div className="photo-pair">
           <figure className="photo-main reveal">
@@ -145,21 +253,8 @@ export default function Home() {
             <figcaption>The path up to the house</figcaption>
           </figure>
         </div>
-        <dl className="property-facts">
-          <div>
-            <dt>Bedrooms</dt>
-            <dd>Four, all ensuite</dd>
-          </div>
-          <div>
-            <dt>Grounds</dt>
-            <dd>1½ fenced acres</dd>
-          </div>
-          <div>
-            <dt>Setting</dt>
-            <dd>Rabai hills, Kilifi</dd>
-          </div>
-        </dl>
       </section>
+      <StayDetails />
       <section
         className="estate"
         id="the-estate"
