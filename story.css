@@ -228,7 +228,8 @@ main {
 .stay-glance .property-facts dd {
   font-size: clamp(19px, 1.9vw, 30px);
 }
-.stay-details {
+.stay-details,
+.stay-teaser {
   background: #e8efeb;
   padding-block: clamp(70px, 9vw, 140px);
 }
@@ -240,7 +241,8 @@ main {
   margin-bottom: clamp(35px, 5vw, 80px);
 }
 .stay-intro .section-label { text-align: left; }
-.stay-intro h2 {
+.stay-intro h2,
+.stay-intro h1 {
   margin: 12px 0 22px;
 }
 .stay-intro p:not(.eyebrow) {
@@ -255,6 +257,15 @@ main {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+.stay-teaser .stay-lead { margin-bottom: 0; }
+.stay-main { padding-top: clamp(145px, 12vw, 200px); }
+.stay-main .stay-intro { align-self: center; }
+.stay-main .stay-photo img { border-radius: 18px; }
+.stay-amenity-title {
+  font-size: clamp(28px, 3vw, 48px);
+  margin-bottom: 26px;
+  text-align: center;
 }
 .stay-amenities {
   display: grid;

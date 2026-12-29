@@ -38,7 +38,7 @@ export default function Footer({ home }: { home: boolean }) {
           <nav className="footer-nav" aria-label="Footer navigation">
             <h2>Explore</h2>
             <a href="index.html#the-home">The Home</a>
-            <a href="index.html#stay-details">Amenities &amp; Stay</a>
+            <a href="stay.html">Amenities &amp; Stay</a>
             <a href="index.html#explore">Explore Rabai</a>
             <a href="index.html#gallery">Photo Gallery</a>
             <a href="index.html#location">Location</a>

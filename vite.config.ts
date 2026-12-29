@@ -5,6 +5,6 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   build: {
-    rollupOptions: { input: ["index.html", "contact.html", "privacy.html"] },
+    rollupOptions: { input: ["index.html", "stay.html", "contact.html", "privacy.html"] },
   },
 });

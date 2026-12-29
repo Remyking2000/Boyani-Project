@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const destination = "-3.8900461,39.6316321";
 
-for (const path of ["/", "/contact.html", "/privacy.html"]) {
+for (const path of ["/", "/stay.html", "/contact.html", "/privacy.html"]) {
   test(
     path + " has accessible content and fits the screen",
     async ({ page }) => {
@@ -346,8 +346,13 @@ test("property information and guest amenities are easy to find", async ({ page 
   await expect(glance).toContainText("Four, all ensuite");
   await expect(glance).toContainText("1½ fenced acres");
   await page.getByRole("link", { name: "Amenities & staying here" }).click();
-  await expect(page).toHaveURL(/#stay-details$/);
-  const stay = page.locator("#stay-details");
+  await expect(page).toHaveURL(/stay.html$/);
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  const mobileMenu = await menu.isVisible();
+  if (mobileMenu) await menu.click();
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Stay", exact: true })).toHaveAttribute("aria-current", "page");
+  if (mobileMenu) await page.getByRole("button", { name: "Close", exact: true }).click();
+  const stay = page.locator(".stay-main");
   await expect(stay.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
   for (const title of ["Swimming pool", "Kitchen", "Fans", "Wi-Fi", "Laundry", "Car access", "Guest services", "Families welcome"]) {
     await expect(stay.getByRole("heading", { name: title, exact: true })).toBeVisible();
@@ -358,4 +363,17 @@ test("property information and guest amenities are easy to find", async ({ page 
   await expect(page).toHaveURL(/contact.html$/);
   await expect(page.getByRole("form")).toContainText("Preview only");
   await expect(page.getByLabel("Guests")).toHaveAttribute("max", "8");
+});
+
+
+test("homepage has a concise stay teaser and dedicated page works without JavaScript", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Explore your stay" })).toHaveAttribute("href", "stay.html");
+  await expect(page.locator(".stay-amenities")).toHaveCount(0);
+  await page.getByRole("link", { name: "Explore your stay" }).click();
+  await expect(page.getByRole("heading", { name: "Time to unwind" })).toBeVisible();
+  await expect(page.locator(".stay-amenities")).toContainText("Swimming pool");
+  await expect(page.getByRole("heading", { name: "House guidelines" })).toBeVisible();
+  await page.close();
 });
