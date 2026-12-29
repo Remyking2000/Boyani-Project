@@ -24,7 +24,7 @@ export default function Footer({ home }: { home: boolean }) {
         <div className="footer-main">
           <div className="footer-identity">
             <a className="brand footer-brand" href="index.html">
-              <img src="assets/boyani-mark.svg" width="58" height="58" alt="" />
+              <img src="assets/boyani-mark.svg" width="68" height="68" alt="" />
               <span>
                 Boyani Ridge<small>HOLIDAY HOME</small>
               </span>
