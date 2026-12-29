@@ -1,5 +1,5 @@
-import Picture, { PreparePicture } from "./Picture";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import Picture from "./Picture";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Pause, ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 
 const slides = [
@@ -80,11 +80,11 @@ function usePhotoSwipe(step?: (delta: number) => void) {
 }
 
 function Viewer({
-  children,
+  index,
   close,
   step,
 }: {
-  children: ReactNode;
+  index: number;
   close: () => void;
   step: (delta: number) => void;
 }) {
@@ -102,6 +102,7 @@ function Viewer({
   }, []);
   return (
     <dialog
+      className="photo-viewer"
       {...swipe}
       ref={ref}
       aria-label="Photo gallery"
@@ -121,9 +122,37 @@ function Viewer({
       >
         <X />
       </button>
-      {children}
-      <div className="flex gap-4 justify-center mt-3">
-        <Controls step={step} />
+      <div className="viewer-stage" data-square={gallery[index].name === "garden-at-dusk"}>
+        {[-1, 0, 1].map((offset) => {
+          const photo = gallery[(index + offset + gallery.length) % gallery.length];
+          return (
+            <div key={photo.name} className="viewer-slide" data-offset={offset}>
+              <Picture file={photo.name} alt={offset ? "" : photo.alt} draggable={false} />
+              {offset !== 0 && (
+                <button
+                  className="viewer-preview"
+                  aria-label={"Show " + photo.title.toLowerCase()}
+                  onClick={() => step(offset)}
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <p role="status" aria-atomic="true">
+        {gallery[index].title}
+        <span className="sr-only">, {index + 1} of {gallery.length}</span>
+      </p>
+      <div className="viewer-controls">
+        <button aria-label="Previous photo" onClick={() => step(-1)}>
+          <ArrowLeft />
+        </button>
+        <span aria-hidden="true">
+          {String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
+        </span>
+        <button aria-label="Next photo" onClick={() => step(1)}>
+          <ArrowRight />
+        </button>
       </div>
     </dialog>
   );
@@ -152,8 +181,6 @@ function Controls({ step }: { step: (delta: number) => void }) {
 
 export function Gallery() {
   const [index, setIndex] = useState<number | null>(null);
-  const [requested, setRequested] = useState<number | null>(null);
-  const current = index === null ? null : gallery[index];
   return (
     <>
       <div className="gallery-grid grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-8">
@@ -190,33 +217,14 @@ export function Gallery() {
           </figure>
         ))}
       </div>
-      {current && index !== null && (
+      {index !== null && (
         <Viewer
-          close={() => {
-            setRequested(null);
-            setIndex(null);
-          }}
+          index={index}
+          close={() => setIndex(null)}
           step={(delta) =>
-            setRequested(
-              (pending) =>
-                ((pending ?? index) + delta + gallery.length) % gallery.length,
-            )
+            setIndex((i) => i === null ? null : (i + delta + gallery.length) % gallery.length)
           }
-        >
-          {requested !== null && requested !== index && (
-            <PreparePicture
-              file={gallery[requested].name}
-              ready={() => setIndex(requested)}
-            />
-          )}
-          <Picture key={current.name} file={current.name} alt={current.alt} />
-          <p className="mt-3 text-center" role="status">
-            {current.title}{" "}
-            <span className="ml-4 text-sm">
-              {index + 1} / {gallery.length}
-            </span>
-          </p>
-        </Viewer>
+        />
       )}
     </>
   );

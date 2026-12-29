@@ -435,9 +435,27 @@ test("new property photographs load on Stay and in the keyboard gallery", async 
     await link.click();
     const dialog = page.getByRole("dialog", {name:"Photo gallery"});
     await expect(dialog).toBeVisible();
-    await dialog.locator("img").evaluate((img: HTMLImageElement) => img.decode());
-    await expect(dialog.locator("img")).toHaveAttribute("src", "assets/" + filename + ".webp");
+    await dialog.getByRole("img").evaluate((img: HTMLImageElement) => img.decode());
+    await expect(dialog.getByRole("img")).toHaveAttribute("src", "assets/" + filename + ".webp");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   }
+});
+
+test("gallery previews wrap around and keep the selected photo centred", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#gallery");
+  await page.locator("[data-gallery]").first().click();
+  const viewer = page.getByRole("dialog");
+  await viewer.getByRole("button", { name: "Show the kitchen" }).click();
+  await expect(viewer.getByRole("status")).toContainText("The kitchen");
+  await viewer.getByRole("button", { name: "Next photo" }).click();
+  await expect(viewer.getByRole("status")).toContainText("The living room");
+  await expect(viewer.getByRole("img")).toHaveCount(1);
+  await expect(viewer.locator(".viewer-preview")).toHaveCount(2);
+  for (const preview of await viewer.locator(".viewer-preview").all()) {
+    await expect(preview).toBeInViewport();
+  }
+  await viewer.getByRole("button", { name: "Close" }).click();
+  await expect(viewer).toBeHidden();
 });
