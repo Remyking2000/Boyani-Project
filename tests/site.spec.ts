@@ -459,3 +459,86 @@ test("gallery previews wrap around and keep the selected photo centred", async (
   await viewer.getByRole("button", { name: "Close" }).click();
   await expect(viewer).toBeHidden();
 });
+
+test("gallery waits for decoded thumbnails, stays steady through rapid navigation, and closes smoothly", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Delay high-resolution AVIFs so the cached gallery-sized previews must
+  // actually carry the opening and rapid navigation.
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/assets\/(living-room|bedroom|staircase|garden-at-dusk|covered-terrace|house|pool-ridge-view|pool-pavilion|kitchen-cooking)\.avif$/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto("/#gallery", { waitUntil: "domcontentloaded" });
+    const opener = page.locator("[data-gallery]").first();
+    await opener.click();
+    const viewer = page.getByRole("dialog", { name: "Photo gallery" });
+    await expect(viewer).toBeVisible();
+    await expect(viewer).toHaveAttribute("data-visible", "true");
+    const stage = viewer.locator(".viewer-stage");
+    const current = viewer.locator('.viewer-slide[data-offset="0"] > picture img');
+    await expect.poll(() => current.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const dimensions = await stage.evaluate((el) => [el.clientWidth, el.clientHeight]);
+    const scroll = await page.evaluate(() => scrollY);
+    const counter = viewer.locator(".viewer-controls");
+    const y = (await counter.boundingBox())!.y;
+
+    // All items have durable keys: rapid steps cannot replace a moving DOM
+    // layer with an empty high-resolution image, even at circular wraparound.
+    const original = await viewer.locator(".viewer-slide").elementHandles();
+    for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
+    await expect(viewer.getByRole("status")).toContainText("The garden at dusk");
+    await expect.poll(() => current.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    expect(await stage.evaluate((el) => [el.clientWidth, el.clientHeight])).toEqual(dimensions);
+    expect((await counter.boundingBox())!.y).toBeCloseTo(y, 0);
+    const stillMounted = await Promise.all(original.map((slide) => slide.evaluate((el) => el.isConnected)));
+    expect(stillMounted.every(Boolean)).toBe(true);
+    for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
+    await expect(viewer.getByRole("status")).toContainText("The pool pavilion");
+    await expect(viewer.getByRole("img")).toHaveCount(1);
+
+    // Once the enhanced file arrives, it fades over the already-decoded copy.
+    release();
+    await expect(viewer.locator('.viewer-slide[data-offset="0"] .viewer-detail')).toHaveAttribute("data-ready", "true");
+    await viewer.getByRole("button", { name: "Close" }).click();
+    await expect(viewer).toHaveAttribute("data-closing", "true");
+    await expect(viewer).toBeHidden();
+    await expect(opener).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(scroll);
+    await opener.click();
+    await expect(viewer).toBeVisible();
+    await expect(viewer.getByRole("status")).toContainText("The living room");
+    await page.keyboard.press("Escape");
+    await expect(viewer).toBeHidden();
+    await expect(opener).toBeFocused();
+  } finally {
+    release();
+  }
+});
+
+test("gallery gestures, next/previous controls, backdrop and reduced motion remain usable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#gallery");
+  const opener = page.locator("[data-gallery]").first();
+  await opener.click();
+  const viewer = page.getByRole("dialog");
+  await expect(viewer).toBeVisible();
+  const stage = viewer.locator(".viewer-stage");
+  expect(await stage.evaluate((el) => getComputedStyle(el.querySelector(".viewer-slide")!).transitionDuration)).toBe("0s");
+  await stage.evaluate((el) => {
+    const start = new Touch({ identifier: 1, target: el, clientX: 240, clientY: 140 });
+    const end = new Touch({ identifier: 1, target: el, clientX: 90, clientY: 142 });
+    el.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [start] }));
+    el.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [end] }));
+  });
+  await expect(viewer.getByRole("status")).toContainText("A bedroom");
+  await viewer.getByRole("button", { name: "Next photo" }).click();
+  await expect(viewer.getByRole("status")).toContainText("The timber staircase");
+  await viewer.getByRole("button", { name: "Previous photo" }).click();
+  await expect(viewer.getByRole("status")).toContainText("A bedroom");
+  await viewer.click({ position: { x: 8, y: 8 } });
+  await expect(viewer).toBeHidden();
+  await expect(opener).toBeFocused();
+});

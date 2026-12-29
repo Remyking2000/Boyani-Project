@@ -1,5 +1,5 @@
 import Picture from "./Picture";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, Pause, ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 
 const slides = [
@@ -65,11 +65,15 @@ function usePhotoSwipe(step?: (delta: number) => void) {
     onTouchStart(event: React.TouchEvent) {
       start.current = event.touches.length === 1 ? event.touches[0] : null;
     },
+    onTouchCancel() {
+      start.current = null;
+    },
     onTouchEnd(event: React.TouchEvent) {
       const origin = start.current;
       start.current = null;
       if (!origin || !step) return;
       const end = event.changedTouches[0];
+      if (!end) return;
       const dx = end.clientX - origin.clientX;
       const dy = end.clientY - origin.clientY;
       if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) {
@@ -83,56 +87,187 @@ function Viewer({
   index,
   close,
   step,
+  select,
 }: {
   index: number;
   close: () => void;
   step: (delta: number) => void;
+  select: (index: number) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const swipe = usePhotoSwipe(step);
-  useEffect(() => {
+  const opener = useRef<Element | null>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const previousButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const initial = useRef(index).current;
+  const [shown, setShown] = useState(index);
+  const [ready, setReady] = useState<Set<number>>(() => new Set());
+  const [details, setDetails] = useState<Set<number>>(() => new Set());
+  const [sharp, setSharp] = useState<Set<number>>(() => new Set());
+  const [visible, setVisible] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closingRef = useRef(false);
+  const closeTimer = useRef(0);
+  const frames = useRef<number[]>([]);
+  const suppressPreviewClick = useRef(0);
+  const motion = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swipe = usePhotoSwipe((delta) => {
+    if (closingRef.current) return;
+    suppressPreviewClick.current = performance.now() + 400;
+    step(delta);
+  });
+
+  useLayoutEffect(() => {
     const dialog = ref.current!;
-    const previousFocus = document.activeElement;
-    dialog.showModal();
     return () => {
-      dialog.close();
-      if (previousFocus instanceof HTMLElement)
-        previousFocus.focus({ preventScroll: true });
+      frames.current.forEach(cancelAnimationFrame);
+      window.clearTimeout(closeTimer.current);
+      if (dialog.open) dialog.close();
+      if (opener.current instanceof HTMLElement)
+        opener.current.focus({ preventScroll: true });
     };
   }, []);
+
+  // A selected thumbnail already belongs to the grid. Wait for its decoded
+  // pixels before showing the modal; don't cover the page with a blank viewer.
+  useLayoutEffect(() => {
+    const dialog = ref.current!;
+    if (dialog.open || !ready.has(index)) return;
+    opener.current = document.activeElement;
+    dialog.showModal();
+    closeButton.current?.focus({ preventScroll: true });
+    if (!motion()) {
+      setVisible(true);
+      return;
+    }
+    frames.current.push(requestAnimationFrame(() => {
+      frames.current.push(requestAnimationFrame(() => {
+        if (!closingRef.current) setVisible(true);
+      }));
+    }));
+  }, [index, ready]);
+
+  // Rapid inputs may change the requested photo before its small image is
+  // ready. Keep the current photo visible and move directly to the newest
+  // decoded target; never animate toward an empty frame.
+  useLayoutEffect(() => {
+    if (ready.has(index)) setShown(index);
+  }, [index, ready]);
+
+  useEffect(() => {
+    if (!visible || closingRef.current) return;
+    const offsets = matchMedia("(max-width: 700px)").matches ? [0] : [-1, 0, 1];
+    setDetails((loaded) => {
+      const wanted = offsets.map((offset) =>
+        (shown + offset + gallery.length) % gallery.length,
+      );
+      if (wanted.every((i) => loaded.has(i))) return loaded;
+      return new Set([...loaded, ...wanted]);
+    });
+  }, [shown, visible]);
+
+  function markReady(i: number, detail = false) {
+    const setter = detail ? setSharp : setReady;
+    setter((loaded) => loaded.has(i) ? loaded : new Set([...loaded, i]));
+  }
+
+  function decodePhoto(img: HTMLImageElement, i: number, detail = false) {
+    img.decode().then(() => {
+      if (img.isConnected) markReady(i, detail);
+    }, () => {
+      // A failed enhancement must not hide the decoded thumbnail.
+      if (!detail && img.isConnected) markReady(i);
+    });
+  }
+
+  function requestClose() {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    if (!visible || !motion()) {
+      close();
+      return;
+    }
+    setClosing(true);
+    setVisible(false);
+    // Fallback for browsers that suppress transitionend (background tabs).
+    closeTimer.current = window.setTimeout(close, 320);
+  }
+
+  const length = gallery.length;
+  const half = Math.floor(length / 2);
   return (
     <dialog
       className="photo-viewer"
-      {...swipe}
+      data-visible={visible}
+      data-closing={closing}
       ref={ref}
       aria-label="Photo gallery"
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault();
+        requestClose();
+      }}
+      onTransitionEnd={(e) => {
+        if (closingRef.current && e.target === ref.current && e.propertyName === "opacity")
+          close();
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) close();
+        if (e.target === ref.current) requestClose();
       }}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") step(-1);
-        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          if (!closingRef.current) step(e.key === "ArrowLeft" ? -1 : 1);
+        }
       }}
     >
       <button
         className="circle viewer-close"
+        ref={closeButton}
         aria-label="Close"
-        onClick={close}
+        onClick={requestClose}
       >
         <X />
       </button>
-      <div className="viewer-stage" data-square={gallery[index].name === "garden-at-dusk"}>
-        {[-1, 0, 1].map((offset) => {
-          const photo = gallery[(index + offset + gallery.length) % gallery.length];
+      <div className="viewer-stage" {...swipe}>
+        {gallery.map((photo, i) => {
+          const offset = ((i - shown + length + half) % length) - half;
+          const preview = Math.abs(offset) === 1;
           return (
-            <div key={photo.name} className="viewer-slide" data-offset={offset}>
-              <Picture file={photo.name} alt={offset ? "" : photo.alt} draggable={false} />
-              {offset !== 0 && (
+            <div key={photo.name} className="viewer-slide" data-offset={offset} data-square={photo.name === "garden-at-dusk"}>
+              <Picture
+                file={photo.name}
+                avifSet={"assets/" + photo.name + "-small.avif"}
+                alt={offset === 0 ? photo.alt : ""}
+                aria-hidden={offset !== 0}
+                draggable={false}
+                loading="eager"
+                decoding="async"
+                fetchPriority={i === initial ? "high" : "auto"}
+                onLoad={(e) => decodePhoto(e.currentTarget, i)}
+                onError={() => markReady(i)}
+              />
+              {details.has(i) && (
+                <div className="viewer-detail" data-ready={sharp.has(i)} aria-hidden="true">
+                  <Picture
+                    file={photo.name}
+                    alt=""
+                    draggable={false}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority={offset === 0 ? "high" : "low"}
+                    onLoad={(e) => decodePhoto(e.currentTarget, i, true)}
+                  />
+                </div>
+              )}
+              {preview && (
                 <button
                   className="viewer-preview"
                   aria-label={"Show " + photo.title.toLowerCase()}
-                  onClick={() => step(offset)}
+                  onClick={() => {
+                    if (closingRef.current || performance.now() < suppressPreviewClick.current) return;
+                    (offset < 0 ? previousButton : nextButton).current?.focus({ preventScroll: true });
+                    select(i);
+                  }}
                 />
               )}
             </div>
@@ -140,17 +275,17 @@ function Viewer({
         })}
       </div>
       <p role="status" aria-atomic="true">
-        {gallery[index].title}
-        <span className="sr-only">, {index + 1} of {gallery.length}</span>
+        {gallery[shown].title}
+        <span className="sr-only">, {shown + 1} of {length}</span>
       </p>
       <div className="viewer-controls">
-        <button aria-label="Previous photo" onClick={() => step(-1)}>
+        <button ref={previousButton} aria-label="Previous photo" onClick={() => !closingRef.current && step(-1)}>
           <ArrowLeft />
         </button>
         <span aria-hidden="true">
-          {String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
+          {String(shown + 1).padStart(2, "0")} / {String(length).padStart(2, "0")}
         </span>
-        <button aria-label="Next photo" onClick={() => step(1)}>
+        <button ref={nextButton} aria-label="Next photo" onClick={() => !closingRef.current && step(1)}>
           <ArrowRight />
         </button>
       </div>
@@ -221,6 +356,7 @@ export function Gallery() {
         <Viewer
           index={index}
           close={() => setIndex(null)}
+          select={setIndex}
           step={(delta) =>
             setIndex((i) => i === null ? null : (i + delta + gallery.length) % gallery.length)
           }

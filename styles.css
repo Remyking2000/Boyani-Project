@@ -688,48 +688,102 @@ body:has(dialog[open]) {
 }
 .photo-viewer[open] {
   --frame: 64vw;
-  --room: calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --room: max(80px, calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   padding: calc(64px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
   overflow: clip;
+  overscroll-behavior: contain;
   color: var(--green);
   background: var(--paper);
+  animation: none;
+  opacity: 0;
+}
+.photo-viewer[open][data-visible="true"] {
+  opacity: 1;
+}
+.photo-viewer::backdrop {
+  background: transparent;
 }
 .viewer-stage {
   position: relative;
   width: min(var(--frame), var(--room) * 4 / 3);
-  height: min(var(--frame) * .75, var(--room));
-  touch-action: pan-y pinch-zoom;
-}
-.viewer-stage[data-square="true"] {
-  width: min(var(--frame), var(--room));
   height: min(var(--frame), var(--room));
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
 }
-.viewer-slide, .viewer-preview {
+.viewer-slide, .viewer-preview, .viewer-detail {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+.viewer-slide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(190%, 0, 0) scale(.82);
+}
+.viewer-slide[data-offset="-4"],
+.viewer-slide[data-offset="-3"],
+.viewer-slide[data-offset="-2"] {
+  transform: translate3d(-190%, 0, 0) scale(.82);
+}
 .viewer-slide[data-offset="-1"] {
-  transform: translateX(-95%) scale(.82);
+  opacity: 1;
+  transform: translate3d(-95%, 0, 0) scale(.82);
+  pointer-events: auto;
 }
 .viewer-slide[data-offset="1"] {
-  transform: translateX(95%) scale(.82);
+  opacity: 1;
+  transform: translate3d(95%, 0, 0) scale(.82);
+  pointer-events: auto;
+}
+/* Keep the square photograph's visible side preview in line with the
+   landscape previews without changing crop or resizing the stage. */
+.viewer-slide[data-square="true"][data-offset="-1"] {
+  transform: translate3d(calc(-95% + (100% - min(100%, var(--room))) * .41), 0, 0) scale(.82);
+}
+.viewer-slide[data-square="true"][data-offset="1"] {
+  transform: translate3d(calc(95% - (100% - min(100%, var(--room))) * .41), 0, 0) scale(.82);
+}
+.viewer-slide[data-square="true"] .viewer-preview {
+  left: 50%;
+  width: min(100%, var(--room));
+  transform: translateX(-50%);
+}
+.viewer-slide[data-offset="0"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 1;
+}
+.viewer-slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .viewer-slide img {
+  display: block;
   width: 100%;
   height: 100%;
   max-height: none;
-  object-fit: cover;
-}
-.viewer-slide[data-offset="0"] img {
   object-fit: contain;
+}
+.viewer-detail {
+  pointer-events: none;
+  opacity: 0;
+}
+.viewer-detail[data-ready="true"] {
+  opacity: 1;
+}
+.viewer-preview {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .viewer-preview:focus-visible {
   outline-offset: -6px;
 }
 .photo-viewer > p {
   margin: clamp(12px, 2.5dvh, 24px) 0 4px;
+  min-height: 1.5em;
+  text-align: center;
 }
 .viewer-controls {
   display: flex;
@@ -744,6 +798,7 @@ body:has(dialog[open]) {
   place-items: center;
   width: 52px;
   height: 48px;
+  touch-action: manipulation;
 }
 .viewer-controls svg {
   width: 36px;
@@ -756,19 +811,30 @@ body:has(dialog[open]) {
 @media (max-height: 500px) and (orientation: landscape) {
   .photo-viewer[open] {
     padding-block: 8px;
-    --room: calc(100dvh - 94px);
+    --room: max(80px, calc(100dvh - 94px));
   }
   .photo-viewer > p { margin: 4px 0 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .viewer-stage {
-    transition: width .55s var(--drift), height .55s var(--drift);
+  .photo-viewer[open] {
+    transition: opacity 220ms ease;
+  }
+  .photo-viewer[open][data-closing="true"] {
+    transition-duration: 180ms;
   }
   .viewer-slide {
-    transition: transform .55s var(--drift), opacity .4s ease;
+    transition: transform 320ms var(--drift), opacity 200ms ease;
   }
-  @starting-style {
-    .viewer-slide { opacity: 0; }
+  .viewer-detail {
+    transition: opacity 160ms ease;
+  }
+  /* A slide crossing the circular wrap point is off-screen and invisible.
+     Move it without sending an invisible layer across the composited stage. */
+  .viewer-slide[data-offset="-4"],
+  .viewer-slide[data-offset="4"],
+  .viewer-slide[data-offset="-3"],
+  .viewer-slide[data-offset="3"] {
+    transition: none;
   }
 }
 .viewer-close {
