@@ -5,8 +5,6 @@ import {
   Pause,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  Maximize2,
   Play,
   X,
 } from "lucide-react";
@@ -33,7 +31,7 @@ const gallery = [
   },
   {
     name: "staircase",
-    title: "The staircase",
+    title: "The timber staircase",
     alt: "The timber staircase seen from below against tall windows",
   },
   {
@@ -179,7 +177,6 @@ export function Gallery() {
                 loading="lazy"
                 decoding="async"
               />
-              <Maximize2 size={18} />
             </a>
             <figcaption>{photo.title}</figcaption>
           </figure>
@@ -390,26 +387,26 @@ export function Hero() {
       <HeroPhotos slide={slide} />
       <div className="hero-content">
         <p className="eyebrow flex items-center justify-center gap-4">
-          Rabai, Kilifi · Kenya
+          Kilifi County · Kenya
         </p>
         <h1>
-          <span>Escape to</span>{" "}
-          <span>tranquil luxury</span>
+          <span>A quiet stay</span>{" "}
+          <span>in Rabai</span>
         </h1>
         <a className="button button-coral" href="contact.html">
-          Enquire about your stay <ArrowUpRight size={19} />
+          Plan your stay
         </a>
       </div>
       <div className="hero-bottom flex items-center justify-between">
         <a
           className="hero-down flex items-center gap-3"
           href="#the-home"
-          aria-label="Discover the home"
+          aria-label="Explore the house"
         >
           <span className="circle">
             <ArrowDown size={20} />
           </span>
-          <span>Discover the home</span>
+          <span>Explore the house</span>
         </a>
         <div
           className="hero-switch flex items-center gap-2"

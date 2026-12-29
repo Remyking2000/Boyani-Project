@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { directions } from "./Location";
 
 export default function Footer({ home }: { home: boolean }) {
@@ -17,7 +17,7 @@ export default function Footer({ home }: { home: boolean }) {
           <div className="footer-invite">
             <h2>Come stay with us</h2>
             <a className="button button-coral" href="contact.html">
-              Enquire about your stay <ArrowUpRight size={19} />
+              Ask about dates and rates
             </a>
           </div>
         )}
@@ -29,17 +29,13 @@ export default function Footer({ home }: { home: boolean }) {
                 Boyani Ridge<small>HOLIDAY HOME</small>
               </span>
             </a>
-            <p>
-              A private hillside holiday home
-              <br />
-              in Rabai, Kilifi County, Kenya.
-            </p>
+            <p>Rabai, Kilifi County, Kenya</p>
           </div>
           <nav className="footer-nav" aria-label="Footer navigation">
             <h2>Explore</h2>
             <a href="index.html#the-home">The Home</a>
-            <a href="stay.html">Amenities &amp; Stay</a>
-            <a href="events.html">Events &amp; Gatherings</a>
+            <a href="stay.html">Stay</a>
+            <a href="events.html">Events</a>
             <a href="index.html#explore">Explore Rabai</a>
             <a href="index.html#gallery">Photo Gallery</a>
             <a href="index.html#location">Location</a>
@@ -49,12 +45,8 @@ export default function Footer({ home }: { home: boolean }) {
             <a className="footer-phone" href="tel:+254722832123">
               0722 832123
             </a>
-            <a href="contact.html">
-              Contact Us <ArrowUpRight size={16} />
-            </a>
-            <a href={directions}>
-              Google Maps <ArrowUpRight size={16} />
-            </a>
+            <a href="contact.html">Contact us</a>
+            <a href={directions}>Google Maps</a>
           </div>
         </div>
         <div className="footer-bottom">

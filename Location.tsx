@@ -1,6 +1,6 @@
 import Picture, { PreparePicture } from "./Picture";
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Check, Copy, Plane, TrainFront } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 
 type Point = { lat: number; lon: number };
 type Place = Point & { name: string; label?: string };
@@ -134,9 +134,7 @@ function RidgeMap() {
             href={directions}
             aria-label="Boyani Ridge — get directions in Google Maps"
           >
-            <span>
-              Boyani Ridge <ArrowUpRight size={16} />
-            </span>
+            <span>Boyani Ridge</span>
           </a>
         </div>
         <span
@@ -226,29 +224,24 @@ export default function Location() {
         <p className="eyebrow section-label">Getting here</p>
         <h2 id="location-title">Find us in Rabai</h2>
         <p>
-          Boyani Ridge sits in the hills of Kilifi County, inland from Mombasa.
+          We’re in the hills of Rabai, inland from Mombasa. Allow a little extra
+          time if you’re travelling in traffic.
         </p>
       </div>
       <RidgeMap />
       <div className="location-details">
         <dl className="travel">
           <div>
-            <dt>
-              <TrainFront />
-              From the train station
-            </dt>
+            <dt>From the train station</dt>
             <dd>About 45 min</dd>
           </div>
           <div>
-            <dt>
-              <Plane />
-              From the airport
-            </dt>
+            <dt>From the airport</dt>
             <dd>About 50 min</dd>
           </div>
         </dl>
         <a className="button directions" href={directions}>
-          Directions in Google Maps <ArrowUpRight size={19} />
+          Get directions in Google Maps
         </a>
         <Coordinates />
       </div>

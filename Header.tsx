@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const sections = [
   { id: "the-home", title: "The Home" },
@@ -314,7 +313,6 @@ export default function Header({ page }: { page: string }) {
                     }}
                   >
                     {title}
-                    <ArrowDownRight size={20} strokeWidth={1.45} />
                   </a>
                 );
               })}
@@ -324,7 +322,7 @@ export default function Header({ page }: { page: string }) {
               href={contact ? "#top" : "contact.html"}
               aria-current={contact && !current ? "page" : undefined}
             >
-              Contact Us <ArrowUpRight size={18} strokeWidth={1.8} />
+              Contact us
             </a>
           </div>
         </nav>
