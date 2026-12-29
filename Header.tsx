@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const sections = [
   { id: "the-home", title: "The Home" },
@@ -149,13 +148,14 @@ export default function Header({ page }: { page: string }) {
       if (y <= 40 || navigating) {
         anchor = y;
         if (folded) setCompact(false);
-      } else if (delta > 36 || delta < -22) {
+      } else if ((folded && delta < -22) || (!folded && delta > 36)) {
         anchor = y;
-        if (folded !== delta > 0) {
-          setArriving(false);
-          setCompact(delta > 0);
-          setPreview("");
-        }
+        setArriving(false);
+        setCompact(!folded);
+        setPreview("");
+      } else {
+        // Measure each reversal from the furthest point in the current direction.
+        anchor = folded ? Math.max(anchor, y) : Math.min(anchor, y);
       }
       let next = events ? "events" : stay ? "stay" : home ? "the-home" : "";
       for (const target of positions) {
@@ -314,7 +314,6 @@ export default function Header({ page }: { page: string }) {
                     }}
                   >
                     {title}
-                    <ArrowDownRight size={20} strokeWidth={1.45} />
                   </a>
                 );
               })}
@@ -324,7 +323,7 @@ export default function Header({ page }: { page: string }) {
               href={contact ? "#top" : "contact.html"}
               aria-current={contact && !current ? "page" : undefined}
             >
-              Contact Us <ArrowUpRight size={18} strokeWidth={1.8} />
+              Contact us
             </a>
           </div>
         </nav>

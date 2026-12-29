@@ -138,8 +138,8 @@
 }
 .nav-contact {
   min-height: 48px;
-  padding: 0 22px 0 24px;
-  gap: 13px;
+  padding: 0 23px;
+  justify-content: center;
   color: var(--paper);
   background: var(--green);
   border-radius: 60px;
@@ -148,11 +148,7 @@
 .nav-contact:focus-visible {
   background: #2e5843;
 }
-.nav-contact svg {
-  color: var(--coral);
-}
 #toggle,
-.nav-rail svg,
 .menu-veil {
   display: none;
 }
@@ -169,7 +165,6 @@
   }
   .nav-contact {
     padding-inline: 18px;
-    gap: 8px;
   }
 }
 @media (max-width: 767px) {
@@ -260,22 +255,19 @@
   }
   .nav-rail a {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     border-bottom: 1px solid #15392e30;
     position: relative;
-    padding: clamp(10px, 1.75svh, 18px) 0;
+    padding: clamp(7px, 1.45svh, 16px) 0;
     font: 400 clamp(22px, 6vw, 31px)/1.22 var(--font-serif);
     letter-spacing: 0.01em;
   }
-  .nav-rail svg {
-    display: block;
-  }
   .nav-rail a[aria-current] {
     color: #854031;
-  }
-  .nav-rail a[aria-current] svg {
-    color: #b3513b;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
   }
   .nav-contact {
     min-height: 54px;
@@ -284,10 +276,6 @@
     background: var(--coral);
     color: var(--green);
     font-size: 13px;
-    justify-content: space-between;
-  }
-  .nav-contact svg {
-    color: inherit;
   }
   .nav-contact:hover,
   .nav-contact:focus-visible {
@@ -363,18 +351,13 @@
   .nav-contact {
     transition: background 0.3s;
   }
-  .nav-contact svg,
   .menu-icon::before,
   .menu-icon::after {
     transition:
       transform 0.42s var(--drift),
       rotate 0.95s var(--drift);
   }
-  @media (hover: hover) {
-    .nav-contact:hover svg {
-      transform: translate(2px, -2px);
-    }
-  }
+
   @media (max-width: 767px) {
     .site-header nav {
       transition:

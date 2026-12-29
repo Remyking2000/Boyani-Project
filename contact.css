@@ -8,12 +8,6 @@ dialog.draft {
   box-shadow: 0 20px 72px #06160f36;
   min-width: 0;
 }
-.enquiry-heading {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 16px;
-}
 .enquiry-actions {
   display: flex;
   align-items: center;
@@ -128,9 +122,6 @@ dialog.draft[open] {
   dialog.draft {
     padding: 26px 20px;
     border-radius: 20px;
-  }
-  .enquiry-heading img {
-    width: 34px;
   }
   .enquiry h2 {
     font-size: clamp(26px, 7.7vw, 40px);

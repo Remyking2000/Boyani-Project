@@ -279,12 +279,6 @@ main {
 .stay-photo {
   min-width: 0;
 }
-.visit-photo picture,
-.stay-photo picture {
-  display: block;
-  border-radius: 18px;
-  overflow: hidden;
-}
 .visit-photo img,
 .stay-photo img {
   display: block;

@@ -1,15 +1,6 @@
 import Picture, { PreparePicture } from "./Picture";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowDown,
-  Pause,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Maximize2,
-  Play,
-  X,
-} from "lucide-react";
+import { ArrowDown, Pause, ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 
 const slides = [
   { name: "ridge-at-dusk", alt: "Boyani Ridge above flowering hedges at dusk" },
@@ -33,7 +24,7 @@ const gallery = [
   },
   {
     name: "staircase",
-    title: "The staircase",
+    title: "The timber staircase",
     alt: "The timber staircase seen from below against tall windows",
   },
   {
@@ -194,7 +185,6 @@ export function Gallery() {
                 loading="lazy"
                 decoding="async"
               />
-              <Maximize2 size={18} />
             </a>
             <figcaption>{photo.title}</figcaption>
           </figure>
@@ -304,6 +294,12 @@ function HeroPhotos({ slide }: { slide: number }) {
 function useHeroMotion() {
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
+    // Let the browser drive the effect directly where scroll timelines exist.
+    if (
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: exit 0% exit 100%")
+    )
+      return;
     const element = hero.current!;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -313,11 +309,12 @@ function useHeroMotion() {
     function update() {
       frame = 0;
       const progress = Math.max(0, Math.min(1, window.scrollY / height));
+      const fade = Math.min(1, progress / 0.6);
       content.style.setProperty(
         "--fade",
-        String(Math.max(0, 1 - progress * 1.85)),
+        String(1 - fade * fade * (3 - 2 * fade)),
       );
-      photos.style.transform = "translate3d(0," + progress * 7 + "%,0)";
+      photos.style.transform = "translate3d(0," + progress * 5 + "%,0)";
     }
     function requestUpdate() {
       if (!frame && window.scrollY < height + window.innerHeight)
@@ -405,26 +402,25 @@ export function Hero() {
       <HeroPhotos slide={slide} />
       <div className="hero-content">
         <p className="eyebrow flex items-center justify-center gap-4">
-          Rabai, Kilifi · Kenya
+          Kilifi County · Kenya
         </p>
         <h1>
-          <span>Escape to</span>{" "}
-          <span>tranquil luxury</span>
+          <span>A quiet stay</span> <span>in Rabai</span>
         </h1>
         <a className="button button-coral" href="contact.html">
-          Enquire about your stay <ArrowUpRight size={19} />
+          Plan your stay
         </a>
       </div>
       <div className="hero-bottom flex items-center justify-between">
         <a
           className="hero-down flex items-center gap-3"
           href="#the-home"
-          aria-label="Discover the home"
+          aria-label="Explore the house"
         >
           <span className="circle">
             <ArrowDown size={20} />
           </span>
-          <span>Discover the home</span>
+          <span>Explore the house</span>
         </a>
         <div
           className="hero-switch flex items-center gap-2"

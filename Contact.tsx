@@ -1,5 +1,4 @@
 import Picture from "./Picture";
-import { ArrowDown, ArrowUpRight, Phone } from "lucide-react";
 import { useRef, useState } from "react";
 import Location from "./Location";
 
@@ -17,7 +16,7 @@ function EnquiryForm() {
         >("input, textarea");
         const message = event.currentTarget.querySelector("textarea");
         if (message && !message.value.trim()) {
-          message.setCustomValidity("Please enter a message.");
+          message.setCustomValidity("What would you like to ask us?");
           message.reportValidity();
           return;
         }
@@ -25,11 +24,10 @@ function EnquiryForm() {
         dialog.current?.showModal();
       }}
     >
-      <div className="enquiry-heading">
-        <h2 id="enquiry-title">Stay enquiry</h2>
-        <img width="46" height="46" src="assets/boyani-mark.svg" alt="" />
-      </div>
-      <p>Preview only. Nothing is sent or saved by this site.</p>
+      <h2 id="enquiry-title">Your stay</h2>
+      <p>
+        Preview only. Jot down your questions here before you call.
+      </p>
       <div className="enquiry-fields">
         <label>
           Full name
@@ -68,7 +66,7 @@ function EnquiryForm() {
         <label>
           Message
           <textarea
-            placeholder="What would you like to know about your stay?"
+            placeholder="What would you like to know about the house?"
             rows={3}
             onInput={(event) => event.currentTarget.setCustomValidity("")}
             required
@@ -78,14 +76,14 @@ function EnquiryForm() {
       </div>
       <div className="enquiry-actions">
         <button type="submit" className="button">
-          Preview enquiry <ArrowUpRight size={19} />
+          Preview enquiry
         </button>
         <a href="privacy.html">Privacy policy</a>
       </div>
       <dialog ref={dialog} className="draft" aria-labelledby="draft-title">
         <h2 id="draft-title">Your enquiry</h2>
         <p>
-          Nothing has been sent. To enquire, call{" "}
+          Nothing has been sent. Call us on{" "}
           <a href="tel:+254722832123">0722 832123</a>.
         </p>
         <dl>
@@ -125,13 +123,15 @@ export default function Contact() {
           <p className="eyebrow section-label">Contact Us</p>
           <h1 id="contact-title">Plan your stay</h1>
           <p>
-            Give us a call to check dates and rates, ask about the house or get directions to Boyani Ridge.
+            Have dates in mind? Call us to check availability and rates. We’re
+            happy to answer questions about the house or help you find your way
+            here.
           </p>
           <a className="button button-coral" href="tel:+254722832123">
-            <Phone size={18} /> Call 0722 832123
+            Call 0722 832123
           </a>
           <a className="text-link" href="#location">
-            View the map <ArrowDown size={17} />
+            View the map
           </a>
         </div>
         <figure className="contact-photo">

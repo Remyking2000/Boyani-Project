@@ -32,7 +32,7 @@ export default function App({ page }: { page: string }) {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "60px 0px" },
+      { rootMargin: "96px 0px" },
     );
     const groups = [
       ".property-facts > div, .estate-copy, .explore-copy",

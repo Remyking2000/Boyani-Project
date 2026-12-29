@@ -34,16 +34,6 @@
   padding: 15px 0;
   border-bottom: 1px solid #15392e33;
 }
-.travel dt {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.travel svg {
-  width: 20px;
-  stroke-width: 1.5;
-  flex: none;
-}
 .travel dd {
   font-weight: 700;
   white-space: nowrap;
@@ -399,9 +389,6 @@
   }
   .coordinates {
     margin-inline: auto;
-  }
-  .travel dt {
-    gap: 8px;
   }
   .travel div {
     gap: 4px;

@@ -1,6 +1,6 @@
 import GardenFilm from "./GardenFilm";
 import Picture from "./Picture";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Hero, Gallery } from "./Media";
 import Location from "./Location";
 
@@ -15,9 +15,8 @@ function Explore() {
         <p className="eyebrow section-label">Explore Rabai</p>
         <h2 id="explore-title">Beyond the ridge</h2>
         <p>
-          A walk in the hills might take you past a stream or a village church.
-          A little further afield, Rabai’s museum and sacred forests tell two
-          very different stories of the coast.
+          For a morning out, start at Rabai Historic Museum or ask a local guide
+          about the footpaths that follow the streams near Ribe.
         </p>
         <div className="local-guide">
           <details>
@@ -25,13 +24,12 @@ function Explore() {
               Rabai Historic Museum <Plus />
             </summary>
             <p>
-              The museum tells the story of Rabai’s mission station, where work
-              on a church began in 1846. It traces the mission’s part in the
-              history of education and the emancipation of enslaved people in
-              East Africa.
+              Work on the mission church at Rabai began in 1846. Today the
+              museum tells the story of early schools in the area and the
+              mission’s role in freeing enslaved people in East Africa.
             </p>
             <a className="text-link" href="https://museums.or.ke/rabai-museum/">
-              Museum information <ArrowUpRight size={16} />
+              Visit the museum website
             </a>
           </details>
           <details>
@@ -39,8 +37,9 @@ function Explore() {
               The historic churches <Plus />
             </summary>
             <p>
-              St Paul’s Anglican Church stands in Rabai. Nearby Ribe is where
-              the Methodist Church in Kenya began in 1862.
+              You’ll find St Paul’s Anglican Church in Rabai. In nearby Ribe,
+              you can trace the beginnings of Kenya’s Methodist Church back to
+              1862.
             </p>
           </details>
           <details>
@@ -48,15 +47,15 @@ function Explore() {
               Kaya Ribe &amp; Kaya Rabai <Plus />
             </summary>
             <p>
-              These sacred Mijikenda forests protect the sites of earlier
-              settlements. Councils of elders care for the Kayas. Ask the local
-              custodians whether visits are welcome before making plans.
+              Kaya Ribe and Kaya Rabai are sacred forests where Mijikenda
+              communities once lived. Elders care for these sites. Please ask
+              their custodians whether visits are welcome before you go.
             </p>
             <a
               className="text-link"
               href="https://whc.unesco.org/en/list/1231/"
             >
-              UNESCO’s guide to the Kayas <ArrowUpRight size={16} />
+              Read about the Kayas at UNESCO
             </a>
           </details>
           <details>
@@ -64,9 +63,9 @@ function Explore() {
               Forest trails &amp; streams <Plus />
             </summary>
             <p>
-              For a morning on foot, ask locally about the trails near Ribe and
-              which paths are open. A local guide can help you choose a walk
-              that follows the streams or climbs back towards the ridge.
+              Some paths run beside the streams. Others climb back towards the
+              ridge. A local guide can tell you which trails are open and how
+              long each walk takes.
             </p>
           </details>
         </div>
@@ -82,7 +81,7 @@ function Explore() {
           loading="lazy"
           decoding="async"
         />
-        <figcaption>Looking out from Boyani Ridge</figcaption>
+        <figcaption>The garden overlooking the hills</figcaption>
       </figure>
     </section>
   );
@@ -90,13 +89,18 @@ function Explore() {
 
 function StayTeaser() {
   return (
-    <section className="stay-teaser" id="stay-details" aria-labelledby="stay-teaser-title">
+    <section
+      className="stay-teaser"
+      id="stay-details"
+      aria-labelledby="stay-teaser-title"
+    >
       <div className="wrap stay-lead reveal">
         <div className="stay-intro">
           <p className="eyebrow section-label">Staying here</p>
           <h2 id="stay-teaser-title">A day at Boyani</h2>
           <p>
-            Spend the afternoon by the pool, then cook dinner together in the kitchen. If you’d prefer someone else to cook, ask us about arranging a chef.
+            After a swim, there’s shade under the pavilion beside the pool. You
+            can cook together in the kitchen or ask us to arrange a chef.
           </p>
           <a className="text-link" href="stay.html">
             See the amenities
@@ -118,7 +122,10 @@ function StayTeaser() {
       <div className="wrap event-teaser reveal">
         <div>
           <h3>Events &amp; gatherings</h3>
-          <p>Planning a wedding, a birthday or a few days away with your team? Call us to talk through your plans.</p>
+          <p>
+            If you’re getting everyone together for a birthday, a wedding or a
+            team retreat, call us before you settle on a date.
+          </p>
         </div>
         <a className="text-link" href="events.html">
           Explore events
@@ -147,12 +154,13 @@ export default function Home() {
             the treetops
           </h2>
           <p>
-            Follow the garden path up to Boyani Ridge, a private holiday home in
-            the hills of Rabai, Kilifi. There’s room for eight in four ensuite bedrooms, and children of all ages are welcome.
+            A path between the hedges leads up to Boyani Ridge, our four-bedroom
+            holiday home in Rabai. There’s room for eight, and children of all
+            ages are welcome.
           </p>
           <p>
-            The veranda is where you come together. From here, the view
-            stretches over the garden and the treetops to the lights of Mombasa.
+            Pull up a chair on the veranda. You can look out over the garden and
+            across the treetops all the way to Mombasa.
           </p>
           <div className="stay-story-links">
             <a href="stay.html">Staying here</a>
@@ -160,7 +168,9 @@ export default function Home() {
           </div>
         </div>
         <div className="stay-glance" aria-labelledby="glance-title">
-          <h3 id="glance-title" className="eyebrow">At a glance</h3>
+          <h3 id="glance-title" className="eyebrow">
+            At a glance
+          </h3>
           <dl className="property-facts">
             <div>
               <dt>Bedrooms</dt>
@@ -192,7 +202,7 @@ export default function Home() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>The veranda at Boyani Ridge</figcaption>
+            <figcaption>On the veranda</figcaption>
           </figure>
           <figure className="photo-offset reveal">
             <Picture
@@ -205,7 +215,7 @@ export default function Home() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>The path up to the house</figcaption>
+            <figcaption>The garden path</figcaption>
           </figure>
         </div>
       </section>
@@ -232,12 +242,11 @@ export default function Home() {
           <p className="eyebrow section-label">Gardens &amp; views</p>
           <h2 id="estate-title">As the sun sets</h2>
           <p>
-            Clipped hedges follow the slope of the garden. A fence surrounds the
-            acre and a half of private grounds, but the view carries on over the
-            trees. As daylight fades, the lights of Mombasa begin to show.
+            The hedges follow the slope of the hill below the house. At dusk,
+            you can watch the lights of Mombasa come on beyond the trees.
           </p>
           <a className="text-link" href="#gallery">
-            See the photographs <ArrowUpRight size={18} />
+            View the gallery
           </a>
         </div>
       </section>
@@ -250,7 +259,7 @@ export default function Home() {
         <div className="wrap">
           <div className="editorial-head reveal">
             <p className="welcome">Photo gallery</p>
-            <h2 id="gallery-title">Around Boyani</h2>
+            <h2 id="gallery-title">Inside and out</h2>
           </div>
           <Gallery />
         </div>
