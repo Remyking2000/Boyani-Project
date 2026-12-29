@@ -3,6 +3,7 @@ import Header from "./Header";
 import Home from "./Home";
 import Contact from "./Contact";
 import Stay from "./Stay";
+import Events from "./Events";
 import Privacy from "./Privacy";
 import Footer from "./Footer";
 
@@ -14,7 +15,9 @@ export default function App({ page }: { page: string }) {
         ? Privacy
         : page === "stay.html"
           ? Stay
-          : Home;
+          : page === "events.html"
+            ? Events
+            : Home;
   useEffect(() => {
     if (
       !("IntersectionObserver" in window) ||

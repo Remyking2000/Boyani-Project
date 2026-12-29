@@ -39,6 +39,7 @@ export default function Footer({ home }: { home: boolean }) {
             <h2>Explore</h2>
             <a href="index.html#the-home">The Home</a>
             <a href="stay.html">Amenities &amp; Stay</a>
+            <a href="events.html">Events &amp; Gatherings</a>
             <a href="index.html#explore">Explore Rabai</a>
             <a href="index.html#gallery">Photo Gallery</a>
             <a href="index.html#location">Location</a>
