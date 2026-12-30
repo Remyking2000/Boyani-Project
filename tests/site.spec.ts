@@ -190,6 +190,33 @@ test("travel preferences switch inline and keep only active choices", async ({ p
   await expect(form.locator('[name="Months"]')).toHaveCount(0);
 });
 
+test("section fades retrace both edges and keep focused content visible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const item = page.locator(".gallery-item").first();
+  const opacity = () => item.evaluate(el => Number(getComputedStyle(el).opacity));
+  const position = (edge: "top" | "bottom", fraction: number) =>
+    item.evaluate((el, { edge, fraction }) => {
+      const rect = el.getBoundingClientRect();
+      const inset = (innerHeight + rect.height) * fraction;
+      const top = edge === "bottom" ? innerHeight - inset : inset - rect.height;
+      scrollTo({ top: scrollY + rect.top - top, behavior: "instant" });
+    }, { edge, fraction });
+  for (const edge of ["bottom", "top"] as const) {
+    for (const fraction of [0.05, 0.15, 0.05, 0, 0.05]) {
+      await position(edge, fraction);
+      await expect.poll(opacity).toBeCloseTo(Math.min(1, fraction * 10), 1);
+    }
+  }
+  await item.locator("a").evaluate(el => el.focus({ preventScroll: true }));
+  await expect.poll(opacity).toBe(1);
+  await item.locator("a").evaluate(el => el.blur());
+  await expect.poll(opacity).toBeCloseTo(0.5, 1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(opacity).toBe(1);
+});
+
 test("section links glide, yield to the visitor and restore focus", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");

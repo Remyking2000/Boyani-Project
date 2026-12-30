@@ -21,21 +21,6 @@ export default function App({ page }: { page: string }) {
             : Home;
   useEffect(installPageScroll, []);
   useEffect(() => {
-    if (
-      !("IntersectionObserver" in window) ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("visible-photo");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "96px 0px" },
-    );
     const groups = [
       ".property-facts > div, .estate-copy, .explore-copy",
       ".location-intro, .location-details, .contact-copy",
@@ -44,15 +29,57 @@ export default function App({ page }: { page: string }) {
     document
       .querySelectorAll(groups.join(","))
       .forEach((el) => el.classList.add("reveal"));
-    // Never hide content that was already painted before hydration.
-    const pending = Array.from(document.querySelectorAll(".reveal")).filter(
-      (el) => el.getBoundingClientRect().top >= window.innerHeight,
-    );
-    for (const el of pending) {
-      el.classList.add("awaiting-reveal");
-      observer.observe(el);
+    if (CSS.supports("animation-timeline: view(block 0px)") || !("IntersectionObserver" in window)) return;
+
+    // Match the CSS view timeline on browsers without scroll-driven animations.
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const nearby = new Set<HTMLElement>();
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const height = innerHeight;
+      const samples = Array.from(nearby, (el) => {
+        const rect = el.getBoundingClientRect();
+        const edge = Math.min(height - rect.top, rect.bottom);
+        const progress = Math.max(0, Math.min(1, edge / ((height + rect.height) * 0.1)));
+        return { el, progress };
+      });
+      for (const { el, progress } of samples) {
+        el.style.setProperty("--visibility", String(progress));
+      }
     }
-    return () => observer.disconnect();
+    function schedule() {
+      if (!frame && nearby.size) frame = requestAnimationFrame(update);
+    }
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) nearby.add(el);
+        else nearby.delete(el);
+      }
+      schedule();
+    }, { rootMargin: "160px 0px" });
+    function stop() {
+      observer.disconnect();
+      nearby.clear();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    }
+    function configure() {
+      stop();
+      if (reduced.matches) return;
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+    }
+    configure();
+    reduced.addEventListener("change", configure);
+    return () => {
+      stop();
+      reduced.removeEventListener("change", configure);
+    };
   }, []);
   return (
     <>

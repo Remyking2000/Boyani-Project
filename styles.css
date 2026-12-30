@@ -957,33 +957,28 @@ body:has(dialog[open]) {
   .hero-bottom {
     animation: appear 0.8s 0.42s ease backwards;
   }
-  .reveal.awaiting-reveal {
-    opacity: 0;
-    transform: translateX(calc(var(--from, -32px) * 0.36));
+  /* Fade at either edge and leave the reading area fully opaque. */
+  @keyframes edge-reveal {
+    0%, 100% {
+      opacity: 0;
+      transform: translateX(calc(var(--from, -32px) * 0.36));
+    }
+    10%, 90% {
+      opacity: 1;
+      transform: none;
+    }
   }
-  .reveal.visible-photo {
-    transition:
-      opacity 0.55s ease-out,
-      transform 0.72s var(--drift);
+  @supports (animation-timeline: view(block 0px)) {
+    .reveal:not(:focus-within) {
+      animation: edge-reveal linear both;
+      animation-timeline: view(block 0px);
+    }
   }
-  .reveal.visible-photo,
-  .reveal.awaiting-reveal:focus-within {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal.awaiting-reveal:focus-within {
-    transition: none;
-  }
-  .gallery-item:nth-child(3n + 2),
-  .photo-offset {
-    --wait: 0.05s;
-  }
-  .gallery-item:nth-child(3n) {
-    --wait: 0.1s;
-  }
-  .reveal.gallery-item.visible-photo,
-  .reveal.photo-offset.visible-photo {
-    transition-delay: var(--wait, 0s);
+  @supports not (animation-timeline: view(block 0px)) {
+    .reveal:not(:focus-within) {
+      opacity: var(--visibility, 1);
+      transform: translateX(calc(var(--from, -32px) * 0.36 * (1 - var(--visibility, 1))));
+    }
   }
   .local-guide details[open] p,
   .local-guide details[open] a {
