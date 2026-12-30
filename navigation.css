@@ -121,10 +121,10 @@
   left: 0;
   bottom: 4px;
   height: 2px;
-  width: var(--line-width, 0px);
-  transform: translateX(var(--line-x, 0px));
+  width: 1px;
+  transform-origin: left;
+  transform: translateX(var(--line-x, 0px)) scaleX(var(--line-width, 0));
   background: #cf7059;
-  border-radius: 5px;
   pointer-events: none;
 }
 .nav-rail[data-highlight="false"]::after {
@@ -344,8 +344,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .nav-rail::after {
     transition:
-      transform 0.42s var(--drift),
-      width 0.42s var(--drift),
+      transform 0.36s var(--drift),
       opacity 0.22s;
   }
   .nav-contact {
@@ -353,16 +352,14 @@
   }
   .menu-icon::before,
   .menu-icon::after {
-    transition:
-      transform 0.42s var(--drift),
-      rotate 0.95s var(--drift);
+    transition: transform 0.32s var(--drift);
   }
 
   @media (max-width: 767px) {
     .site-header nav {
       transition:
-        grid-template-rows 0.44s var(--drift),
-        visibility 0s 0.44s;
+        grid-template-rows 0.36s var(--drift),
+        visibility 0s 0.36s;
     }
     .site-header[data-open="true"] nav {
       transition-delay: 0s;
@@ -377,7 +374,7 @@
     }
     .site-header .menu-panel a {
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       transition:
         opacity 0.18s ease,
         transform 0.28s var(--drift);
@@ -385,17 +382,13 @@
     .site-header[data-open="true"] .menu-panel a {
       opacity: 1;
       transform: none;
-      transition-duration: 0.3s, 0.4s;
+      transition-duration: 0.26s, 0.32s;
     }
-    .site-header[data-open="true"] a:nth-child(2) {
-      transition-delay: 0.03s;
-    }
-    .site-header[data-open="true"] a:nth-child(3) {
-      transition-delay: 0.06s;
-    }
-    .site-header[data-open="true"] a:nth-child(4) {
-      transition-delay: 0.09s;
-    }
+    .site-header[data-open="true"] .nav-rail a:nth-child(2) { transition-delay: 0.02s; }
+    .site-header[data-open="true"] .nav-rail a:nth-child(3) { transition-delay: 0.04s; }
+    .site-header[data-open="true"] .nav-rail a:nth-child(4) { transition-delay: 0.06s; }
+    .site-header[data-open="true"] .nav-rail a:nth-child(5) { transition-delay: 0.08s; }
+    .site-header[data-open="true"] .nav-rail a:nth-child(6) { transition-delay: 0.1s; }
     .site-header[data-open="true"] .menu-panel .nav-contact {
       transition-delay: 0.12s;
     }

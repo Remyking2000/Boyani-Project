@@ -1,38 +1,40 @@
 import Picture from "./Picture";
 import { useRef, useState } from "react";
 import Location from "./Location";
+import { TravelDates, Travellers } from "./TravelFields";
 
 function EnquiryForm() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [draft, setDraft] = useState<string[]>([]);
+  const [draft, setDraft] = useState<[string, string][]>([]);
   return (
     <form
       className="enquiry reveal"
+      method="dialog"
       aria-labelledby="enquiry-title"
       onSubmit={(event) => {
         event.preventDefault();
-        const fields = event.currentTarget.querySelectorAll<
-          HTMLInputElement | HTMLTextAreaElement
-        >("input, textarea");
+        const fields = new FormData(event.currentTarget);
         const message = event.currentTarget.querySelector("textarea");
         if (message && !message.value.trim()) {
           message.setCustomValidity("What would you like to ask us?");
           message.reportValidity();
           return;
         }
-        setDraft(Array.from(fields, (field) => field.value.trim()));
+        setDraft(Array.from(fields, ([name, value]) => [name, String(value).trim()]));
         dialog.current?.showModal();
       }}
     >
       <h2 id="enquiry-title">Your stay</h2>
       <p>
-        Preview only. Jot down your questions here before you call.
+        Preview only. Use this form to plan your call. Your details stay in
+        your browser.
       </p>
       <div className="enquiry-fields">
         <label>
           Full name
           <input
             autoComplete="name"
+            name="Name"
             placeholder="Your name"
             required
             maxLength={100}
@@ -43,31 +45,31 @@ function EnquiryForm() {
           Email address
           <input
             type="email"
+            name="Email"
             autoComplete="email"
             placeholder="you@example.com"
             required
             maxLength={254}
           />
         </label>
-        <label>
-          Preferred dates <span>(optional)</span>
-          <input placeholder="e.g. 12–16 June" maxLength={100} />
-        </label>
-        <label>
-          Guests <span>(optional)</span>
+        <label className="enquiry-wide">
+          Phone number <span>(optional)</span>
           <input
-            type="number"
-            inputMode="numeric"
-            min="1"
-            max="8"
-            placeholder="Up to 8 guests"
+            type="tel"
+            name="Phone number"
+            autoComplete="tel"
+            placeholder="Your phone number"
+            maxLength={40}
           />
         </label>
-        <label>
+        <TravelDates />
+        <Travellers />
+        <label className="enquiry-wide">
           Message
           <textarea
-            placeholder="What would you like to know about the house?"
-            rows={3}
+            name="Message"
+            placeholder="What would you like to ask about your stay?"
+            rows={4}
             onInput={(event) => event.currentTarget.setCustomValidity("")}
             required
             maxLength={1500}
@@ -83,21 +85,15 @@ function EnquiryForm() {
       <dialog ref={dialog} className="draft" aria-labelledby="draft-title">
         <h2 id="draft-title">Your enquiry</h2>
         <p>
-          Nothing has been sent. Call us on{" "}
+          Nothing has been sent. To check dates and rates, call us on{" "}
           <a href="tel:+254722832123">0722 832123</a>.
         </p>
         <dl>
           {draft.map(
-            (value, index) =>
+            ([name, value]) =>
               value && (
-                <div key={index}>
-                  <dt>
-                    {
-                      ["Name", "Email", "Preferred dates", "Guests", "Message"][
-                        index
-                      ]
-                    }
-                  </dt>
+                <div key={name}>
+                  <dt>{name}</dt>
                   <dd>{value}</dd>
                 </div>
               ),
@@ -123,9 +119,9 @@ export default function Contact() {
           <p className="eyebrow section-label">Contact Us</p>
           <h1 id="contact-title">Plan your stay</h1>
           <p>
-            Have dates in mind? Call us to check availability and rates. We’re
-            happy to answer questions about the house or help you find your way
-            here.
+            Call us with your dates and the number of people coming. We’ll
+            check availability, talk you through the rates and answer any
+            questions about the house.
           </p>
           <a className="button button-coral" href="tel:+254722832123">
             Call 0722 832123

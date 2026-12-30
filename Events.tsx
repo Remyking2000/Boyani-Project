@@ -8,13 +8,13 @@ export default function Events() {
           <p className="eyebrow section-label">Events &amp; gatherings</p>
           <h1 id="event-title">Gather in Rabai</h1>
           <p>
-            At Boyani Ridge, the garden slopes away from the house. From the
-            veranda, you can watch the last of the daylight settle over the
-            hills.
+            We host weddings, birthdays and conferences by prior arrangement
+            at our home in the Rabai hills. The garden slopes away from the
+            house, with a covered terrace beside it.
           </p>
           <p>
-            We host weddings, birthdays and conferences by prior arrangement.
-            Call us before you set a date.
+            Give us a call while you’re choosing a date. We can help you
+            work out whether the space will suit your plans.
           </p>
           <a className="text-link" href="tel:+254722832123">
             Call about your event
@@ -22,15 +22,15 @@ export default function Events() {
         </div>
         <figure className="visit-photo">
           <Picture
-            file="hillside-view"
-            avifSet="assets/hillside-view-small.avif 780w, assets/hillside-view.avif 1400w"
+            file="covered-terrace"
+            avifSet="assets/covered-terrace-small.avif 640w, assets/covered-terrace.avif 1280w"
             sizes="(max-width: 767px) 86vw, 47vw"
-            alt="Tree-covered hills and a soft pink horizon at sunset, seen from Boyani Ridge"
-            width="1400"
-            height="1050"
+            alt="Timber stools and a long counter under the woven roof of the covered terrace"
+            width="1280"
+            height="960"
             fetchPriority="high"
           />
-          <figcaption>Evening in the Rabai hills</figcaption>
+          <figcaption>The covered terrace at Boyani Ridge</figcaption>
         </figure>
       </section>
       <section className="visit-details" aria-labelledby="occasions-title">
@@ -41,45 +41,45 @@ export default function Events() {
               <div>
                 <dt>Weddings</dt>
                 <dd>
-                  Would you like to hold the ceremony here, the reception or
-                  both? Let us know how many people you’re inviting.
+                  Are you thinking of a ceremony, a reception or both? Let us
+                  know how many guests you’d like to invite.
                 </dd>
               </div>
               <div>
                 <dt>Birthdays</dt>
                 <dd>
-                  Tell us who’s celebrating, when guests will arrive and what
-                  you have in mind for the day.
+                  Tell us a little about the person you’re celebrating and
+                  how you’d like to spend the day together.
                 </dd>
               </div>
               <div>
                 <dt>Family getaways</dt>
                 <dd>
-                  If some of you are staying the night, the four ensuite
-                  bedrooms sleep up to eight guests in total.
+                  If you’d like to stay on after the gathering, our four
+                  ensuite bedrooms sleep up to eight guests.
                 </dd>
               </div>
               <div>
                 <dt>Meetings and conferences</dt>
                 <dd>
-                  Talk us through your schedule, seating and equipment needs so
-                  we can check what’s possible.
+                  Share your schedule and tell us what seating and equipment
+                  you’ll need. We’ll go through the details with you.
                 </dd>
               </div>
             </dl>
           </div>
           <figure className="visit-photo reveal">
             <Picture
-              file="covered-terrace"
-              avifSet="assets/covered-terrace-small.avif 640w, assets/covered-terrace.avif 1280w"
+              file="hillside-view"
+              avifSet="assets/hillside-view-small.avif 780w, assets/hillside-view.avif 1400w"
               sizes="(max-width: 767px) 86vw, 40vw"
-              width="1280"
-              height="960"
-              alt="The covered terrace with timber posts and a woven roof"
+              width="1400"
+              height="1050"
+              alt="Tree-covered hills and a soft pink horizon at sunset, seen from Boyani Ridge"
               loading="lazy"
               decoding="async"
             />
-            <figcaption>The covered terrace</figcaption>
+            <figcaption>Evening in the Rabai hills</figcaption>
           </figure>
         </div>
       </section>
@@ -87,11 +87,10 @@ export default function Events() {
         className="wrap visit-invite reveal"
         aria-labelledby="event-contact-title"
       >
-        <h2 id="event-contact-title">Talk to us</h2>
+        <h2 id="event-contact-title">Have a date in mind?</h2>
         <p>
-          Call with your preferred date and a rough guest count. We’ll check
-          whether the house works for your group and talk through dates and
-          costs.
+          A rough guest count is enough for the first call. We’ll check
+          availability and talk through the costs with you.
         </p>
         <a className="button" href="tel:+254722832123">
           Call 0722 832123

@@ -458,17 +458,17 @@ function useHeroMotion() {
         "--fade",
         String(1 - fade * fade * (3 - 2 * fade)),
       );
-      photos.style.transform = "translate3d(0," + progress * 5 + "%,0)";
+      photos.style.transform = "translate3d(0," + progress * 3 + "%,0)";
     }
     function requestUpdate() {
-      if (!frame && window.scrollY < height + window.innerHeight)
+      if (!frame && window.scrollY <= height)
         frame = requestAnimationFrame(update);
     }
     function sync() {
-      window.removeEventListener("scroll", requestUpdate);
       cancelAnimationFrame(frame);
       frame = 0;
       if (preference.matches) {
+        window.removeEventListener("scroll", requestUpdate);
         content.style.removeProperty("--fade");
         photos.style.removeProperty("transform");
         return;
@@ -479,11 +479,12 @@ function useHeroMotion() {
     }
     sync();
     preference.addEventListener("change", sync);
-    window.addEventListener("resize", sync);
+    const resize = new ResizeObserver(sync);
+    resize.observe(element);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", sync);
+      resize.disconnect();
       preference.removeEventListener("change", sync);
     };
   }, []);
@@ -536,6 +537,7 @@ export function Hero() {
     <section
       ref={hero}
       className="hero"
+      data-in-view={canRotate}
       {...swipe}
       onFocus={(event) => {
         if (event.target.matches(":focus-visible")) setPaused(true);
@@ -549,10 +551,10 @@ export function Hero() {
           Kilifi County · Kenya
         </p>
         <h1>
-          <span>A quiet stay</span> <span>in Rabai</span>
+          <span>A private home</span> <span>in Rabai</span>
         </h1>
         <a className="button button-coral" href="contact.html">
-          Plan your stay
+          Enquire about your stay
         </a>
       </div>
       <div className="hero-bottom flex items-center justify-between">

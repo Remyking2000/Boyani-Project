@@ -13,47 +13,47 @@ export default function Privacy() {
         <section>
           <h2>When you visit the site</h2>
           <p>
-            We don’t set cookies or use analytics or advertising trackers. Our
-            web server may process your IP address and other network details to
-            load the pages you ask for and keep the site secure.
+            We don’t use cookies, analytics or advertising trackers. Our web
+            server may use your IP address and other network details to load
+            the pages you visit and keep the site secure.
           </p>
         </section>
         <section>
           <h2>When you preview an enquiry</h2>
           <p>
-            The form on our <a href="contact.html">contact page</a> lets you
-            read over a draft before you call. Your entries stay in your
-            browser. The website doesn’t save them or send them to us.
+            You can use the form on our <a href="contact.html">contact page</a>{" "}
+            to prepare for a call. Your draft stays in your browser, including
+            any phone number, dates and guest details you enter. The website
+            doesn’t save the draft or send it to us.
           </p>
         </section>
         <section>
           <h2>When you call</h2>
           <p>
-            We may see your phone number and receive your name and any details
-            you share about your plans. We use that information to answer your
-            questions and help with booking arrangements you ask us to make.
+            We may see your phone number when you call. We use your number,
+            name and any details you share to answer your questions and help
+            with your booking.
           </p>
           <p>
-            You choose what to share. We may need a few details to help you,
-            such as dates to check availability or a number to call you back.
+            You choose what to share. For example, we’ll need your dates to
+            check availability and a phone number if you’d like a call back.
           </p>
         </section>
         <section>
           <h2>Maps and links</h2>
           <p>
-            The map on our site loads without asking for your location. If you
-            copy the coordinates, your device puts them on its clipboard. When
-            you open directions, we send the house coordinates to Google Maps.
-            Google and the other sites we link to have their own privacy
-            policies.
+            The map on this site doesn’t ask for your location. Copying the
+            house coordinates puts them on your device’s clipboard. Opening
+            directions shares the house coordinates with Google Maps. Google
+            and the other sites we link to have their own privacy policies.
           </p>
         </section>
         <section>
           <h2>How we handle records</h2>
           <p>
-            Phone companies connect your call. You can ask us who has access to
-            records of your enquiry, how long we keep them, how we protect them
-            and whether we transfer any information outside Kenya.
+            Your phone provider connects your call. You can ask us who can see
+            our records of your enquiry, how we protect them, how long we keep
+            them and whether we transfer any information outside Kenya.
           </p>
         </section>
         <section>

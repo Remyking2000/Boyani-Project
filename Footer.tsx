@@ -2,6 +2,7 @@ import { ArrowUp } from "lucide-react";
 import { directions } from "./Location";
 
 export default function Footer({ home }: { home: boolean }) {
+  const homePath = home ? "" : "index.html";
   return (
     <footer className="site-footer">
       <img
@@ -23,7 +24,7 @@ export default function Footer({ home }: { home: boolean }) {
         )}
         <div className="footer-main">
           <div className="footer-identity">
-            <a className="brand footer-brand" href="index.html">
+            <a className="brand footer-brand" href={home ? "#top" : "index.html"}>
               <img src="assets/boyani-mark.svg" width="68" height="68" alt="" />
               <span>
                 Boyani Ridge<small>HOLIDAY HOME</small>
@@ -33,12 +34,12 @@ export default function Footer({ home }: { home: boolean }) {
           </div>
           <nav className="footer-nav" aria-label="Footer navigation">
             <h2>Explore</h2>
-            <a href="index.html#the-home">The Home</a>
+            <a href={homePath + "#the-home"}>The Home</a>
             <a href="stay.html">Stay</a>
             <a href="events.html">Events</a>
-            <a href="index.html#explore">Explore Rabai</a>
-            <a href="index.html#gallery">Photo Gallery</a>
-            <a href="index.html#location">Location</a>
+            <a href={homePath + "#explore"}>Explore Rabai</a>
+            <a href={homePath + "#gallery"}>Photo gallery</a>
+            <a href={homePath + "#location"}>Location</a>
           </nav>
           <div className="footer-contact">
             <h2>Get in touch</h2>

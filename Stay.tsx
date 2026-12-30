@@ -8,12 +8,13 @@ export default function Stay() {
           <p className="eyebrow section-label">Rabai, Kilifi</p>
           <h1 id="stay-title">Stay at Boyani Ridge</h1>
           <p>
-            Start the day with a swim or take your coffee out to the veranda.
-            From there you can see across the hills towards Mombasa.
+            Take your coffee out to the veranda in the morning. From here,
+            you can look across the hills towards Mombasa before heading
+            down for a swim.
           </p>
           <p>
-            Each of the four bedrooms has its own bathroom. We welcome children
-            of all ages. The house sleeps up to eight people in total.
+            The house sleeps up to eight, and each of the four bedrooms has
+            its own bathroom. We welcome children of all ages.
           </p>
           <a className="text-link" href="contact.html">
             Enquire about your stay
@@ -39,19 +40,20 @@ export default function Stay() {
             <dl className="visit-list stay-amenities">
               <div>
                 <dt>Kitchen</dt>
-                <dd>There’s a stove and an oven if you’d like to cook.</dd>
+                <dd>The kitchen has a stove, an oven and a breakfast counter.</dd>
               </div>
               <div>
                 <dt>Chef and housekeeping</dt>
                 <dd>
-                  We can arrange both. Please ask about the cost when you call.
+                  If you’d like a chef or help with housekeeping, ask us about
+                  arrangements and costs when you call.
                 </dd>
               </div>
               <div>
                 <dt>Pool and garden</dt>
                 <dd>
-                  The swimming pool is beside the pavilion. The fenced grounds
-                  cover an acre and a half.
+                  The garden and swimming pool sit within an acre and a half
+                  of private, fenced grounds.
                 </dd>
               </div>
               <div>
@@ -102,8 +104,9 @@ export default function Stay() {
       >
         <h2 id="rules-title">Before you arrive</h2>
         <p>
-          Only guests you’ve booked and paid for can stay overnight. Please
-          leave pets at home. If you smoke, use the designated areas outside.
+          Everyone staying overnight needs to be included in your booking
+          and paid for. Please leave pets at home and use the designated
+          outdoor areas if you smoke.
         </p>
         <p>
           Planning a celebration? Please{" "}

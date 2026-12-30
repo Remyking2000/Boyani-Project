@@ -217,6 +217,7 @@ export default function Location() {
   return (
     <section
       id="location"
+      tabIndex={-1}
       className="wrap location"
       aria-labelledby="location-title"
     >
@@ -224,8 +225,8 @@ export default function Location() {
         <p className="eyebrow section-label">Getting here</p>
         <h2 id="location-title">Find us in Rabai</h2>
         <p>
-          We’re in the hills of Rabai, inland from Mombasa. Allow a little extra
-          time if you’re travelling in traffic.
+          Boyani Ridge is in the Rabai hills, inland from Mombasa. Use the
+          map pin for directions to the house. Journey times vary with traffic.
         </p>
       </div>
       <RidgeMap />

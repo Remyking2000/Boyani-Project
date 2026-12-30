@@ -8,7 +8,6 @@
   --green: #15392e;
   --paper: #f9f6ed;
   --coral: #ff9b81;
-  scroll-behavior: smooth;
   scroll-padding-top: 110px;
 }
 body {
@@ -17,15 +16,20 @@ body {
   font-weight: 400;
   line-height: 1.7;
 }
-main:focus {
+main:focus,
+main section[tabindex="-1"]:focus {
   outline: none;
   box-shadow: none;
+}
+/* Section padding already leaves room for most of the floating header. */
+main section[tabindex="-1"] {
+  scroll-margin-top: -72px;
 }
 button,
 a {
   cursor: pointer;
   transition:
-    background 0.25s,
+    background-color 0.25s,
     color 0.25s;
 }
 :focus-visible {
@@ -114,8 +118,10 @@ footer a:not(.brand, .button):hover {
 .hero picture {
   z-index: 0;
   opacity: 1;
+  transition: opacity 1.55s ease-in-out;
+}
+.hero picture + picture {
   mix-blend-mode: plus-lighter;
-  transition: opacity 1.6s ease-in-out;
 }
 .hero picture[aria-hidden="true"] {
   opacity: 0;
@@ -248,7 +254,7 @@ dialog img {
   border-radius: 100%;
   display: grid;
   place-items: center;
-  transition: background 0.3s;
+  transition: background-color 0.3s;
 }
 .circle:hover,
 button:hover > .circle {
@@ -314,6 +320,18 @@ button:hover > .circle {
   grid-template-columns: 1.2fr 1fr;
   gap: 8%;
   align-items: center;
+}
+.explore-image small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #455c52;
+}
+.explore-image small a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .estate-copy,
 .explore-copy,
@@ -429,23 +447,19 @@ figcaption {
   overflow: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  figure:not(.ridge-map) picture img,
-  .hero-photos,
+  figure:not(.ridge-map, .contact-photo) picture img,
   .estate-image img {
-    transition: scale 0.85s var(--drift);
+    transition: scale 0.78s var(--drift);
   }
   .gallery-item a:focus-visible img {
-    scale: 1.055;
+    scale: 1.04;
   }
   @media (hover: hover) and (pointer: fine) {
     figure:not(.ridge-map, .contact-photo) picture:hover img {
-      scale: 1.055;
+      scale: 1.04;
     }
-    .hero:hover .hero-photos,
-    .estate:hover .estate-image img,
-    .contact-hero:hover .contact-photo img {
-      scale: 1.02;
-      transition-duration: 1.25s;
+    .estate:hover .estate-image img {
+      scale: 1.015;
     }
   }
 }
@@ -823,7 +837,7 @@ body:has(dialog[open]) {
     transition-duration: 180ms;
   }
   .viewer-slide {
-    transition: transform 320ms var(--drift), opacity 200ms ease;
+    transition: transform 390ms var(--drift), opacity 240ms ease;
   }
   .viewer-detail {
     transition: opacity 160ms ease;
@@ -859,7 +873,7 @@ body:has(dialog[open]) {
         transform: translateY(0);
       }
       to {
-        transform: translateY(5%);
+        transform: translateY(3%);
       }
     }
     @keyframes ridge-fade {
@@ -883,13 +897,13 @@ body:has(dialog[open]) {
   }
   @keyframes settle {
     from {
-      transform: scale(1.045);
+      transform: scale(1.025);
     }
   }
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(10px);
     }
   }
   @keyframes appear {
@@ -907,17 +921,17 @@ body:has(dialog[open]) {
       transform: scale(1);
     }
     to {
-      transform: scale(1.032);
+      transform: scale(1.026);
     }
   }
   .hero picture[data-zoom="true"] img {
     animation: hero-zoom 12s cubic-bezier(0.3, 0.24, 0.7, 1) both;
   }
-  .hero picture[data-zoom="true"] {
-    will-change: opacity;
+  .hero[data-in-view="false"] picture img {
+    animation-play-state: paused;
   }
   .contact-photo img {
-    animation: settle 3.8s var(--drift) both;
+    animation: settle 3.2s var(--drift) backwards;
   }
   .hero .eyebrow::before,
   .hero .eyebrow::after {
@@ -945,12 +959,12 @@ body:has(dialog[open]) {
   }
   .reveal.awaiting-reveal {
     opacity: 0;
-    transform: translateX(calc(var(--from, -32px) * 0.45));
+    transform: translateX(calc(var(--from, -32px) * 0.36));
   }
   .reveal.visible-photo {
     transition:
-      opacity 0.62s ease-out,
-      transform 0.8s var(--drift);
+      opacity 0.55s ease-out,
+      transform 0.72s var(--drift);
   }
   .reveal.visible-photo,
   .reveal.awaiting-reveal:focus-within {
@@ -973,7 +987,7 @@ body:has(dialog[open]) {
   }
   .local-guide details[open] p,
   .local-guide details[open] a {
-    animation: appear 0.5s ease;
+    animation: appear 0.32s ease;
   }
   .local-guide summary svg,
   a svg,

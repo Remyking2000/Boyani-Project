@@ -411,6 +411,6 @@ main {
     animation: rise 0.85s var(--drift) backwards;
   }
   .visit-lead img {
-    animation: settle 3.8s var(--drift) backwards;
+    animation: settle 3.2s var(--drift) backwards;
   }
 }

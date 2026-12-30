@@ -9,14 +9,15 @@ function Explore() {
     <section
       className="wrap explore"
       id="explore"
+      tabIndex={-1}
       aria-labelledby="explore-title"
     >
       <div className="explore-copy">
         <p className="eyebrow section-label">Explore Rabai</p>
         <h2 id="explore-title">Beyond the ridge</h2>
         <p>
-          For a morning out, start at Rabai Historic Museum or ask a local guide
-          about the footpaths that follow the streams near Ribe.
+          The hills around Boyani Ridge are home to forest paths, sacred
+          sites and some of Kenya’s oldest churches.
         </p>
         <div className="local-guide">
           <details>
@@ -24,9 +25,9 @@ function Explore() {
               Rabai Historic Museum <Plus />
             </summary>
             <p>
-              Work on the mission church at Rabai began in 1846. Today the
-              museum tells the story of early schools in the area and the
-              mission’s role in freeing enslaved people in East Africa.
+              The original mission church, built in 1846, now houses the Krapf Memorial
+              Museum. Inside, you can learn about Rabai’s first schools and the
+              people who found refuge here after escaping slavery.
             </p>
             <a className="text-link" href="https://museums.or.ke/rabai-museum/">
               Visit the museum website
@@ -37,9 +38,9 @@ function Explore() {
               The historic churches <Plus />
             </summary>
             <p>
-              You’ll find St Paul’s Anglican Church in Rabai. In nearby Ribe,
-              you can trace the beginnings of Kenya’s Methodist Church back to
-              1862.
+              Look for St Paul’s Anglican Church beside the museum in Rabai.
+              The church you see today opened in 1887. Nearby Ribe was home to
+              Kenya’s first Methodist mission, founded in 1862.
             </p>
           </details>
           <details>
@@ -47,9 +48,9 @@ function Explore() {
               Kaya Ribe &amp; Kaya Rabai <Plus />
             </summary>
             <p>
-              Kaya Ribe and Kaya Rabai are sacred forests where Mijikenda
-              communities once lived. Elders care for these sites. Please ask
-              their custodians whether visits are welcome before you go.
+              The forests around the old Mijikenda settlements are sacred.
+              Local elders care for Kaya Ribe and Kaya Rabai. Please ask
+              permission before visiting either forest.
             </p>
             <a
               className="text-link"
@@ -63,25 +64,33 @@ function Explore() {
               Forest trails &amp; streams <Plus />
             </summary>
             <p>
-              Some paths run beside the streams. Others climb back towards the
-              ridge. A local guide can tell you which trails are open and how
-              long each walk takes.
+              Some trails follow the streams below the ridge, while others
+              climb through the trees. Ask your guide how long the walk back
+              uphill will take before you set out.
             </p>
           </details>
         </div>
       </div>
       <figure className="explore-image reveal">
         <Picture
-          file="garden-overlook"
-          avifSet="assets/garden-overlook-small.avif 640w, assets/garden-overlook.avif 960w"
+          file="rabai-church"
+          avifSet="assets/rabai-church-small.avif 640w, assets/rabai-church.avif 1200w"
           sizes="(max-width: 767px) 86vw, 38vw"
-          alt="Clipped hedges descending towards the wooded hills beyond Boyani Ridge"
-          width="960"
-          height="1280"
+          alt="The white gabled front and bell tower of St Paul’s Anglican Church in Rabai"
+          width="1200"
+          height="1600"
           loading="lazy"
           decoding="async"
         />
-        <figcaption>The garden overlooking the hills</figcaption>
+        <figcaption>
+          St Paul’s Church, Rabai
+          <small>
+            Photo by{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:The_second_church_of_rabai_community_after_an_increament_in_number_of_new_converts.jpg">Mkjsh</a>
+            {" · "}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            {" · "}Resized
+          </small>
+        </figcaption>
       </figure>
     </section>
   );
@@ -99,8 +108,9 @@ function StayTeaser() {
           <p className="eyebrow section-label">Staying here</p>
           <h2 id="stay-teaser-title">A day at Boyani</h2>
           <p>
-            After a swim, there’s shade under the pavilion beside the pool. You
-            can cook together in the kitchen or ask us to arrange a chef.
+            After a swim, head for the shade of the poolside pavilion.
+            When it’s time for lunch, cook together in the kitchen or ask
+            us to arrange a chef.
           </p>
           <a className="text-link" href="stay.html">
             See the amenities
@@ -123,8 +133,8 @@ function StayTeaser() {
         <div>
           <h3>Events &amp; gatherings</h3>
           <p>
-            If you’re getting everyone together for a birthday, a wedding or a
-            team retreat, call us before you settle on a date.
+            Bringing the family together for a wedding or birthday? Tell us
+            how many people you’re expecting and what you’d like to do.
           </p>
         </div>
         <a className="text-link" href="events.html">
@@ -142,6 +152,7 @@ export default function Home() {
       <section
         className="wrap home-story"
         id="the-home"
+        tabIndex={-1}
         aria-labelledby="home-title"
       >
         <div className="editorial-head reveal">
@@ -154,13 +165,13 @@ export default function Home() {
             the treetops
           </h2>
           <p>
-            A path between the hedges leads up to Boyani Ridge, our four-bedroom
-            holiday home in Rabai. There’s room for eight, and children of all
-            ages are welcome.
+            Follow the path between the hedges and you’ll come to our home in
+            the Rabai hills. With four ensuite bedrooms, there’s room for
+            eight of you to stay together.
           </p>
           <p>
-            Pull up a chair on the veranda. You can look out over the garden and
-            across the treetops all the way to Mombasa.
+            The veranda looks out over the garden. Pull up a chair and you can
+            see across the treetops all the way to Mombasa.
           </p>
           <div className="stay-story-links">
             <a href="stay.html">Staying here</a>
@@ -223,6 +234,7 @@ export default function Home() {
       <section
         className="estate"
         id="the-estate"
+        tabIndex={-1}
         aria-labelledby="estate-title"
       >
         <div className="estate-image">
@@ -242,8 +254,9 @@ export default function Home() {
           <p className="eyebrow section-label">Gardens &amp; views</p>
           <h2 id="estate-title">As the sun sets</h2>
           <p>
-            The hedges follow the slope of the hill below the house. At dusk,
-            you can watch the lights of Mombasa come on beyond the trees.
+            From the veranda, you can follow the lines of the hedges down the
+            hillside. Stay a little longer and you’ll see the lights of Mombasa
+            come on beyond the trees.
           </p>
           <a className="text-link" href="#gallery">
             View the gallery
@@ -254,6 +267,7 @@ export default function Home() {
       <section
         className="gallery-section"
         id="gallery"
+        tabIndex={-1}
         aria-labelledby="gallery-title"
       >
         <div className="wrap">

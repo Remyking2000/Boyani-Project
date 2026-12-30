@@ -6,6 +6,7 @@ import Stay from "./Stay";
 import Events from "./Events";
 import Privacy from "./Privacy";
 import Footer from "./Footer";
+import { installPageScroll } from "./pageScroll";
 
 export default function App({ page }: { page: string }) {
   const Page =
@@ -18,6 +19,7 @@ export default function App({ page }: { page: string }) {
           : page === "events.html"
             ? Events
             : Home;
+  useEffect(installPageScroll, []);
   useEffect(() => {
     if (
       !("IntersectionObserver" in window) ||

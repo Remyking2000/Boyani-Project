@@ -12,7 +12,7 @@ const sections = [
 // Keep every part on one reversible timeline. A change in direction
 // preserves the current position, including partially revealed text.
 function createUnwind(bar: HTMLElement) {
-  const duration = 820;
+  const duration = 780;
   const curves: Animation[] = [];
   function track(selector: string, frames: Keyframe[]) {
     const element = bar.querySelector(selector)!;
@@ -21,7 +21,7 @@ function createUnwind(bar: HTMLElement) {
     animation.currentTime = 0;
     curves.push(animation);
   }
-  const easing = "cubic-bezier(.48,0,.2,1)";
+  const easing = "cubic-bezier(.42,0,.24,1)";
   track(".nav-surface", [
     { clipPath: "inset(calc(50% - 27px) round 34px)", easing },
     { clipPath: "inset(0px round 34px)" },
@@ -37,7 +37,7 @@ function createUnwind(bar: HTMLElement) {
   for (const selector of [".wordmark", "#toggle", ".menu-panel"]) {
     track(selector, [
       { opacity: 0, offset: 0 },
-      { opacity: 0, offset: selector === ".wordmark" ? 0.76 : 0.64 },
+      { opacity: 0, offset: selector === ".wordmark" ? 0.7 : 0.58, easing: "ease-out" },
       { opacity: 1, offset: 1 },
     ]);
   }
@@ -49,7 +49,7 @@ function createUnwind(bar: HTMLElement) {
           animation.pause();
           animation.currentTime = end;
         } else {
-          animation.updatePlaybackRate(folded ? -1.12 : 1);
+          animation.updatePlaybackRate(folded ? -1.05 : 1);
           animation.play();
         }
       }
@@ -102,7 +102,7 @@ export default function Header({ page }: { page: string }) {
   }, [compact, arriving, open]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setArriving(false), 250);
+    const timer = window.setTimeout(() => setArriving(false), 160);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -148,7 +148,7 @@ export default function Header({ page }: { page: string }) {
       if (y <= 40 || navigating) {
         anchor = y;
         if (folded) setCompact(false);
-      } else if ((folded && delta < -22) || (!folded && delta > 36)) {
+      } else if ((folded && delta < -34) || (!folded && delta > 46)) {
         anchor = y;
         setArriving(false);
         setCompact(!folded);
@@ -192,7 +192,7 @@ export default function Header({ page }: { page: string }) {
     function placeLine() {
       if (!link || !link.offsetWidth) return;
       row.style.setProperty("--line-x", link.offsetLeft + "px");
-      row.style.setProperty("--line-width", link.offsetWidth + "px");
+      row.style.setProperty("--line-width", String(link.offsetWidth));
     }
     placeLine();
     const resize = new ResizeObserver(placeLine);

@@ -142,17 +142,95 @@ test("contact preview validates, shows the draft and keeps it local", async ({
   await expect(page.getByRole("dialog")).toBeHidden();
   expect(await form.getByLabel("Message").evaluate((field: HTMLTextAreaElement) => field.validity.valid)).toBe(false);
   await form.getByLabel("Message").fill("Can we visit in June?");
-  await form.getByLabel("Guests").fill("9");
-  await preview.click();
-  await expect(page.getByRole("dialog")).toBeHidden();
-  await form.getByLabel("Guests").fill("8");
+  await expect(form.getByLabel("Decrease Adults")).toBeDisabled();
+  await form.getByLabel("Increase Teenagers").click();
+  for (let i = 0; i < 6; i++) await form.getByLabel("Increase Children").click();
+  await expect(form.getByLabel("Increase Adults")).toBeDisabled();
+  await form.getByText("I know my dates").click();
+  await form.getByLabel("Next month").click();
+  const dates = form.locator(".travel-month").first().locator("button");
+  await dates.first().click();
+  await dates.nth(3).click();
+  await expect(form.locator(".in-range")).toHaveCount(2);
   await preview.click();
   const draft = page.getByRole("dialog");
+  await expect(draft).toContainText("Arrival");
+  await expect(draft).toContainText("Departure");
+  await expect(draft).toContainText("Children6");
   await expect(draft).toContainText("Can we visit in June?");
   await expect(draft).toContainText("Nothing has been sent");
+  await expect(draft).not.toContainText("Phone number");
+  await draft.getByRole("button").click();
+  await form.getByLabel("Phone number").fill("+254 700 000 000");
+  await preview.click();
+  await expect(draft).toContainText("+254 700 000 000");
   await draft.getByRole("button").click();
   await expect(form.getByLabel("Message")).toHaveValue("Can we visit in June?");
   expect(submissions).toEqual([]);
+});
+
+test("travel preferences switch inline and keep only active choices", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/contact.html");
+  const form = page.getByRole("form");
+  await form.getByText("I know my dates").press("Enter");
+  await expect(form.locator(".travel-month:visible")).toHaveCount(isMobile ? 1 : 2);
+  await expect(form.getByLabel("Previous month")).toBeDisabled();
+  await form.getByText("I have a rough idea").click();
+  await form.getByLabel("Next year").click();
+  await form.getByRole("button", { name: /^January/ }).click();
+  await form.getByRole("button", { name: /^March/ }).click();
+  await expect(form.locator('[name="Months"]')).toHaveValue(/January .*March/);
+  await form.getByText("Any month", { exact: true }).first().click();
+  await expect(form.locator('[name="Months"]')).toHaveValue("Any month");
+  await expect(form.locator(".travel-options button")).toHaveCount(2);
+  await form.getByText("I have a rough idea").click();
+  await expect(form.locator(".travel-year")).toBeHidden();
+  await expect(form.locator('[name="Preferred dates"]')).toHaveCount(0);
+  await expect(form.locator('[name="Months"]')).toHaveCount(0);
+});
+
+test("section links glide, yield to the visitor and restore focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const scroll = () => page.evaluate(() => scrollY);
+  const link = page.locator(".hero-down");
+  await link.click();
+  await expect(page.locator("#the-home")).toBeFocused();
+  await expect.poll(() => page.locator("#the-home").evaluate((el) => {
+    const top = el.getBoundingClientRect().top;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    return Math.abs(top - padding - parseFloat(getComputedStyle(el).scrollMarginTop));
+  })).toBeLessThan(1);
+  await page.goBack();
+  await expect.poll(scroll).toBe(0);
+
+  // Interrupt a long jump as soon as the page starts moving.
+  const stopped = await page.evaluate(async () => {
+    document.querySelector<HTMLAnchorElement>('.footer-nav [href="#location"]')!.click();
+    while (scrollY === 0) await new Promise(requestAnimationFrame);
+    document.dispatchEvent(new Event("touchstart", { bubbles: true }));
+    return scrollY;
+  });
+  expect(await page.locator("#location").evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(100);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  expect(await scroll()).toBe(stopped);
+});
+
+test("wheel steps ease, reverse and respect reduced motion", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Touch scrolling is native");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/stay.html");
+  await expect(page.locator(".wordmark")).toHaveCSS("opacity", "1");
+  const scroll = () => page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 120);
+  await expect.poll(scroll).toBe(94);
+  await page.mouse.wheel(0, -120);
+  await expect.poll(scroll).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".visit-intro h1")).toHaveCSS("animation-name", "none");
+  await page.mouse.wheel(0, 120);
+  await expect.poll(scroll).toBe(120);
 });
 
 test("navigation unfolds from the centre and follows scroll direction", async ({
@@ -364,7 +442,7 @@ test("property information and guest amenities are easy to find", async ({ page 
   await stay.getByRole("link", { name: "Plan your stay" }).click();
   await expect(page).toHaveURL(/contact.html$/);
   await expect(page.getByRole("form")).toContainText("Preview only");
-  await expect(page.getByLabel("Guests")).toHaveAttribute("max", "8");
+  await expect(page.getByText("(1 of 8)")).toBeVisible();
 });
 
 
@@ -528,10 +606,15 @@ test("gallery gestures, next/previous controls, backdrop and reduced motion rema
   const stage = viewer.locator(".viewer-stage");
   expect(await stage.evaluate((el) => getComputedStyle(el.querySelector(".viewer-slide")!).transitionDuration)).toBe("0s");
   await stage.evaluate((el) => {
-    const start = new Touch({ identifier: 1, target: el, clientX: 240, clientY: 140 });
-    const end = new Touch({ identifier: 1, target: el, clientX: 90, clientY: 142 });
-    el.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [start] }));
-    el.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [end] }));
+    // WebKit doesn't expose a constructible Touch in every environment.
+    const start = { identifier: 1, target: el, clientX: 240, clientY: 140 };
+    const end = { ...start, clientX: 90, clientY: 142 };
+    el.dispatchEvent(Object.assign(new Event("touchstart", { bubbles: true }), {
+      touches: [start], changedTouches: [start],
+    }));
+    el.dispatchEvent(Object.assign(new Event("touchend", { bubbles: true }), {
+      touches: [], changedTouches: [end],
+    }));
   });
   await expect(viewer.getByRole("status")).toContainText("A bedroom");
   await viewer.getByRole("button", { name: "Next photo" }).click();
