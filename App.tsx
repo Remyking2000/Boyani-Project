@@ -21,14 +21,6 @@ export default function App({ page }: { page: string }) {
             : Home;
   useEffect(installPageScroll, []);
   useEffect(() => {
-    const groups = [
-      ".property-facts > div, .estate-copy, .explore-copy",
-      ".location-intro, .location-details, .contact-copy",
-      ".privacy-head,.privacy-body section,.footer-invite > *, .footer-main > *",
-    ];
-    document
-      .querySelectorAll(groups.join(","))
-      .forEach((el) => el.classList.add("reveal"));
     if (CSS.supports("animation-timeline: view(block 0px)") || !("IntersectionObserver" in window)) return;
 
     // Match the CSS view timeline on browsers without scroll-driven animations.
@@ -40,12 +32,15 @@ export default function App({ page }: { page: string }) {
       const height = innerHeight;
       const samples = Array.from(nearby, (el) => {
         const rect = el.getBoundingClientRect();
-        const edge = Math.min(height - rect.top, rect.bottom);
-        const progress = Math.max(0, Math.min(1, edge / ((height + rect.height) * 0.1)));
-        return { el, progress };
+        const bottom = el.closest(".footer-main") ? height * 1.2 : height;
+        const edge = Math.min(bottom - rect.top, rect.bottom);
+        const t = Math.max(0, Math.min(1, edge / ((bottom + rect.height) * 0.2)));
+        return { el, progress: t * t * (3 - 2 * t) };
       });
       for (const { el, progress } of samples) {
-        el.style.setProperty("--visibility", String(progress));
+        const value = progress.toFixed(4);
+        if (el.style.getPropertyValue("--visibility") !== value)
+          el.style.setProperty("--visibility", value);
       }
     }
     function schedule() {
@@ -59,7 +54,9 @@ export default function App({ page }: { page: string }) {
       }
       schedule();
     }, { rootMargin: "160px 0px" });
+    const resize = new ResizeObserver(schedule);
     function stop() {
+      resize.disconnect();
       observer.disconnect();
       nearby.clear();
       cancelAnimationFrame(frame);
@@ -70,6 +67,7 @@ export default function App({ page }: { page: string }) {
     function configure() {
       stop();
       if (reduced.matches) return;
+      resize.observe(document.body);
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);

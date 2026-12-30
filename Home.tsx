@@ -12,7 +12,7 @@ function Explore() {
       tabIndex={-1}
       aria-labelledby="explore-title"
     >
-      <div className="explore-copy">
+      <div className="explore-copy reveal">
         <p className="eyebrow section-label">Explore Rabai</p>
         <h2 id="explore-title">Beyond the ridge</h2>
         <p>
@@ -183,19 +183,19 @@ export default function Home() {
             At a glance
           </h3>
           <dl className="property-facts">
-            <div>
+            <div className="reveal">
               <dt>Bedrooms</dt>
               <dd>Four, all ensuite</dd>
             </div>
-            <div>
+            <div className="reveal">
               <dt>Capacity</dt>
               <dd>Up to eight guests</dd>
             </div>
-            <div>
+            <div className="reveal">
               <dt>Grounds</dt>
               <dd>1½ fenced acres</dd>
             </div>
-            <div>
+            <div className="reveal">
               <dt>Setting</dt>
               <dd>Rabai hills, Kilifi</dd>
             </div>
@@ -250,7 +250,7 @@ export default function Home() {
           />
         </div>
         <GardenFilm />
-        <div className="estate-copy">
+        <div className="estate-copy reveal">
           <p className="eyebrow section-label">Gardens &amp; views</p>
           <h2 id="estate-title">As the sun sets</h2>
           <p>

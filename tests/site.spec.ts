@@ -204,9 +204,9 @@ test("section fades retrace both edges and keep focused content visible", async 
       scrollTo({ top: scrollY + rect.top - top, behavior: "instant" });
     }, { edge, fraction });
   for (const edge of ["bottom", "top"] as const) {
-    for (const fraction of [0.05, 0.15, 0.05, 0, 0.05]) {
+    for (const fraction of [0.1, 0.22, 0.1, 0, 0.1]) {
       await position(edge, fraction);
-      await expect.poll(opacity).toBeCloseTo(Math.min(1, fraction * 10), 1);
+      await expect.poll(opacity).toBeCloseTo(Math.min(1, fraction * 5), 1);
     }
   }
   await item.locator("a").evaluate(el => el.focus({ preventScroll: true }));

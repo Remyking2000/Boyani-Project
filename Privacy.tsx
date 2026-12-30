@@ -1,7 +1,7 @@
 export default function Privacy() {
   return (
     <main id="main" className="wrap privacy-main" tabIndex={-1}>
-      <header className="privacy-head">
+      <header className="privacy-head reveal">
         <p className="eyebrow section-label">Boyani Ridge</p>
         <h1>Privacy policy</h1>
         <p>
@@ -10,7 +10,7 @@ export default function Privacy() {
         </p>
       </header>
       <div className="privacy-body">
-        <section>
+        <section className="reveal">
           <h2>When you visit the site</h2>
           <p>
             We don’t use cookies, analytics or advertising trackers. Our web
@@ -18,7 +18,7 @@ export default function Privacy() {
             the pages you visit and keep the site secure.
           </p>
         </section>
-        <section>
+        <section className="reveal">
           <h2>When you preview an enquiry</h2>
           <p>
             You can use the form on our <a href="contact.html">contact page</a>{" "}
@@ -27,7 +27,7 @@ export default function Privacy() {
             doesn’t save the draft or send it to us.
           </p>
         </section>
-        <section>
+        <section className="reveal">
           <h2>When you call</h2>
           <p>
             We may see your phone number when you call. We use your number,
@@ -39,7 +39,7 @@ export default function Privacy() {
             check availability and a phone number if you’d like a call back.
           </p>
         </section>
-        <section>
+        <section className="reveal">
           <h2>Maps and links</h2>
           <p>
             The map on this site doesn’t ask for your location. Copying the
@@ -48,7 +48,7 @@ export default function Privacy() {
             and the other sites we link to have their own privacy policies.
           </p>
         </section>
-        <section>
+        <section className="reveal">
           <h2>How we handle records</h2>
           <p>
             Your phone provider connects your call. You can ask us who can see
@@ -56,7 +56,7 @@ export default function Privacy() {
             them and whether we transfer any information outside Kenya.
           </p>
         </section>
-        <section>
+        <section className="reveal">
           <h2>Your rights</h2>
           <p>
             You can ask us how we use your information, request a copy or ask us

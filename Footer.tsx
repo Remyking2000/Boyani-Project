@@ -16,14 +16,14 @@ export default function Footer({ home }: { home: boolean }) {
       <div className="footer-inner">
         {home && (
           <div className="footer-invite">
-            <h2>Come stay with us</h2>
-            <a className="button button-coral" href="contact.html">
+            <h2 className="reveal">Come stay with us</h2>
+            <a className="button button-coral reveal" href="contact.html">
               Ask about dates and rates
             </a>
           </div>
         )}
         <div className="footer-main">
-          <div className="footer-identity">
+          <div className="footer-identity reveal">
             <a className="brand footer-brand" href={home ? "#top" : "index.html"}>
               <img src="assets/boyani-mark.svg" width="68" height="68" alt="" />
               <span>
@@ -32,7 +32,7 @@ export default function Footer({ home }: { home: boolean }) {
             </a>
             <p>Rabai, Kilifi County, Kenya</p>
           </div>
-          <nav className="footer-nav" aria-label="Footer navigation">
+          <nav className="footer-nav reveal" aria-label="Footer navigation">
             <h2>Explore</h2>
             <a href={homePath + "#the-home"}>The Home</a>
             <a href="stay.html">Stay</a>
@@ -41,7 +41,7 @@ export default function Footer({ home }: { home: boolean }) {
             <a href={homePath + "#gallery"}>Photo gallery</a>
             <a href={homePath + "#location"}>Location</a>
           </nav>
-          <div className="footer-contact">
+          <div className="footer-contact reveal">
             <h2>Get in touch</h2>
             <a className="footer-phone" href="tel:+254722832123">
               0722 832123

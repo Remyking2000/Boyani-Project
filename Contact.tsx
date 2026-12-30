@@ -115,7 +115,7 @@ export default function Contact() {
   return (
     <main id="main" className="contact-main" tabIndex={-1}>
       <section className="contact-hero" aria-labelledby="contact-title">
-        <div className="contact-copy">
+        <div className="contact-copy reveal">
           <p className="eyebrow section-label">Contact Us</p>
           <h1 id="contact-title">Plan your stay</h1>
           <p>

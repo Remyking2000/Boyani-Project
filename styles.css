@@ -957,27 +957,31 @@ body:has(dialog[open]) {
   .hero-bottom {
     animation: appear 0.8s 0.42s ease backwards;
   }
-  /* Fade at either edge and leave the reading area fully opaque. */
+  /* Match the outer fifth of each view timeline in the JS fallback. */
   @keyframes edge-reveal {
     0%, 100% {
       opacity: 0;
-      transform: translateX(calc(var(--from, -32px) * 0.36));
+      transform: translateX(calc(var(--from, -32px) * 0.8));
     }
-    10%, 90% {
+    20%, 80% {
       opacity: 1;
       transform: none;
     }
   }
   @supports (animation-timeline: view(block 0px)) {
     .reveal:not(:focus-within) {
-      animation: edge-reveal linear both;
+      animation: edge-reveal cubic-bezier(.3333, 0, .6667, 1) both;
       animation-timeline: view(block 0px);
+    }
+    /* The last links have less room to travel before the page ends. */
+    .footer-main .reveal:not(:focus-within) {
+      animation-timeline: view(block 0px -20svh);
     }
   }
   @supports not (animation-timeline: view(block 0px)) {
     .reveal:not(:focus-within) {
       opacity: var(--visibility, 1);
-      transform: translateX(calc(var(--from, -32px) * 0.36 * (1 - var(--visibility, 1))));
+      transform: translateX(calc(var(--from, -32px) * 0.8 * (1 - var(--visibility, 1))));
     }
   }
   .local-guide details[open] p,

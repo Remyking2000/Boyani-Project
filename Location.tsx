@@ -221,7 +221,7 @@ export default function Location() {
       className="wrap location"
       aria-labelledby="location-title"
     >
-      <div className="location-intro">
+      <div className="location-intro reveal">
         <p className="eyebrow section-label">Getting here</p>
         <h2 id="location-title">Find us in Rabai</h2>
         <p>
@@ -230,7 +230,7 @@ export default function Location() {
         </p>
       </div>
       <RidgeMap />
-      <div className="location-details">
+      <div className="location-details reveal">
         <dl className="travel">
           <div>
             <dt>From the train station</dt>
